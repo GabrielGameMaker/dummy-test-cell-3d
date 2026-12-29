@@ -2,13 +2,21 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Dummy test cell 3D: Christmas edition</title>
   <meta name="description" content="Dummy test cell 3D: Christmas edition — interactive 3D ragdoll dummy in a glowing night city test cell with Christmas tree, presents, snow, morphs, maps, weapons, daily rewards, and Owner admin panel." />
   <meta property="og:title" content="Dummy test cell 3D: Christmas edition" />
   <meta property="og:description" content="Interactive 3D dummy test cell with Christmas event, night city skyscrapers, morphs, maps, aiming, grabbing, and XP leveling." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#060d19" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Dummy3D" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=IBM+Plex+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -1251,6 +1259,34 @@
     .challenge-card-best { font-family: var(--font-mono); font-size: 11px; color: var(--accent); }
     .challenge-card-desc { font-size: 12px; color: var(--ink-muted); line-height: 1.4; }
     .challenge-card-rew { font-family: var(--font-mono); font-size: 11px; color: #6ee7b7; }
+    .quest-final-card {
+      padding: 13px 15px; border-radius: 14px; margin-bottom: 10px;
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.14), rgba(16, 185, 129, 0.12));
+      border: 1px solid rgba(245, 185, 66, 0.35);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .quest-final-card.ready {
+      border-color: #fde047;
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.28), rgba(16, 185, 129, 0.2));
+      box-shadow: 0 0 18px rgba(250, 204, 21, 0.22);
+    }
+    .quest-final-card.done {
+      border-color: rgba(52, 211, 153, 0.45);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(15, 23, 42, 0.55));
+    }
+    .quest-final-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .quest-final-title { font-family: var(--font-display); font-size: 15px; font-weight: 800; color: #fef08a; }
+    .quest-final-sub { font-size: 11.5px; color: #cbd5e1; margin-top: 2px; }
+    .quest-final-rew { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: #6ee7b7; }
+    .quest-card.done { border-color: rgba(52, 211, 153, 0.38); opacity: 0.86; }
+    .quest-card.done .quest-bar-fill { background: linear-gradient(90deg, #10b981, #34d399); }
+    .task-reset-banner {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 7px 11px; border-radius: 10px; margin-bottom: 8px;
+      background: rgba(15, 23, 42, 0.55); border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11.5px; color: #cbd5e1;
+    }
+    .task-reset-banner strong { color: #fde68a; font-family: var(--font-mono); font-size: 11px; }
     .world-tag.world-rooftop { background: rgba(56, 189, 248, 0.2); color: #bae6fd; border-color: rgba(56, 189, 248, 0.5); }
     .world-tag.world-lab { background: rgba(16, 185, 129, 0.2); color: #a7f3d0; border-color: rgba(16, 185, 129, 0.5); }
 
@@ -1377,7 +1413,7 @@
       flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none;
     }
     .touch-btn {
-      pointer-events: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none;
+      pointer-events: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
       display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       min-width: 58px; height: 42px; padding: 0 13px; border-radius: 12px;
       background: rgba(9, 17, 31, 0.72); border: 1px solid rgba(255, 255, 255, 0.24);
@@ -1394,7 +1430,7 @@
     }
     .touch-sub-row { display: flex; gap: 6px; }
     .touch-btn.mini { min-width: 46px; height: 34px; padding: 0 9px; font-size: 11px; border-radius: 9px; }
-    #viewport canvas { touch-action: none; }
+    #viewport canvas { touch-action: none; -webkit-touch-callout: none; -webkit-user-select: none; }
 
     @media (pointer: coarse), (max-width: 780px) {
       .mobile-touch-bar { display: flex; bottom: calc(134px + env(safe-area-inset-bottom, 0px)); right: calc(12px + env(safe-area-inset-right, 0px)); }
@@ -1412,11 +1448,29 @@
       .xmas-bulb, .event-pill.active-dev, .ui-snow-layer::before, .ui-snow-layer::after { animation: none !important; }
       * { transition-duration: 0.01ms !important; }
     }
+    .offline-badge {
+      position: fixed; bottom: 14px; left: 14px; z-index: 95;
+      display: none; align-items: center; gap: 7px;
+      padding: 6px 12px; border-radius: 10px;
+      background: rgba(245, 158, 11, 0.92); color: #1a1202;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      pointer-events: none;
+    }
+    .offline-badge.show { display: inline-flex; }
+    .offline-dot { width: 7px; height: 7px; border-radius: 999px; background: #1a1202; }
+    .game-btn.install-ready {
+      background: rgba(16, 185, 129, 0.24);
+      border-color: rgba(52, 211, 153, 0.72);
+      color: #d1fae5;
+    }
   </style>
 
-  <!-- Standard global UMD scripts — zero ES module imports, safe on file:// -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"></script>
+  <!-- Local bundled UMD scripts (safe offline / on Android / APK builds) with CDN fallback for single-file downloads -->
+  <script src="./vendor/three.min.js"></script>
+  <script>if (!window.THREE) document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');</script>
+  <script src="./vendor/cannon.min.js"></script>
+  <script>if (!window.CANNON) document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/cannon.js/0.6.2/cannon.min.js"><\/script>');</script>
 <script src="/_aistudio-iframe.js?v=b4dec409"></script></head>
 <body>
   <!-- Loading Screen -->
@@ -1601,8 +1655,8 @@
             <span id="xmas-btn-text">Christmas: on</span>
           </button>
           <button type="button" class="game-btn" id="btn-test">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2v17.5c0 1.4-1.1 2.5-2.5 2.5s-2.5-1.1-2.5-2.5V2"/><path d="M8.5 2h7"/><path d="M14.5 16h-5"/></svg>
-            Test
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 11 12 6 7 11"/><polyline points="17 18 12 13 7 18"/></svg>
+            Upgrades
           </button>
         </div>
         <div class="btn-row">
@@ -1620,7 +1674,7 @@
           </button>
           <button type="button" class="game-btn" id="btn-challenges">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
-            <span>Challenges</span>
+            <span id="challenges-btn-text">Challenges</span>
           </button>
           <button type="button" class="game-btn dodge-on" id="btn-aimdodge">Aim Dodge: On</button>
           <button type="button" class="game-btn" id="btn-maps">Worlds</button>
@@ -1631,11 +1685,16 @@
             How to Play
           </button>
           <button type="button" class="game-btn" id="btn-reset">Reset</button>
+          <button type="button" class="game-btn install-ready" id="btn-install-app" style="display:none;">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span id="install-btn-text">Install App</span>
+          </button>
           <button type="button" class="game-btn" id="btn-main-menu">Menu</button>
         </div>
       </div>
     </nav>
   </div>
+  <div class="offline-badge" id="offline-badge" role="status" aria-live="polite"><span class="offline-dot"></span>Offline Mode — Cached</div>
 
   <!-- Live Combo Streak Pill & DPS Meter -->
   <div class="combo-pill" id="combo-pill" aria-live="polite"></div>
@@ -1793,29 +1852,37 @@
       </div>
       <div class="modal-head">
         <div>
-          <div class="quest-kicker">North Pole Workshop</div>
-          <h2 class="modal-title">Holiday Tasks &amp; Milestones</h2>
-          <p class="modal-sub">Complete festive goals for bonus Cash &amp; Skill Points (SP)!</p>
+          <div class="quest-kicker">Daily Reset · Finish All For Final Reward</div>
+          <h2 class="modal-title">Daily Quests &amp; Final Reward</h2>
+          <p class="modal-sub">All 6 quests reset every day — finish them all to unlock the huge Final Reward!</p>
         </div>
         <button type="button" class="modal-close" data-close="modal-quests" aria-label="Close">&times;</button>
       </div>
-      <div class="balance-line"><span>Auto-tracks every hit, airshot &amp; unwrapped gift</span><strong id="quests-sp-text">0 SP</strong></div>
+      <div class="balance-line"><span>Auto-tracks hits, airshots, KOs &amp; gifts · Resets daily</span><strong id="quests-sp-text">0 SP</strong></div>
+      <div id="quest-final-box"></div>
       <div class="list-stack" id="quests-list"></div>
     </div>
   </div>
 
-  <!-- Timed Mini-Game Challenges Modal -->
+  <!-- Timed Mini-Game Challenges, Daily Tasks & Weekly Tasks Modal -->
   <div class="modal-backdrop" id="modal-challenges" role="dialog" aria-modal="true">
-    <div class="modal-card" style="width:min(620px,95vw);">
+    <div class="modal-card" style="width:min(640px,95vw);">
       <div class="modal-head">
         <div>
-          <h2 class="modal-title">Dummy Challenges</h2>
-          <p class="modal-sub">Quick timed mini-games with personal best scores, bonus Cash &amp; Skill Points!</p>
+          <h2 class="modal-title">Challenges &amp; Tasks</h2>
+          <p class="modal-sub">Play timed mini-games and complete Daily &amp; Weekly Tasks for extra Cash &amp; SP!</p>
         </div>
         <button type="button" class="modal-close" data-close="modal-challenges" aria-label="Close">&times;</button>
       </div>
       <div class="balance-line"><span>Boss Trophies earned</span><strong id="challenges-trophy-text">0</strong></div>
+      <div class="modal-tabs" id="challenges-tabs">
+        <button type="button" class="tab-btn active" data-chtab="minigames">Mini-Games</button>
+        <button type="button" class="tab-btn" data-chtab="daily" id="chtab-daily-btn">Daily Tasks</button>
+        <button type="button" class="tab-btn" data-chtab="weekly" id="chtab-weekly-btn">Weekly Tasks</button>
+      </div>
       <div class="list-stack" id="challenges-list"></div>
+      <div class="list-stack" id="daily-tasks-list" style="display:none;"></div>
+      <div class="list-stack" id="weekly-tasks-list" style="display:none;"></div>
     </div>
   </div>
 
@@ -2050,14 +2117,14 @@
         <button type="button" class="modal-close" data-close="modal-test" aria-label="Close">&times;</button>
       </div>
       <div class="balance-line"><span>Available balance · <span id="test-mult-text">1.0× cash</span></span><strong id="test-balance">$250</strong></div>
-      <div class="admin-row">
+      <div class="admin-row" id="test-quick-actions">
         <button type="button" class="ui-btn red" id="test-quick-shot">Quick Test Shot</button>
         <button type="button" class="ui-btn gold" id="test-launch-up">Launch Dummy Up</button>
         <button type="button" class="ui-btn green" id="test-heal">Heal Dummy</button>
         <button type="button" class="ui-btn gold" id="btn-bonus-drop">Bonus Cash Drop</button>
         <button type="button" class="ui-btn" id="btn-cash-surge" style="border-color:#fde047;color:#fef08a;">Cash Surge (2×)</button>
       </div>
-      <div class="modal-tabs">
+      <div class="modal-tabs" id="test-modal-tabs">
         <button type="button" class="tab-btn active" data-testtab="weapons">Weapons</button>
         <button type="button" class="tab-btn" data-testtab="upgrades">Upgrades</button>
         <button type="button" class="tab-btn" data-testtab="rebirth">Rebirth &amp; Ascension</button>
@@ -2340,10 +2407,34 @@
     </div>
   </div>
 
+  <!-- iOS Safari Install Guide Modal -->
+  <div class="modal-backdrop" id="modal-install-ios" role="dialog" aria-modal="true" aria-labelledby="ios-install-title">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="modal-head">
+        <div>
+          <h2 id="ios-install-title">Install on iPhone &amp; iPad</h2>
+          <p class="modal-sub">Add Dummy Test Cell 3D to your Home Screen for full-screen play!</p>
+        </div>
+        <button type="button" class="modal-close" data-close="modal-install-ios" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="tut-tips">
+          <div class="tut-tip-row"><span>1. Open this game in <strong>Safari</strong></span><span class="tut-kbd">iOS / iPadOS</span></div>
+          <div class="tut-tip-row"><span>2. Tap the <strong>Share</strong> button</span><span class="tut-kbd">Square + ↑</span></div>
+          <div class="tut-tip-row"><span>3. Scroll down and tap</span><span class="tut-kbd">Add to Home Screen</span></div>
+          <div class="tut-tip-row"><span>4. Tap <strong>Add</strong> — done!</span><span class="tut-kbd">Offline Ready</span></div>
+        </div>
+        <div style="display:flex;justify-content:flex-end;margin-top:8px;">
+          <button type="button" class="ui-btn gold" data-close="modal-install-ios">Got It!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <div class="error-overlay" id="error-overlay">
     <div class="error-card">
       <h2>Library Load Failed</h2>
-      <p>Three.js or Cannon.js could not be loaded from cdnjs. Check your internet connection and reload this file.</p>
+      <p>Three.js or Cannon.js could not be loaded. Upload the <code>vendor/</code> folder next to <code>index.html</code> (or check your internet connection) and reload.</p>
     </div>
   </div>
 
@@ -2399,10 +2490,10 @@
 
     var MAPS = [
       { id: 'city', name: 'First City', desc: 'Cozy starter city plaza with street lamps, crosswalks, benches, trees & glowing twilight skyline!', swatch: 'linear-gradient(135deg,#1d4ed8,#f59e0b)', half: 5.6, starter: true, cashMult: 1.0, unlockRebirths: 0, unlockCost: 0 },
-      { id: 'meadow', name: 'Grass Meadow', desc: 'Sunny Earth meadow with swaying grass blades, rolling hills, trees, and wooden fence.', swatch: '#4d8a34', half: 8.2, starter: true, cashMult: 1.0, unlockRebirths: 0, unlockCost: 0 },
-      { id: 'snow', name: 'Snow Arena', desc: 'Crisp snowy winter courtyard under a starry twilight sky with frosted pines.', swatch: '#a7c8e8', half: 6.8, starter: true, cashMult: 1.0, unlockRebirths: 0, unlockCost: 0 },
-      { id: 'rooftop', name: 'Winter Rooftop', desc: 'High-rise snowy helipad with moving traffic skyline, spinning radar & destructible crates! 1.25× Cash!', swatch: 'linear-gradient(135deg,#0f172a,#38bdf8,#f59e0b)', half: 7.0, starter: true, cashMult: 1.25, unlockRebirths: 0, unlockCost: 0 },
-      { id: 'lab', name: 'Cyber Lab', desc: 'Futuristic test chamber with scanning beams, orbiting drones & destructible cryo-cells! 1.4× Cash!', swatch: 'linear-gradient(135deg,#022c22,#10b981,#22d3ee)', half: 7.2, starter: true, cashMult: 1.4, unlockRebirths: 0, unlockCost: 0 },
+      { id: 'meadow', name: 'Grass Meadow', desc: 'Sunny Earth meadow with swaying grass blades, rolling hills, trees, and wooden fence. 1.05× Cash!', swatch: '#4d8a34', half: 8.2, cashMult: 1.05, unlockRebirths: 0, unlockCost: 1500 },
+      { id: 'snow', name: 'Snow Arena', desc: 'Crisp snowy winter courtyard under a starry twilight sky with frosted pines. 1.15× Cash!', swatch: '#a7c8e8', half: 6.8, cashMult: 1.15, unlockRebirths: 0, unlockCost: 5000 },
+      { id: 'rooftop', name: 'Winter Rooftop', desc: 'High-rise snowy helipad with moving traffic skyline, spinning radar & destructible crates! 1.25× Cash!', swatch: 'linear-gradient(135deg,#0f172a,#38bdf8,#f59e0b)', half: 7.0, cashMult: 1.25, unlockRebirths: 0, unlockCost: 15000 },
+      { id: 'lab', name: 'Cyber Lab', desc: 'Futuristic test chamber with scanning beams, orbiting drones & destructible cryo-cells! 1.4× Cash!', swatch: 'linear-gradient(135deg,#022c22,#10b981,#22d3ee)', half: 7.2, cashMult: 1.4, unlockRebirths: 0, unlockCost: 45000 },
       { id: 'volcano', name: 'Volcanic Caldera', desc: 'Molten lava cell with obsidian spires & floating embers. 1.5× Cash + Lava weapons & morphs!', swatch: 'linear-gradient(135deg,#7c2d12,#f97316)', half: 7.4, cashMult: 1.5, unlockRebirths: 1, unlockCost: 100000 },
       { id: 'cyber', name: 'Cyber Neon Grid', desc: 'Synthwave neon arena with pulsing holo-pillars. 2.25× Cash + Cyber weapons & morphs!', swatch: 'linear-gradient(135deg,#083344,#22d3ee,#d946ef)', half: 7.6, cashMult: 2.25, unlockRebirths: 3, unlockCost: 500000 },
       { id: 'void', name: 'Void Dimension', desc: 'Cosmic purple star platform with orbiting rings. 3.5× Cash + Void weapons & morphs!', swatch: 'linear-gradient(135deg,#1e1b4b,#7e22ce,#c084fc)', half: 7.8, cashMult: 3.5, unlockRebirths: 6, unlockCost: 2000000 },
@@ -2540,38 +2631,142 @@
     ];
 
     var QUEST_DEFS = [
-      { id: 'dmg', name: 'Damage Dealer', xmasSub: 'Warm up the plaza with big hits', icon: 'star', iconCls: '', baseTarget: 500, targetMult: 3.5, baseCash: 400, cashMult: 2.8, spReward: 1 },
-      { id: 'hits', name: 'Sharpshooter', xmasSub: 'Stay crisp in the winter flurry', icon: 'flake', iconCls: 'ice', baseTarget: 25, targetMult: 2.2, baseCash: 300, cashMult: 2.3, spReward: 1 },
-      { id: 'kos', name: 'Knockout Champ', xmasSub: 'Topple dummies like bowling pins', icon: 'wreath', iconCls: 'alt', baseTarget: 3, targetMult: 2.0, baseCash: 600, cashMult: 2.6, spReward: 2 },
-      { id: 'crits', name: 'Crit Hunter', xmasSub: 'Land sparkling golden crits', icon: 'bolt', iconCls: '', baseTarget: 5, targetMult: 2.2, baseCash: 500, cashMult: 2.5, spReward: 1 },
-      { id: 'airshots', name: 'Airshot Ace', xmasSub: 'Catch dummies or Tux mid-air', icon: 'flake', iconCls: 'ice', baseTarget: 3, targetMult: 2.0, baseCash: 650, cashMult: 2.4, spReward: 2 },
-      { id: 'xmas', name: 'Holiday Spirit', xmasSub: 'Pop tree ornaments & unwrap gifts', icon: 'gift', iconCls: 'alt', baseTarget: 4, targetMult: 2.0, baseCash: 550, cashMult: 2.5, spReward: 2 }
+      { id: 'dmg', name: 'Damage Dealer', xmasSub: 'Warm up the plaza with big hits', icon: 'star', iconCls: '', baseTarget: 500, targetMult: 3.5, baseCash: 450, cashMult: 2.8, spReward: 1 },
+      { id: 'hits', name: 'Sharpshooter', xmasSub: 'Stay crisp in the winter flurry', icon: 'flake', iconCls: 'ice', baseTarget: 25, targetMult: 2.2, baseCash: 350, cashMult: 2.3, spReward: 1 },
+      { id: 'kos', name: 'Knockout Champ', xmasSub: 'Topple dummies like bowling pins', icon: 'wreath', iconCls: 'alt', baseTarget: 3, targetMult: 2.0, baseCash: 650, cashMult: 2.6, spReward: 2 },
+      { id: 'crits', name: 'Crit Hunter', xmasSub: 'Land sparkling golden crits', icon: 'bolt', iconCls: '', baseTarget: 5, targetMult: 2.2, baseCash: 550, cashMult: 2.5, spReward: 1 },
+      { id: 'airshots', name: 'Airshot Ace', xmasSub: 'Catch dummies or Tux mid-air', icon: 'flake', iconCls: 'ice', baseTarget: 3, targetMult: 2.0, baseCash: 700, cashMult: 2.4, spReward: 2 },
+      { id: 'xmas', name: 'Holiday Spirit', xmasSub: 'Pop tree ornaments & unwrap gifts', icon: 'gift', iconCls: 'alt', baseTarget: 4, targetMult: 2.0, baseCash: 600, cashMult: 2.5, spReward: 2 }
     ];
-    function getQuestState(id) {
+    var DAILY_TASK_DEFS = [
+      { id: 'd_hits', track: 'hits', name: 'Warm-Up Hits', desc: 'Land 40 hits on the dummy or bosses.', target: 40, baseCash: 600, spReward: 2 },
+      { id: 'd_dmg', track: 'dmg', name: 'Daily Crusher', desc: 'Deal 5,000 total damage today.', target: 5000, baseCash: 900, spReward: 2 },
+      { id: 'd_air', track: 'airshots', name: 'Sky Juggler', desc: 'Land 3 mid-air AIRSHOT! hits.', target: 3, baseCash: 800, spReward: 3 },
+      { id: 'd_ko', track: 'kos', name: 'Dummy Wrecker', desc: 'Score 4 knockouts today.', target: 4, baseCash: 1000, spReward: 3 }
+    ];
+    var WEEKLY_TASK_DEFS = [
+      { id: 'w_hits', track: 'hits', name: 'Weekly Barrage', desc: 'Land 250 total hits this week.', target: 250, baseCash: 3500, spReward: 6 },
+      { id: 'w_crits', track: 'crits', name: 'Golden Streak', desc: 'Land 35 critical hits this week.', target: 35, baseCash: 4000, spReward: 6 },
+      { id: 'w_ko', track: 'kos', name: 'Arena Legend', desc: 'Score 25 knockouts this week.', target: 25, baseCash: 5000, spReward: 8 },
+      { id: 'w_chal', track: 'chal', name: 'Challenge Master', desc: 'Finish 3 timed mini-games this week.', target: 3, baseCash: 4500, spReward: 8, trophies: 1 }
+    ];
+    function weekString() {
+      var d = new Date();
+      var tmp = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+      var dayNum = tmp.getUTCDay() || 7;
+      tmp.setUTCDate(tmp.getUTCDate() + 4 - dayNum);
+      var yearStart = new Date(Date.UTC(tmp.getUTCFullYear(), 0, 1));
+      var weekNo = Math.ceil((((tmp - yearStart) / 86400000) + 1) / 7);
+      return tmp.getUTCFullYear() + '-W' + String(weekNo).padStart(2, '0');
+    }
+    function ensureDailyQuestReset() {
+      var today = todayString();
       if (!save.quests || typeof save.quests !== 'object') save.quests = {};
-      if (!save.quests[id]) save.quests[id] = { lv: 1, prog: 0 };
+      if (save.dailyQuestDate !== today) {
+        save.dailyQuestDate = today;
+        save.dailyQuestFinalClaimed = false;
+        QUEST_DEFS.forEach(function (q) { save.quests[q.id] = { lv: 1, prog: 0, claimed: false }; });
+      }
+      QUEST_DEFS.forEach(function (q) {
+        if (!save.quests[q.id]) save.quests[q.id] = { lv: 1, prog: 0, claimed: false };
+        if (typeof save.quests[q.id].claimed !== 'boolean') save.quests[q.id].claimed = false;
+      });
+    }
+    function ensureChallengeTaskResets() {
+      var today = todayString();
+      var wk = weekString();
+      if (!save.dailyTasks || typeof save.dailyTasks !== 'object') save.dailyTasks = {};
+      if (save.dailyTaskDate !== today) {
+        save.dailyTaskDate = today;
+        save.dailyTasks = {};
+        DAILY_TASK_DEFS.forEach(function (t) { save.dailyTasks[t.id] = { prog: 0, claimed: false }; });
+      }
+      DAILY_TASK_DEFS.forEach(function (t) {
+        if (!save.dailyTasks[t.id]) save.dailyTasks[t.id] = { prog: 0, claimed: false };
+      });
+      if (!save.weeklyTasks || typeof save.weeklyTasks !== 'object') save.weeklyTasks = {};
+      if (save.weeklyTaskKey !== wk) {
+        save.weeklyTaskKey = wk;
+        save.weeklyTasks = {};
+        WEEKLY_TASK_DEFS.forEach(function (t) { save.weeklyTasks[t.id] = { prog: 0, claimed: false }; });
+      }
+      WEEKLY_TASK_DEFS.forEach(function (t) {
+        if (!save.weeklyTasks[t.id]) save.weeklyTasks[t.id] = { prog: 0, claimed: false };
+      });
+    }
+    function getQuestState(id) {
+      ensureDailyQuestReset();
       return save.quests[id];
     }
-    function getQuestTarget(q, lv) { return Math.max(1, Math.round(q.baseTarget * Math.pow(q.targetMult, lv - 1))); }
-    function getQuestCashReward(q, lv) { return Math.round(q.baseCash * Math.pow(q.cashMult, lv - 1)); }
+    function getQuestTarget(q) { return Math.max(1, q.baseTarget); }
+    function getQuestCashReward(q) { return Math.round(q.baseCash * Math.max(1, getCashMultiplier() * 0.6)); }
+    function getQuestFinalReward() {
+      return {
+        cash: Math.round(2500 * Math.max(1, getCashMultiplier() * 0.75)),
+        sp: 8,
+        trophies: 1
+      };
+    }
+    function getCompletedQuestCount() {
+      ensureDailyQuestReset();
+      var c = 0;
+      QUEST_DEFS.forEach(function (q) { if (save.quests[q.id] && save.quests[q.id].claimed) c++; });
+      return c;
+    }
     function getReadyQuestCount() {
+      ensureDailyQuestReset();
       var c = 0;
       QUEST_DEFS.forEach(function (q) {
-        var qs = getQuestState(q.id);
-        if (qs.prog >= getQuestTarget(q, qs.lv)) c++;
+        var qs = save.quests[q.id];
+        if (qs && !qs.claimed && qs.prog >= getQuestTarget(q)) c++;
+      });
+      if (getCompletedQuestCount() === QUEST_DEFS.length && !save.dailyQuestFinalClaimed) c++;
+      return c;
+    }
+    function getReadyTaskCount(scope) {
+      ensureChallengeTaskResets();
+      var defs = scope === 'weekly' ? WEEKLY_TASK_DEFS : DAILY_TASK_DEFS;
+      var store = scope === 'weekly' ? save.weeklyTasks : save.dailyTasks;
+      var c = 0;
+      defs.forEach(function (t) {
+        var st = store[t.id];
+        if (st && !st.claimed && st.prog >= t.target) c++;
       });
       return c;
     }
+    function advanceChallengeTask(track, amt) {
+      if (!amt || amt <= 0) return;
+      ensureChallengeTaskResets();
+      DAILY_TASK_DEFS.forEach(function (t) {
+        if (t.track !== track) return;
+        var st = save.dailyTasks[t.id];
+        if (st.claimed) return;
+        var before = st.prog >= t.target;
+        st.prog = Math.min(t.target, st.prog + amt);
+        if (!before && st.prog >= t.target) say('Daily Task ready: ' + t.name + '!', 2.5, false, false);
+      });
+      WEEKLY_TASK_DEFS.forEach(function (t) {
+        if (t.track !== track) return;
+        var st = save.weeklyTasks[t.id];
+        if (st.claimed) return;
+        var before = st.prog >= t.target;
+        st.prog = Math.min(t.target, st.prog + amt);
+        if (!before && st.prog >= t.target) say('Weekly Task ready: ' + t.name + '!', 2.5, false, false);
+      });
+    }
     function advanceQuest(id, amt) {
       if (!amt || amt <= 0) return;
+      ensureDailyQuestReset();
+      advanceChallengeTask(id, amt);
       var q = QUEST_DEFS.find(function (x) { return x.id === id; });
       if (!q) return;
-      var qs = getQuestState(id);
-      var target = getQuestTarget(q, qs.lv);
+      var qs = save.quests[id];
+      if (!qs || qs.claimed) return;
+      var target = getQuestTarget(q);
       var beforeReady = qs.prog >= target;
-      qs.prog = Math.min(target * 2, qs.prog + amt);
+      qs.prog = Math.min(target, qs.prog + amt);
       if (!beforeReady && qs.prog >= target) {
-        say('Quest ready: ' + q.name + '!', 2.6, false, false);
+        say('Daily Quest ready: ' + q.name + '!', 2.6, false, false);
         updateHUDStats();
       }
     }
@@ -2834,11 +3029,17 @@
         rebirths: 0, prestiges: 0, ascensions: 0, reascensions: 0,
         rebirthPoints: 0, prestigePoints: 0,
         skillPoints: 1, skills: {}, skillMoneySpent: 0,
-        quests: { dmg: { lv: 1, prog: 0 }, hits: { lv: 1, prog: 0 }, kos: { lv: 1, prog: 0 }, crits: { lv: 1, prog: 0 } },
+        quests: { dmg: { lv: 1, prog: 0, claimed: false }, hits: { lv: 1, prog: 0, claimed: false }, kos: { lv: 1, prog: 0, claimed: false }, crits: { lv: 1, prog: 0, claimed: false }, airshots: { lv: 1, prog: 0, claimed: false }, xmas: { lv: 1, prog: 0, claimed: false } },
+        dailyQuestDate: todayString(),
+        dailyQuestFinalClaimed: false,
+        dailyTaskDate: todayString(),
+        dailyTasks: {},
+        weeklyTaskKey: weekString(),
+        weeklyTasks: {},
         aimDodgeOn: true,
         bossTrophies: 0,
         challengeBest: {},
-        unlockedWorlds: ['city', 'meadow', 'snow', 'rooftop', 'lab'],
+        unlockedWorlds: ['city'],
         streak: 0, lastClaimDate: '',
         christmasOn: true,
         currentMap: 'city',
@@ -2879,7 +3080,7 @@
       uMorphs = uMorphs.filter(function (id) { var mm = MORPHS.find(function (x) { return x.id === id; }); return mm && !mm.adminOnly; });
       uWeapons = uWeapons.filter(function (id) { var ww = WEAPONS.find(function (x) { return x.id === id; }); return ww && !ww.adminOnly; });
       uWorlds = uWorlds.filter(function (id) { return MAPS.some(function (m) { return m.id === id; }); });
-      ['city', 'meadow', 'snow', 'rooftop', 'lab'].forEach(function (id) { if (uWorlds.indexOf(id) === -1) uWorlds.push(id); });
+      if (uWorlds.indexOf('city') === -1) uWorlds.push('city');
       if (uMorphs.indexOf('classic') === -1) uMorphs.push('classic');
       ['pistol', 'cannon'].forEach(function (id) { if (uWeapons.indexOf(id) === -1) uWeapons.push(id); });
       var cMorph = MORPHS.some(function (m) { return m.id === p.currentMorph; }) && uMorphs.indexOf(p.currentMorph) !== -1 ? p.currentMorph : 'classic';
@@ -2901,7 +3102,8 @@
         var rq = p.quests && p.quests[q.id];
         safeQuests[q.id] = {
           lv: (rq && typeof rq.lv === 'number' && rq.lv >= 1) ? Math.floor(rq.lv) : 1,
-          prog: (rq && typeof rq.prog === 'number' && rq.prog >= 0) ? Math.floor(rq.prog) : 0
+          prog: (rq && typeof rq.prog === 'number' && rq.prog >= 0) ? Math.floor(rq.prog) : 0,
+          claimed: !!(rq && rq.claimed)
         };
       });
       var lv = typeof p.level === 'number' && isFinite(p.level) ? Math.max(1, Math.floor(p.level)) : b.level;
@@ -2928,6 +3130,12 @@
         skills: safeSkills,
         skillMoneySpent: (typeof p.skillMoneySpent === 'number' && isFinite(p.skillMoneySpent)) ? Math.max(0, Math.floor(p.skillMoneySpent)) : 0,
         quests: safeQuests,
+        dailyQuestDate: typeof p.dailyQuestDate === 'string' ? p.dailyQuestDate : todayString(),
+        dailyQuestFinalClaimed: !!p.dailyQuestFinalClaimed,
+        dailyTaskDate: typeof p.dailyTaskDate === 'string' ? p.dailyTaskDate : todayString(),
+        dailyTasks: (p.dailyTasks && typeof p.dailyTasks === 'object') ? Object.assign({}, p.dailyTasks) : {},
+        weeklyTaskKey: typeof p.weeklyTaskKey === 'string' ? p.weeklyTaskKey : weekString(),
+        weeklyTasks: (p.weeklyTasks && typeof p.weeklyTasks === 'object') ? Object.assign({}, p.weeklyTasks) : {},
         aimDodgeOn: typeof p.aimDodgeOn === 'boolean' ? p.aimDodgeOn : true,
         bossTrophies: typeof p.bossTrophies === 'number' && isFinite(p.bossTrophies) ? Math.max(0, Math.floor(p.bossTrophies)) : 0,
         challengeBest: (p.challengeBest && typeof p.challengeBest === 'object') ? Object.assign({}, p.challengeBest) : {},
@@ -5619,6 +5827,11 @@
       var qTxt = document.getElementById('quests-btn-text');
       if (qTxt) qTxt.textContent = qReady > 0 ? ('Quests (' + qReady + ')') : 'Quests';
       if (qBtn) qBtn.classList.toggle('daily-ready', qReady > 0);
+      var chReady = getReadyTaskCount('daily') + getReadyTaskCount('weekly');
+      var chBtn = document.getElementById('btn-challenges');
+      var chTxt = document.getElementById('challenges-btn-text');
+      if (chTxt) chTxt.textContent = chReady > 0 ? ('Challenges (' + chReady + ')') : 'Challenges';
+      if (chBtn) chBtn.classList.toggle('daily-ready', chReady > 0);
       document.getElementById('admin-btn-text').textContent = adminAuthed ? 'Admin Panel' : 'Admin';
       var canClaim = save.lastClaimDate !== todayString();
       document.getElementById('btn-daily').classList.toggle('daily-ready', canClaim);
@@ -7657,6 +7870,7 @@
     // Mobile & Tablet: two-finger pinch-to-zoom support
     var pinchStartDist = 0, pinchStartRadius = 4.55;
     dom.addEventListener('touchstart', function (e) {
+      if (typeof unlockAudio === 'function') unlockAudio();
       if (e.touches && e.touches.length === 2) {
         var dx = e.touches[0].clientX - e.touches[1].clientX;
         var dy = e.touches[0].clientY - e.touches[1].clientY;
@@ -7664,6 +7878,8 @@
         pinchStartRadius = sphGoal.radius;
       }
     }, { passive: true });
+    // Prevent iOS Safari whole-page pinch zoom gesture
+    document.addEventListener('gesturestart', function (e) { if (e.preventDefault) e.preventDefault(); }, { passive: false });
     dom.addEventListener('touchmove', function (e) {
       if (e.touches && e.touches.length === 2 && pinchStartDist > 10) {
         var dx = e.touches[0].clientX - e.touches[1].clientX;
@@ -7869,6 +8085,7 @@
       var reward = Math.round((def.baseCash + ch.score * def.cashPerPt) * (completed ? 1 : 0.45) * getCashMultiplier());
       save.coins += reward;
       if (completed && ch.score >= 5) save.skillPoints = (save.skillPoints || 0) + def.spReward;
+      if (completed) advanceChallengeTask('chal', 1);
       writeSave(); updateHUDStats();
       playTrophyFanfare();
       say((reason || 'Challenge Complete!') + ' Score: ' + ch.score + (newBest ? ' (NEW BEST!)' : '') + ' +$' + reward.toLocaleString(), 4.2, false, false);
@@ -7908,23 +8125,90 @@
       return false;
     }
 
+    var currentChallengeTab = 'minigames';
+    function setChallengeTab(tab) {
+      currentChallengeTab = tab || 'minigames';
+      document.querySelectorAll('[data-chtab]').forEach(function (b) { b.classList.toggle('active', b.dataset.chtab === currentChallengeTab); });
+      var mg = document.getElementById('challenges-list');
+      var dt = document.getElementById('daily-tasks-list');
+      var wt = document.getElementById('weekly-tasks-list');
+      if (mg) mg.style.display = currentChallengeTab === 'minigames' ? 'flex' : 'none';
+      if (dt) dt.style.display = currentChallengeTab === 'daily' ? 'flex' : 'none';
+      if (wt) wt.style.display = currentChallengeTab === 'weekly' ? 'flex' : 'none';
+    }
+    document.querySelectorAll('[data-chtab]').forEach(function (b) {
+      b.addEventListener('click', function () { setChallengeTab(b.dataset.chtab); renderChallenges(); });
+    });
+    function renderTaskGroup(containerId, defs, store, scopeLabel, resetNote) {
+      var host = document.getElementById(containerId);
+      if (!host) return;
+      host.innerHTML = '';
+      var banner = document.createElement('div');
+      banner.className = 'task-reset-banner';
+      banner.innerHTML = '<span>' + scopeLabel + '</span><strong>' + resetNote + '</strong>';
+      host.appendChild(banner);
+      defs.forEach(function (t) {
+        var st = store[t.id] || { prog: 0, claimed: false };
+        var pct = clamp((st.prog / t.target) * 100, 0, 100);
+        var ready = !st.claimed && st.prog >= t.target;
+        var cashRew = Math.round(t.baseCash * Math.max(1, getCashMultiplier() * 0.5));
+        var card = document.createElement('div');
+        card.className = 'quest-card' + (st.claimed ? ' done' : (ready ? ' ready' : ''));
+        var extraTxt = t.trophies ? (' · +' + t.trophies + ' Trophy') : '';
+        card.innerHTML = '<div class="quest-top">' +
+          '<div class="quest-title-wrap">' +
+            '<div><div class="quest-name">' + t.name + '</div>' +
+            '<div class="quest-sub">' + t.desc + '</div></div>' +
+          '</div>' +
+          '<div class="quest-reward">+$' + cashRew.toLocaleString() + ' · +' + t.spReward + ' SP' + extraTxt + '</div></div>' +
+          '<div class="quest-bar-track"><div class="quest-bar-fill" style="width:' + pct.toFixed(1) + '%;"></div></div>' +
+          '<div class="quest-foot"><span>' + formatHP(Math.min(st.prog, t.target)) + ' / ' + formatHP(t.target) + '</span></div>';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ui-btn ' + (st.claimed ? 'green' : (ready ? 'gold' : ''));
+        btn.textContent = st.claimed ? 'Claimed' : (ready ? 'Claim!' : Math.round(pct) + '%');
+        btn.disabled = !ready;
+        btn.addEventListener('click', function () {
+          if (st.claimed || st.prog < t.target) return;
+          st.claimed = true;
+          save.coins += cashRew;
+          save.skillPoints = (save.skillPoints || 0) + t.spReward;
+          if (t.trophies) save.bossTrophies = (save.bossTrophies || 0) + t.trophies;
+          writeSave(); playGiftUnwrapSound(); updateHUDStats(); renderChallenges();
+          say('Claimed ' + t.name + '! +$' + cashRew.toLocaleString() + ' & +' + t.spReward + ' SP!', 2.8, false, false);
+        });
+        card.querySelector('.quest-foot').appendChild(btn);
+        host.appendChild(card);
+      });
+    }
     function renderChallenges() {
+      ensureChallengeTaskResets();
       var list = document.getElementById('challenges-list');
       var trEl = document.getElementById('challenges-trophy-text');
       if (trEl) trEl.textContent = String(save.bossTrophies || 0);
-      if (!list) return;
-      list.innerHTML = '';
-      CHALLENGE_DEFS.forEach(function (def) {
-        var best = (save.challengeBest && save.challengeBest[def.id]) || 0;
-        var card = document.createElement('button');
-        card.type = 'button';
-        card.className = 'challenge-card';
-        card.innerHTML = '<div class="challenge-card-title"><span>' + def.name + ' (' + def.duration + 's)</span><span class="challenge-card-best">Best: ' + best + '</span></div>' +
-          '<div class="challenge-card-desc">' + def.desc + '</div>' +
-          '<div class="challenge-card-rew">Reward: $' + def.baseCash + '+ · +' + def.spReward + ' SP at 5+ pts</div>';
-        card.addEventListener('click', function () { startChallenge(def.id); });
-        list.appendChild(card);
-      });
+      var dReady = getReadyTaskCount('daily');
+      var wReady = getReadyTaskCount('weekly');
+      var dBtn = document.getElementById('chtab-daily-btn');
+      var wBtn = document.getElementById('chtab-weekly-btn');
+      if (dBtn) dBtn.textContent = dReady > 0 ? ('Daily Tasks (' + dReady + ')') : 'Daily Tasks';
+      if (wBtn) wBtn.textContent = wReady > 0 ? ('Weekly Tasks (' + wReady + ')') : 'Weekly Tasks';
+      if (list) {
+        list.innerHTML = '';
+        CHALLENGE_DEFS.forEach(function (def) {
+          var best = (save.challengeBest && save.challengeBest[def.id]) || 0;
+          var card = document.createElement('button');
+          card.type = 'button';
+          card.className = 'challenge-card';
+          card.innerHTML = '<div class="challenge-card-title"><span>' + def.name + ' (' + def.duration + 's)</span><span class="challenge-card-best">Best: ' + best + '</span></div>' +
+            '<div class="challenge-card-desc">' + def.desc + '</div>' +
+            '<div class="challenge-card-rew">Reward: $' + def.baseCash + '+ · +' + def.spReward + ' SP at 5+ pts</div>';
+          card.addEventListener('click', function () { startChallenge(def.id); });
+          list.appendChild(card);
+        });
+      }
+      renderTaskGroup('daily-tasks-list', DAILY_TASK_DEFS, save.dailyTasks, 'Daily Tasks · Refresh every day', 'Resets ' + todayString());
+      renderTaskGroup('weekly-tasks-list', WEEKLY_TASK_DEFS, save.weeklyTasks, 'Weekly Tasks · Refresh every Monday', 'Week ' + weekString());
+      setChallengeTab(currentChallengeTab);
     }
 
     dom.addEventListener('pointermove', function (e) {
@@ -7985,6 +8269,7 @@
       if (id === 'modal-daily') renderDaily();
       if (id === 'modal-skills') renderSkillTree();
       if (id === 'modal-quests') renderQuests();
+      if (id === 'modal-challenges') renderChallenges();
       if (id === 'modal-settings') renderSettings();
       if (id === 'modal-test') { renderWeapons(); renderUpgrades(); renderRebirth(); }
       if (id === 'modal-admin') renderAdmin();
@@ -8045,21 +8330,17 @@
         if (!unlocked) card.style.opacity = '0.86';
         var tag = m.cashMult > 1 ? ('<span class="world-tag world-' + m.id + '">' + m.cashMult + '× Cash</span>') : '';
         var gearTxt = (wCount || moCount) ? (' · ' + wCount + ' Weapons, ' + moCount + ' High-HP Morphs') : '';
-        var badge = active ? 'Current World' : (unlocked ? 'Travel Here' : ('Unlock: ' + m.unlockRebirths + 'R or $' + m.unlockCost.toLocaleString()));
+        var badge = active ? 'Current World' : (unlocked ? 'Travel Here' : ('Buy $' + m.unlockCost.toLocaleString()));
         card.innerHTML = '<div class="swatch" style="background:' + m.swatch + ';"></div><div class="pick-name">' + m.name + tag + '</div><div class="pick-desc">' + m.desc + gearTxt + '</div><div class="pick-badge">' + badge + '</div>';
         card.addEventListener('click', function () {
           if (!unlocked) {
-            if (save.rebirths >= m.unlockRebirths) {
-              if (save.unlockedWorlds.indexOf(m.id) === -1) save.unlockedWorlds.push(m.id);
-              playCoinChime(true);
-              say('Unlocked ' + m.name + '!', 3.2, false, true);
-            } else if (save.coins >= m.unlockCost) {
+            if (save.coins >= m.unlockCost) {
               save.coins -= m.unlockCost;
               if (save.unlockedWorlds.indexOf(m.id) === -1) save.unlockedWorlds.push(m.id);
               playCoinChime(true);
-              say('Unlocked ' + m.name + '!', 3.2, false, true);
+              say('Bought ' + m.name + '!', 3.2, false, true);
             } else {
-              card.querySelector('.pick-badge').textContent = 'Need ' + m.unlockRebirths + ' Rebirths or $' + m.unlockCost.toLocaleString();
+              card.querySelector('.pick-badge').textContent = 'Need $' + m.unlockCost.toLocaleString();
               return;
             }
           }
@@ -8222,41 +8503,80 @@
     }
 
     function renderQuests() {
+      ensureDailyQuestReset();
       var list = document.getElementById('quests-list'); if (!list) return;
       list.innerHTML = '';
       var spEl = document.getElementById('quests-sp-text');
       if (spEl) spEl.textContent = (save.skillPoints || 0) + ' SP';
+
+      // Daily Final Reward card (unlocks once all 6 daily quests are claimed)
+      var finalHost = document.getElementById('quest-final-box');
+      if (finalHost) {
+        var doneCount = getCompletedQuestCount();
+        var totalCount = QUEST_DEFS.length;
+        var allDone = doneCount >= totalCount;
+        var finalClaimed = !!save.dailyQuestFinalClaimed;
+        var finalReady = allDone && !finalClaimed;
+        var fRew = getQuestFinalReward();
+        var fPct = clamp((doneCount / totalCount) * 100, 0, 100);
+        finalHost.innerHTML = '';
+        var fc = document.createElement('div');
+        fc.className = 'quest-final-card' + (finalClaimed ? ' done' : (finalReady ? ' ready' : ''));
+        fc.innerHTML = '<div class="quest-final-head">' +
+          '<div><div class="quest-final-title">Daily Final Reward</div>' +
+          '<div class="quest-final-sub">Complete &amp; claim all ' + totalCount + ' quests today · Resets every day (' + todayString() + ')</div></div>' +
+          '<div class="quest-final-rew">+$' + fRew.cash.toLocaleString() + ' · +' + fRew.sp + ' SP · +' + fRew.trophies + ' Trophy</div></div>' +
+          '<div class="quest-bar-track"><div class="quest-bar-fill" style="width:' + fPct.toFixed(1) + '%;"></div></div>' +
+          '<div class="quest-foot"><span>' + doneCount + ' / ' + totalCount + ' Quests Finished</span></div>';
+        var fBtn = document.createElement('button');
+        fBtn.type = 'button';
+        fBtn.className = 'ui-btn ' + (finalClaimed ? 'green' : (finalReady ? 'gold' : ''));
+        fBtn.textContent = finalClaimed ? 'Claimed Today!' : (finalReady ? 'Claim Final Reward!' : doneCount + '/' + totalCount);
+        fBtn.disabled = !finalReady;
+        fBtn.addEventListener('click', function () {
+          if (save.dailyQuestFinalClaimed || getCompletedQuestCount() < QUEST_DEFS.length) return;
+          save.dailyQuestFinalClaimed = true;
+          save.coins += fRew.cash;
+          save.skillPoints = (save.skillPoints || 0) + fRew.sp;
+          save.bossTrophies = (save.bossTrophies || 0) + fRew.trophies;
+          writeSave(); playTrophyFanfare(); updateHUDStats(); renderQuests();
+          say('DAILY FINAL REWARD CLAIMED! +$' + fRew.cash.toLocaleString() + ', +' + fRew.sp + ' SP & +1 Trophy!', 4.2, true, true);
+        });
+        fc.querySelector('.quest-foot').appendChild(fBtn);
+        finalHost.appendChild(fc);
+      }
+
       QUEST_DEFS.forEach(function (q) {
-        var qs = getQuestState(q.id);
-        var target = getQuestTarget(q, qs.lv);
-        var cashRew = getQuestCashReward(q, qs.lv);
+        var qs = save.quests[q.id];
+        var target = getQuestTarget(q);
+        var cashRew = getQuestCashReward(q);
         var spRew = q.spReward;
-        var pct = clamp((qs.prog / target) * 100, 0, 100);
-        var ready = qs.prog >= target;
+        var claimed = !!qs.claimed;
+        var pct = claimed ? 100 : clamp((qs.prog / target) * 100, 0, 100);
+        var ready = !claimed && qs.prog >= target;
         var card = document.createElement('div');
-        card.className = 'quest-card' + (ready ? ' ready' : '');
+        card.className = 'quest-card' + (claimed ? ' done' : (ready ? ' ready' : ''));
         card.innerHTML = '<div class="quest-top">' +
           '<div class="quest-title-wrap">' +
             '<span class="quest-icon ' + (q.iconCls || '') + '">' + getQuestIconSVG(q.icon) + '</span>' +
-            '<div><div class="quest-name">' + q.name + ' <span style="font-size:11px;color:#fde047;font-family:var(--font-mono);">Tier ' + qs.lv + '</span></div>' +
+            '<div><div class="quest-name">' + q.name + ' <span style="font-size:11px;color:#fde047;font-family:var(--font-mono);">Daily</span></div>' +
             '<div class="quest-sub">' + (q.xmasSub || '') + '</div></div>' +
           '</div>' +
           '<div class="quest-reward">+$' + cashRew.toLocaleString() + ' · +' + spRew + ' SP</div></div>' +
           '<div class="quest-bar-track"><div class="quest-bar-fill" style="width:' + pct.toFixed(1) + '%;"></div></div>' +
-          '<div class="quest-foot"><span>' + formatHP(Math.min(qs.prog, target)) + ' / ' + formatHP(target) + '</span></div>';
+          '<div class="quest-foot"><span>' + formatHP(claimed ? target : Math.min(qs.prog, target)) + ' / ' + formatHP(target) + '</span></div>';
         var btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'ui-btn ' + (ready ? 'gold' : '');
-        btn.textContent = ready ? 'Claim Gift!' : Math.round(pct) + '%';
+        btn.className = 'ui-btn ' + (claimed ? 'green' : (ready ? 'gold' : ''));
+        btn.textContent = claimed ? 'Done' : (ready ? 'Claim Gift!' : Math.round(pct) + '%');
         btn.disabled = !ready;
         btn.addEventListener('click', function () {
-          if (qs.prog < target) return;
-          qs.prog = Math.max(0, qs.prog - target);
-          qs.lv += 1;
+          if (qs.claimed || qs.prog < target) return;
+          qs.claimed = true;
           save.coins += cashRew;
           save.skillPoints = (save.skillPoints || 0) + spRew;
           writeSave(); playGiftUnwrapSound(); updateHUDStats(); renderQuests();
-          say('Unwrapped ' + q.name + ' reward! +' + spRew + ' SP!', 2.8, false, false);
+          say('Claimed ' + q.name + '! (' + getCompletedQuestCount() + '/' + QUEST_DEFS.length + ' toward Final Reward)', 2.8, false, false);
         });
         card.querySelector('.quest-foot').appendChild(btn);
         list.appendChild(card);
@@ -8422,9 +8742,14 @@
 
     function setTestTab(tab) {
       document.querySelectorAll('[data-testtab]').forEach(function (x) { x.classList.toggle('active', x.dataset.testtab === tab); });
+      var isUpgradesOnly = tab === 'upgrades';
+      var quickRow = document.getElementById('test-quick-actions');
+      var tabRow = document.getElementById('test-modal-tabs');
+      if (quickRow) quickRow.style.display = isUpgradesOnly ? 'none' : 'flex';
+      if (tabRow) tabRow.style.display = isUpgradesOnly ? 'none' : 'flex';
       document.getElementById('weapon-filters').style.display = tab === 'weapons' ? 'flex' : 'none';
       document.getElementById('weapons-list').style.display = tab === 'weapons' ? 'flex' : 'none';
-      document.getElementById('upgrades-list').style.display = tab === 'upgrades' ? 'flex' : 'none';
+      document.getElementById('upgrades-list').style.display = isUpgradesOnly ? 'flex' : 'none';
       document.getElementById('rebirth-panel').style.display = tab === 'rebirth' ? 'flex' : 'none';
       var titleEl = document.getElementById('test-modal-title');
       var subEl = document.getElementById('test-modal-sub');
@@ -8432,9 +8757,9 @@
         titleEl.textContent = 'Weapons';
         subEl.textContent = WEAPONS.length + ' balanced weapons including festive, Void, Celestial & Ascension gear (plus DEV weapons in Admin).';
         renderWeapons();
-      } else if (tab === 'upgrades') {
-        titleEl.textContent = 'Upgrades & Test';
-        subEl.textContent = 'Upgrade passive cash/sec, damage, claim bonus drops & trigger Cash Surges.';
+      } else if (isUpgradesOnly) {
+        titleEl.textContent = 'Upgrades';
+        subEl.textContent = 'Buy permanent upgrades for passive cash/sec, damage, throw power & hangtime.';
         renderUpgrades();
       } else {
         titleEl.textContent = 'Rebirth, Prestige & Ascension';
@@ -9197,7 +9522,8 @@
           ['Two-finger pinch on screen', 'Zoom In / Out'],
           ['Aim / Grab button', 'Toggle Shoot or Ragdoll Grab'],
           ['Reset button', 'Stand Dummy Back Up'],
-          ['Bottom hotbar slots', 'Tap to Swap Weapons']
+          ['Bottom hotbar slots', 'Tap to Swap Weapons'],
+          ['Install as full-screen app', 'Install App / Add to Home Screen']
         ]
       },
       {
@@ -9240,8 +9566,9 @@
         icon: '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',
         desc: 'Buy Morphs for stronger passive cash/sec and bigger boss fights, spend Skill Points in the Skills Tree, and unlock higher worlds for huge cash multipliers and special weapons.',
         tips: [
-          ['Starter worlds (free)', 'City · Meadow · Snow · Rooftop · Lab'],
-          ['Unlockable endgame worlds', 'Volcano → Cyber → Void → Celestial'],
+          ['Starter world (free)', 'First City'],
+          ['Buy worlds with Cash', 'Meadow ($1.5K) → Lab ($45K)'],
+          ['Endgame worlds', 'Volcano → Cyber → Void → Celestial'],
           ['Passive income + boss HP', 'Morphs Menu'],
           ['Permanent power boosts', 'Skills Tree & Upgrades']
         ]
@@ -10557,6 +10884,73 @@
       else window.requestAnimationFrame(animate);
     }
     animate();
+
+    /* =========================================================================
+     * Android / PWA Install Prompt, Offline Status & Service Worker
+     * ========================================================================= */
+    var deferredInstallPrompt = null;
+    var installBtnEl = document.getElementById('btn-install-app');
+    var installTxtEl = document.getElementById('install-btn-text');
+    var offlineBadgeEl = document.getElementById('offline-badge');
+
+    function isStandaloneApp() {
+      return window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: fullscreen)').matches) || window.navigator.standalone === true;
+    }
+    function isIOSDevice() {
+      var ua = window.navigator.userAgent || '';
+      return /iphone|ipad|ipod/i.test(ua) || (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
+    }
+    function refreshInstallBtn() {
+      if (!installBtnEl) return;
+      if (isStandaloneApp()) { installBtnEl.style.display = 'none'; return; }
+      if (deferredInstallPrompt) {
+        installBtnEl.style.display = 'inline-flex';
+        if (installTxtEl) installTxtEl.textContent = 'Install App';
+      } else if (isIOSDevice()) {
+        installBtnEl.style.display = 'inline-flex';
+        if (installTxtEl) installTxtEl.textContent = 'Install (iOS)';
+      } else {
+        installBtnEl.style.display = 'none';
+      }
+    }
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      refreshInstallBtn();
+    });
+    window.addEventListener('appinstalled', function () {
+      deferredInstallPrompt = null;
+      refreshInstallBtn();
+      say('Dummy Test Cell 3D installed!', 3.0, false, false);
+    });
+    if (installBtnEl) {
+      installBtnEl.addEventListener('click', function () {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          deferredInstallPrompt.userChoice.then(function () {
+            deferredInstallPrompt = null;
+            refreshInstallBtn();
+          }).catch(function () {});
+        } else if (isIOSDevice()) {
+          openModal('modal-install-ios');
+        }
+      });
+    }
+    refreshInstallBtn();
+
+    function refreshOfflineBadge() {
+      if (!offlineBadgeEl) return;
+      offlineBadgeEl.classList.toggle('show', window.navigator.onLine === false);
+    }
+    window.addEventListener('online', refreshOfflineBadge);
+    window.addEventListener('offline', refreshOfflineBadge);
+    refreshOfflineBadge();
+
+    if ('serviceWorker' in navigator && (window.location.protocol === 'https:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
   })();
   </script>
 </body>
