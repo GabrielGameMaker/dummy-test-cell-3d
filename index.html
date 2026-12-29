@@ -1087,12 +1087,29 @@
 
     .error-overlay {
       position: fixed; inset: 0; z-index: 300; display: none;
-      align-items: center; justify-content: center; background: var(--canvas-deep); padding: 24px; text-align: center;
+      align-items: center; justify-content: center; background: rgba(5, 11, 22, 0.94); padding: 20px; text-align: center;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     }
     .error-card {
-      max-width: 420px; background: rgba(11, 20, 36, 0.9);
-      border: 1px solid var(--hairline-strong); border-radius: 16px; padding: 28px; color: #fff;
+      max-width: 440px; width: 92vw; background: rgba(11, 20, 36, 0.96);
+      border: 1px solid rgba(251, 113, 133, 0.55); border-radius: 18px; padding: 24px 22px; color: #fff;
+      box-shadow: 0 20px 56px rgba(0, 0, 0, 0.6);
     }
+    .error-code-pill {
+      display: inline-block; padding: 4px 11px; border-radius: 999px; margin-bottom: 10px;
+      background: rgba(225, 29, 72, 0.24); border: 1px solid rgba(251, 113, 133, 0.65);
+      color: #fecdd3; font-family: var(--font-mono); font-size: 11.5px; font-weight: 800; letter-spacing: 0.06em;
+    }
+    .error-card h2 { margin: 0 0 8px; font-family: var(--font-display); font-size: 20px; font-weight: 800; color: #fff; }
+    .error-card p { margin: 0 0 12px; font-size: 13px; color: #cbd5e1; line-height: 1.48; }
+    .error-detail-box {
+      padding: 8px 10px; border-radius: 9px; margin-bottom: 14px; text-align: left;
+      background: rgba(4, 9, 18, 0.72); border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fda4af; font-family: var(--font-mono); font-size: 10.5px; line-height: 1.4;
+      word-break: break-word; max-height: 84px; overflow-y: auto;
+    }
+    .error-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+    .error-copy-msg { margin: 8px 0 0; font-family: var(--font-mono); font-size: 10.5px; color: #6ee7b7; min-height: 14px; }
 
     /* Sleek Linux Terminal Admin Console */
     #modal-admin .modal-card {
@@ -1156,16 +1173,49 @@
 
     /* Responsive Mobile & Reduced Motion */
     @media (max-width: 780px) {
-      .hud-left-rail { top: 10px; left: 10px; bottom: 54px; width: min(206px, 50vw); gap: 6px; }
-      .hud-left { padding: 10px; gap: 6px; }
-      .hud-actions { padding: 7px; gap: 5px; }
-      .hud-actions-grid { grid-template-columns: 1fr; gap: 4px; }
-      .game-btn { height: 30px; padding: 0 8px; font-size: 11px; }
-      .xmas-banner { font-size: 11px; padding: 6px 12px; bottom: 10px; }
-      .modal-backdrop { padding: 8px; }
-      .modal-card { max-height: calc(100vh - 16px); padding: 18px; }
-      .main-menu-screen { padding: 24px 20px; align-items: flex-end; }
-      .menu-game-title { font-size: 36px; }
+      .hud-left-rail { top: calc(8px + env(safe-area-inset-top, 0px)); left: calc(8px + env(safe-area-inset-left, 0px)); bottom: calc(52px + env(safe-area-inset-bottom, 0px)); width: min(168px, 44vw); gap: 5px; }
+      .hud-left { padding: 7px 8px; gap: 4px; border-radius: 11px; }
+      .hud-left .xmas-lights { display: none; }
+      .hud-title { font-size: 13px; }
+      .hud-instruct { display: none; }
+      .stat-block { gap: 2px; margin-top: 0; }
+      .stat-bar-track { height: 4.5px; }
+      .stat-label, .stat-row-bottom { font-size: 9.2px; }
+      .stat-row-bottom { padding-top: 3px; }
+      .switch-user-btn { padding: 2px 5px; font-size: 9px; border-radius: 5px; }
+      .hud-actions { padding: 5px 6px; gap: 4px; max-height: 46vh; max-height: 46dvh; border-radius: 11px; }
+      .hud-actions.collapsed { padding: 5px 8px; }
+      .hud-actions-header { font-size: 10.5px; gap: 7px; }
+      .rail-toggle-btn { height: 20px; padding: 0 7px; font-size: 9.5px; border-radius: 6px; }
+      .hud-actions-grid { grid-template-columns: 1fr; gap: 3px; }
+      .game-btn { height: 26px; padding: 0 7px; font-size: 10px; gap: 5px; border-radius: 7px; }
+      .game-btn svg { width: 11.5px; height: 11.5px; }
+      .event-hud-stack { top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(8px + env(safe-area-inset-right, 0px)); max-width: min(186px, 48vw); gap: 4px; }
+      .event-pill { padding: 5px 8px; font-size: 9.5px; border-radius: 9px; }
+      .event-pill-title { font-size: 10.5px; gap: 5px; }
+      .event-pill-time { font-size: 9.5px; }
+      .event-pill-sub { font-size: 9px; }
+      .xmas-banner { font-size: 9.5px; padding: 4px 10px; bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
+      .modal-backdrop { padding: 6px; }
+      .modal-card { max-height: calc(100vh - 12px); max-height: calc(100dvh - 12px); padding: 13px 14px; border-radius: 15px; }
+      .modal-head { margin-bottom: 10px; gap: 8px; }
+      .modal-title { font-size: 18px; }
+      .modal-sub { font-size: 11px; }
+      .modal-close { width: 30px; height: 30px; font-size: 17px; border-radius: 8px; }
+      .card-grid { gap: 7px; }
+      .main-menu-screen { padding: 16px 14px; align-items: flex-end; }
+      .main-menu-card { gap: 9px; width: min(320px, 92vw); }
+      .menu-game-title { font-size: clamp(26px, 7.2vw, 34px); }
+      .menu-player-bar { font-size: 11.5px; }
+      .menu-btn-stack { max-width: 260px; gap: 7px; margin-top: 4px; }
+      .menu-primary-btn { height: 44px; font-size: 15px; border-radius: 11px; }
+      .menu-sec-row { gap: 7px; }
+      .menu-sec-btn { height: 35px; font-size: 11.5px; border-radius: 9px; }
+      .touch-btn.fire { width: 58px; height: 58px; font-size: 11.5px; }
+      .touch-btn.mini { min-width: 40px; height: 30px; padding: 0 7px; font-size: 10px; }
+      .floating-status-row { gap: 4px; }
+      .report-bug-btn { height: 25px; padding: 0 8px; font-size: 10px; }
+      .inspect-hint-btn { padding: 4px 7px; font-size: 9.5px; }
     }
     @media (max-width: 720px) {
       .skill-tree-wrap { height: 530px; overflow-x: auto; }
@@ -1438,11 +1488,59 @@
     .menu-open-hud-hide.mobile-touch-bar { display: none !important; }
 
     @media (max-width: 780px) {
-      .boss-hud-bar { width: min(300px, 60vw); top: calc(10px + env(safe-area-inset-top, 0px)); padding: 7px 10px; }
-      .floating-status-row { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); right: calc(10px + env(safe-area-inset-right, 0px)); }
-      .weapon-hotbar { bottom: calc(48px + env(safe-area-inset-bottom, 0px)); }
-      .xmas-banner { bottom: calc(8px + env(safe-area-inset-bottom, 0px)); }
-      .hud-left-rail { left: calc(10px + env(safe-area-inset-left, 0px)); top: calc(10px + env(safe-area-inset-top, 0px)); }
+      .boss-hud-bar { width: min(260px, 56vw); top: calc(8px + env(safe-area-inset-top, 0px)); padding: 6px 9px; }
+      .floating-status-row { bottom: calc(88px + env(safe-area-inset-bottom, 0px)); right: calc(8px + env(safe-area-inset-right, 0px)); }
+      .weapon-hotbar { bottom: calc(36px + env(safe-area-inset-bottom, 0px)); }
+      .xmas-banner { bottom: calc(6px + env(safe-area-inset-bottom, 0px)); }
+      .hud-left-rail { left: calc(8px + env(safe-area-inset-left, 0px)); top: calc(8px + env(safe-area-inset-top, 0px)); }
+    }
+    @media (max-height: 520px) and (orientation: landscape) {
+      .hud-left-rail {
+        top: calc(8px + env(safe-area-inset-top, 0px));
+        left: calc(8px + env(safe-area-inset-left, 0px));
+        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+        width: min(192px, 28vw); gap: 5px;
+      }
+      .hud-left { padding: 6px 8px; gap: 3px; border-radius: 10px; }
+      .hud-left .xmas-lights, .hud-instruct { display: none; }
+      .hud-title { font-size: 12.5px; }
+      .stat-bar-track { height: 4px; }
+      .stat-label, .stat-row-bottom { font-size: 9px; }
+      .stat-row-bottom { padding-top: 2px; }
+      .switch-user-btn { padding: 1.5px 5px; font-size: 8.5px; }
+      .hud-actions { padding: 5px 6px; gap: 4px; max-height: calc(100vh - 120px); max-height: calc(100dvh - 120px); border-radius: 10px; }
+      .hud-actions.collapsed { padding: 4px 8px; }
+      .hud-actions-header { font-size: 10px; }
+      .rail-toggle-btn { height: 19px; padding: 0 6px; font-size: 9px; }
+      .hud-actions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
+      .game-btn { height: 25px; padding: 0 5px; font-size: 9.2px; gap: 3px; border-radius: 6px; }
+      .game-btn svg { width: 10px; height: 10px; }
+      .event-hud-stack { top: calc(8px + env(safe-area-inset-top, 0px)); right: calc(8px + env(safe-area-inset-right, 0px)); max-width: min(210px, 32vw); gap: 4px; }
+      .event-pill { padding: 4px 8px; font-size: 9.2px; border-radius: 8px; }
+      .event-pill-title { font-size: 10px; gap: 5px; }
+      .event-pill-sub { font-size: 8.5px; }
+      .xmas-banner { display: none; }
+      .weapon-hotbar { bottom: calc(8px + env(safe-area-inset-bottom, 0px)); padding: 3px 5px; gap: 4px; }
+      .hotbar-slot { min-width: 52px; font-size: 9.5px; padding: 4px 6px; }
+      .mobile-touch-bar { display: flex; bottom: calc(52px + env(safe-area-inset-bottom, 0px)); right: calc(10px + env(safe-area-inset-right, 0px)); gap: 5px; }
+      .touch-btn.fire { width: 52px; height: 52px; font-size: 10.5px; }
+      .touch-btn.mini { min-width: 38px; height: 27px; padding: 0 6px; font-size: 9.5px; border-radius: 8px; }
+      .floating-status-row { bottom: calc(144px + env(safe-area-inset-bottom, 0px)); right: calc(10px + env(safe-area-inset-right, 0px)); gap: 4px; }
+      .report-bug-btn { height: 24px; padding: 0 8px; font-size: 9.5px; }
+      .inspect-hint-btn { padding: 4px 7px; font-size: 9px; }
+      .boss-hud-bar { top: calc(8px + env(safe-area-inset-top, 0px)); width: min(300px, 38vw); padding: 6px 9px; }
+      .main-menu-screen { padding: 14px calc(18px + env(safe-area-inset-left, 0px)); align-items: center; }
+      .main-menu-card { gap: 7px; width: min(290px, 60vw); }
+      .menu-game-title { font-size: 28px; }
+      .menu-player-bar { font-size: 11px; }
+      .menu-btn-stack { max-width: 248px; gap: 6px; margin-top: 2px; }
+      .menu-primary-btn { height: 40px; font-size: 14px; border-radius: 10px; }
+      .menu-sec-btn { height: 32px; font-size: 11px; border-radius: 8px; }
+      .modal-backdrop { padding: 6px calc(8px + env(safe-area-inset-right, 0px)) 6px calc(8px + env(safe-area-inset-left, 0px)); }
+      .modal-card { max-height: calc(100vh - 12px); max-height: calc(100dvh - 12px); padding: 12px 14px; border-radius: 14px; }
+      .modal-head { margin-bottom: 8px; }
+      .modal-title { font-size: 17px; }
+      .modal-sub { font-size: 10.5px; }
     }
     @media (prefers-reduced-motion: reduce) {
       .xmas-bulb, .event-pill.active-dev, .ui-snow-layer::before, .ui-snow-layer::after { animation: none !important; }
@@ -1463,6 +1561,171 @@
       background: rgba(16, 185, 129, 0.24);
       border-color: rgba(52, 211, 153, 0.72);
       color: #d1fae5;
+    }
+    .game-btn.toy-on {
+      background: rgba(56, 189, 248, 0.22);
+      border-color: rgba(125, 211, 252, 0.72);
+      color: #e0f2fe;
+    }
+    .stats-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 9px; margin-bottom: 12px;
+    }
+    .stat-tile {
+      padding: 11px 12px; border-radius: 12px;
+      background: rgba(15, 23, 42, 0.56); border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .stat-tile-label {
+      font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--ink-muted); margin-bottom: 4px;
+    }
+    .stat-tile-val {
+      font-family: var(--font-display); font-size: 18px; font-weight: 800; color: #f8fafc;
+    }
+    /* Owner Report Notifications (visible only for The_Owner) */
+    .owner-inbox-btn {
+      pointer-events: auto; display: inline-flex; align-items: center; gap: 6px;
+      height: 30px; padding: 0 11px; border-radius: 999px;
+      background: rgba(245, 185, 66, 0.2); border: 1px solid rgba(251, 191, 36, 0.7);
+      color: #fef3c7; font-family: var(--font-body); font-size: 11.5px; font-weight: 700;
+      cursor: pointer; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.34);
+      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+    .owner-inbox-btn:hover { background: rgba(245, 185, 66, 0.3); transform: translateY(-1px); }
+    .owner-inbox-btn.hidden { display: none; }
+    .owner-inbox-btn.has-unread {
+      border-color: #fb7185; background: rgba(225, 29, 72, 0.28); color: #fff1f2;
+      box-shadow: 0 0 16px rgba(244, 63, 94, 0.45), 0 6px 18px rgba(0, 0, 0, 0.34);
+    }
+    .owner-badge-count {
+      min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18); color: #fff;
+      font-family: var(--font-mono); font-size: 10px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .owner-inbox-btn.has-unread .owner-badge-count { background: #f43f5e; color: #fff; }
+    .owner-toast {
+      position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); left: 50%; transform: translateX(-50%) translateY(-16px);
+      z-index: 98; max-width: min(440px, 92vw);
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px; border-radius: 13px;
+      background: rgba(15, 23, 42, 0.94); border: 1px solid rgba(251, 191, 36, 0.72);
+      color: #f8fafc; font-size: 12px; font-weight: 600;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      opacity: 0; pointer-events: none; transition: opacity 200ms ease, transform 220ms var(--ease-out);
+      cursor: pointer;
+    }
+    .owner-toast.show { opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0); }
+    .owner-toast-dot { width: 9px; height: 9px; border-radius: 999px; background: #fb7185; flex-shrink: 0; box-shadow: 0 0 10px #f43f5e; }
+    .owner-toast-body { display: flex; flex-direction: column; gap: 1px; }
+    .owner-toast-title { font-family: var(--font-display); font-size: 12.5px; font-weight: 800; color: #fde68a; }
+    .owner-toast-sub { font-size: 11px; color: #cbd5e1; line-height: 1.3; }
+    .owner-toast-close {
+      background: none; border: none; color: #94a3b8; font-size: 16px; cursor: pointer;
+      padding: 0 4px; margin-left: auto; line-height: 1;
+    }
+    .owner-kpi-row {
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin-bottom: 10px;
+    }
+    .owner-kpi {
+      padding: 8px 10px; border-radius: 10px;
+      background: rgba(15, 23, 42, 0.62); border: 1px solid rgba(255, 255, 255, 0.1);
+      text-align: center;
+    }
+    .owner-kpi-num { font-family: var(--font-display); font-size: 17px; font-weight: 800; color: #f8fafc; line-height: 1.1; }
+    .owner-kpi-num.unread { color: #fb7185; }
+    .owner-kpi-num.open { color: #fde047; }
+    .owner-kpi-num.fixed { color: #6ee7b7; }
+    .owner-kpi-lbl { font-family: var(--font-mono); font-size: 9.5px; color: var(--ink-muted); text-transform: uppercase; margin-top: 2px; }
+    .owner-filter-row { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+    .owner-filter-btn {
+      padding: 4px 9px; border-radius: 8px; font-size: 11px; font-weight: 600;
+      background: rgba(255, 255, 255, 0.06); border: 1px solid var(--hairline);
+      color: var(--ink-muted); cursor: pointer;
+    }
+    .owner-filter-btn.active { background: rgba(245, 185, 66, 0.22); border-color: var(--accent); color: #fde68a; }
+    .owner-report-list { display: flex; flex-direction: column; gap: 10px; max-height: 54vh; overflow-y: auto; padding-right: 2px; }
+    .owner-report-card {
+      padding: 12px; border-radius: 12px;
+      background: rgba(15, 23, 42, 0.68); border: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .owner-report-card.unread { border-color: rgba(251, 113, 133, 0.68); box-shadow: inset 3px 0 0 #fb7185; }
+    .owner-report-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; }
+    .owner-report-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 10.5px; color: #cbd5e1; }
+    .owner-cat-pill {
+      padding: 2px 7px; border-radius: 999px; font-size: 10px; font-weight: 700;
+      background: rgba(56, 189, 248, 0.2); border: 1px solid rgba(56, 189, 248, 0.48); color: #bae6fd;
+    }
+    .owner-cat-pill.bug { background: rgba(244, 63, 94, 0.22); border-color: rgba(251, 113, 133, 0.52); color: #fecdd3; }
+    .owner-cat-pill.idea { background: rgba(16, 185, 129, 0.2); border-color: rgba(52, 211, 153, 0.5); color: #a7f3d0; }
+    .owner-unread-dot { width: 7px; height: 7px; border-radius: 999px; background: #fb7185; display: inline-block; }
+    .owner-report-desc { font-size: 13px; color: #f8fafc; line-height: 1.48; white-space: pre-wrap; word-break: break-word; }
+    .owner-detail-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); gap: 5px;
+      padding: 8px; border-radius: 9px; background: rgba(4, 9, 18, 0.52); border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .owner-detail-cell { font-size: 10.5px; color: #cbd5e1; line-height: 1.3; }
+    .owner-detail-cell span { display: block; font-family: var(--font-mono); font-size: 9px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.04em; }
+    .owner-report-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .owner-act-btn {
+      padding: 4px 9px; border-radius: 7px; font-size: 10.5px; font-weight: 700;
+      background: rgba(255, 255, 255, 0.07); border: 1px solid var(--hairline);
+      color: #e2e8f0; cursor: pointer;
+    }
+    .owner-act-btn:hover { background: rgba(255, 255, 255, 0.14); }
+    .owner-act-btn.good { background: rgba(16, 185, 129, 0.2); border-color: rgba(52, 211, 153, 0.5); color: #a7f3d0; }
+    .owner-act-btn.danger { background: rgba(225, 29, 72, 0.18); border-color: rgba(251, 113, 133, 0.48); color: #fecdd3; }
+    .owner-note-row { display: flex; gap: 6px; align-items: center; }
+    .owner-note-input {
+      flex: 1; padding: 5px 8px; border-radius: 8px;
+      background: rgba(4, 9, 18, 0.68); border: 1px solid var(--hairline);
+      color: #f8fafc; font-size: 11px; font-family: var(--font-body);
+    }
+    .owner-note-input:focus { outline: none; border-color: var(--accent); }
+    @media (max-width: 780px) {
+      .owner-inbox-btn { height: 25px; padding: 0 8px; font-size: 10px; }
+      .owner-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .app-version-tag {
+      position: fixed; right: calc(14px + env(safe-area-inset-right, 0px)); bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+      letter-spacing: 0.04em; color: rgba(226, 232, 240, 0.56);
+      pointer-events: none; user-select: none;
+    }
+    .hud-title-row {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 6px;
+    }
+    .hud-version-tag {
+      font-family: var(--font-mono); font-size: 9.5px; font-weight: 600;
+      color: rgba(203, 213, 225, 0.58); letter-spacing: 0.03em; flex-shrink: 0;
+    }
+    @media (max-width: 780px) {
+      .hud-version-tag { font-size: 8.5px; }
+      .app-version-tag { font-size: 9.5px; }
+    }
+    /* Anti-Cheat Shield Toast & Owner Category Pill */
+    .owner-cat-pill.anticheat {
+      background: rgba(168, 85, 247, 0.24); border-color: rgba(192, 132, 252, 0.62); color: #f3e8ff;
+    }
+    .ac-toast {
+      position: fixed; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); left: 50%; transform: translateX(-50%) translateY(14px);
+      z-index: 97; max-width: min(400px, 92vw);
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 8px 14px; border-radius: 12px;
+      background: rgba(30, 14, 48, 0.94); border: 1px solid rgba(192, 132, 252, 0.72);
+      color: #f3e8ff; font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
+      pointer-events: none; opacity: 0; transition: opacity 180ms ease, transform 200ms var(--ease-out);
+    }
+    .ac-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .ac-shield-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 10px; border-radius: 999px;
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+      background: rgba(168, 85, 247, 0.18); border: 1px solid rgba(192, 132, 252, 0.52); color: #e9d5ff;
+      white-space: nowrap;
     }
   </style>
 
@@ -1574,6 +1837,7 @@
         <button type="button" class="menu-link-btn" id="btn-menu-switch-user">Switch User</button>
       </div>
     </div>
+    <span class="app-version-tag" id="version-tag-menu">v2.7.1</span>
   </div>
 
   <!-- 3D Viewport -->
@@ -1605,7 +1869,10 @@
       <div class="xmas-lights" aria-hidden="true">
         <span class="xmas-bulb r"></span><span class="xmas-bulb y"></span><span class="xmas-bulb g"></span><span class="xmas-bulb b"></span><span class="xmas-bulb p"></span><span class="xmas-bulb y"></span><span class="xmas-bulb r"></span><span class="xmas-bulb g"></span>
       </div>
-      <h1 class="hud-title">Dummy Test Cell 3D</h1>
+      <div class="hud-title-row">
+        <h1 class="hud-title">Dummy Test Cell 3D</h1>
+        <span class="hud-version-tag" id="version-tag-hud">v2.7.1</span>
+      </div>
       <p class="hud-instruct" id="hud-instruct">Hold the crosshair on the dummy to aim.<br />Click to shoot.</p>
       <div class="stat-block">
         <div class="stat-bar-track"><div class="stat-bar-fill" id="hp-fill"></div></div>
@@ -1684,6 +1951,16 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             How to Play
           </button>
+          <button type="button" class="game-btn" id="btn-achievements">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+            <span id="achievements-btn-text">Trophies</span>
+          </button>
+          <button type="button" class="game-btn" id="btn-stats">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            Stats
+          </button>
+          <button type="button" class="game-btn" id="btn-gravity" title="Cycle Earth, Moon, and Zero-G gravity">Gravity: Earth</button>
+          <button type="button" class="game-btn" id="btn-slowmo" title="Toggle dramatic slow-motion physics">Slow-Mo: Off</button>
           <button type="button" class="game-btn" id="btn-reset">Reset</button>
           <button type="button" class="game-btn install-ready" id="btn-install-app" style="display:none;">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -1695,6 +1972,7 @@
     </nav>
   </div>
   <div class="offline-badge" id="offline-badge" role="status" aria-live="polite"><span class="offline-dot"></span>Offline Mode — Cached</div>
+  <div class="ac-toast" id="ac-toast" role="status" aria-live="polite">🛡️ Anti-Cheat Shield Active</div>
 
   <!-- Live Combo Streak Pill & DPS Meter -->
   <div class="combo-pill" id="combo-pill" aria-live="polite"></div>
@@ -1736,15 +2014,29 @@
     <div class="buff-pill hidden" id="gift-buff-pill">Present Buff: 2x Cash (15s)</div>
     <button type="button" class="action-chip-btn hidden" id="btn-blizzard-snow">Blizzard Snowball: Off [B]</button>
     <button type="button" class="inspect-hint-btn" id="btn-inspect-weapon" title="Inspect current weapon (F)">Inspect [F]</button>
+    <button type="button" class="owner-inbox-btn hidden" id="btn-owner-inbox" title="Owner Report Notifications (The_Owner only)">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+      <span>Reports</span>
+      <span class="owner-badge-count" id="owner-inbox-badge">0</span>
+    </button>
     <button type="button" class="report-bug-btn" id="btn-report-bug" title="Spot a bug or have an idea?">
       <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2l1.88 1.88"/><path d="M14.12 3.88L16 2"/><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1"/><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6"/><path d="M12 20v-9"/><path d="M6.53 9C4.6 8.8 3 7.1 3 5"/><path d="M6 13H2"/><path d="M3 21c0-2.1 1.7-3.9 3.8-4"/><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4"/><path d="M22 13h-4"/><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4"/></svg>
       <span>Wanna Report A Bug?</span>
     </button>
   </div>
+  <div class="owner-toast" id="owner-report-toast" role="status" aria-live="polite">
+    <span class="owner-toast-dot"></span>
+    <div class="owner-toast-body">
+      <span class="owner-toast-title" id="owner-toast-title">New Report Notification</span>
+      <span class="owner-toast-sub" id="owner-toast-sub">Tap to inspect full details in Owner Inbox.</span>
+    </div>
+    <button type="button" class="owner-toast-close" id="owner-toast-close" aria-label="Dismiss">&times;</button>
+  </div>
 
   <!-- Mobile & Tablet Touch Controls (shown on touch devices / narrow screens) -->
   <div class="mobile-touch-bar" id="mobile-touch-bar" aria-label="Touch controls">
     <div class="touch-sub-row">
+      <button type="button" class="touch-btn mini" id="touch-rotate-btn" title="Rotate screen orientation">↺</button>
       <button type="button" class="touch-btn mini" id="touch-mode-btn">Aim</button>
       <button type="button" class="touch-btn mini" id="touch-reset-btn">Reset</button>
     </div>
@@ -1891,7 +2183,7 @@
     <div class="modal-card" style="width:min(640px,95vw);">
       <div class="modal-head">
         <div>
-          <h2 class="modal-title">Update Log (v0.1 → v2.6)</h2>
+          <h2 class="modal-title">Update Log (v0.1 → v2.7.1)</h2>
           <p class="modal-sub">Every update step by step, from the very first prototype to the latest build!</p>
         </div>
         <button type="button" class="modal-close" data-close="modal-changelog" aria-label="Close">&times;</button>
@@ -2017,16 +2309,28 @@
             <li>Upgraded <strong>Aim Dodge AI</strong>: now whenever your <strong>mouse cursor OR crosshair</strong> points at the dummy (even in Grab mode!), he immediately reacts and sprints away!</li>
           </ul>
         </div>
-        <div class="changelog-entry" style="border-color:rgba(74,222,128,0.5);">
+        <div class="changelog-entry">
           <div class="changelog-head">
             <span class="changelog-ver">v2.7 — First City, Greetings, Calm Music &amp; Linux Console</span>
-            <span class="changelog-badge new">Latest</span>
+            <span class="changelog-badge">Update</span>
           </div>
           <ul class="changelog-list">
             <li>Upgraded the starter world into <strong>First City</strong> with cozy street lamps, plaza benches, trees, crosswalks &amp; warm twilight buildings!</li>
             <li>Added animated <strong>Greeting Banners</strong> with rotating friendly messages whenever you enter the menu or hit PLAY.</li>
             <li>Added gentle procedural <strong>Calm Ambient Music</strong> (with toggle &amp; volume slider in Settings) and confirmed a <strong>100% Ad-Free</strong> experience.</li>
             <li>Upgraded the Owner Admin Panel into a detailed <strong>Linux Terminal Console</strong> with live neofetch stats, an interactive CLI, and 2 new OWNER-only DEV weapons: <strong>Linux Plush</strong> &amp; <strong>Linux Gun</strong>!</li>
+          </ul>
+        </div>
+        <div class="changelog-entry" style="border-color:rgba(74,222,128,0.5);">
+          <div class="changelog-head">
+            <span class="changelog-ver">v2.7.1 — Mobile Rotation, Trophies, Stats &amp; Owner Inbox</span>
+            <span class="changelog-badge new">Latest</span>
+          </div>
+          <ul class="changelog-list">
+            <li>Added compact <strong>Phone Menus &amp; Landscape Rotation</strong> support, two-finger camera rotation, a quick rotate button, and a <strong>Screen Rotation</strong> setting!</li>
+            <li>Added <strong>Trophies</strong> (12 claimable lifetime achievements), <strong>Stats</strong> (with Copy Stats), quick <strong>Gravity</strong> / <strong>Slow-Mo</strong> buttons, and <strong>Low Graphics (Battery Saver)</strong>.</li>
+            <li>Added detailed <strong>Owner Report Notifications</strong> for <strong>The_Owner</strong> with unread badge, filters, device/world snapshots, and owner notes.</li>
+            <li>Added subtle <strong>v2.7.1</strong> version tags on the Main Menu, HUD, and bug reports so you always know which build is running!</li>
           </ul>
         </div>
       </div>
@@ -2087,6 +2391,14 @@
           <div><div class="setting-title">Snowfall Particles</div><div class="setting-desc">Toggle gentle falling snow for extra FPS.</div></div>
           <button type="button" class="ui-btn setting-toggle" id="set-snow">On</button>
         </div>
+        <div class="setting-row">
+          <div><div class="setting-title">Low Graphics (Battery Saver)</div><div class="setting-desc">Turns off shadows &amp; lowers pixel ratio for faster FPS on phones &amp; older laptops.</div></div>
+          <button type="button" class="ui-btn setting-toggle" id="set-lowgfx">Off</button>
+        </div>
+        <div class="setting-row">
+          <div><div class="setting-title">Screen Rotation (Mobile)</div><div class="setting-desc">Switch between Auto-Rotate, Landscape, or Portrait mode on phones &amp; tablets.</div></div>
+          <button type="button" class="ui-btn setting-toggle" id="set-orientation">Auto</button>
+        </div>
         <div class="setting-row" style="flex-direction:column;align-items:stretch;gap:6px;">
           <div style="display:flex;justify-content:space-between;align-items:center;">
             <div class="setting-title">Camera Sensitivity</div>
@@ -2101,6 +2413,10 @@
         <div class="setting-row" style="border-color:rgba(74,222,128,0.38);background:rgba(34,197,94,0.06);">
           <div><div class="setting-title" style="color:#86efac;">100% Ad-Free</div><div class="setting-desc">Zero ads, popups, banners, or tracking scripts.</div></div>
           <span class="adfree-pill">✓ AD-LESS</span>
+        </div>
+        <div class="setting-row" style="border-color:rgba(192,132,252,0.42);background:rgba(168,85,247,0.06);">
+          <div><div class="setting-title" style="color:#e9d5ff;">Anti-Cheat Shield</div><div class="setting-desc">Checks save integrity, blocks auto-clickers &amp; alerts The_Owner on tampering (Owner exempt).</div></div>
+          <span class="ac-shield-pill" id="set-ac-pill">✓ ACTIVE</span>
         </div>
       </div>
     </div>
@@ -2431,10 +2747,95 @@
     </div>
   </div>
 
-  <div class="error-overlay" id="error-overlay">
+  <!-- Achievements Trophy Case Modal -->
+  <div class="modal-backdrop" id="modal-achievements" role="dialog" aria-modal="true" aria-labelledby="ach-modal-title">
+    <div class="modal-card" style="width:min(640px,95vw);">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="ach-modal-title">Achievements Trophy Case</h2>
+          <p class="modal-sub">Complete lifetime milestones for bonus Cash &amp; Skill Points (SP)!</p>
+        </div>
+        <button type="button" class="modal-close" data-close="modal-achievements" aria-label="Close">&times;</button>
+      </div>
+      <div class="balance-line"><span>Unlocked &amp; claimed</span><strong id="ach-progress-text">0 / 12</strong></div>
+      <div class="list-stack" id="achievements-list"></div>
+    </div>
+  </div>
+
+  <!-- Player Stats Modal -->
+  <div class="modal-backdrop" id="modal-stats" role="dialog" aria-modal="true" aria-labelledby="stats-modal-title">
+    <div class="modal-card" style="width:min(620px,95vw);">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="stats-modal-title">Player Stats</h2>
+          <p class="modal-sub">Your lifetime stats &amp; multipliers — share them with your friends!</p>
+        </div>
+        <button type="button" class="modal-close" data-close="modal-stats" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body" style="max-height:72vh;overflow-y:auto;">
+        <div class="stats-grid" id="stats-grid"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:6px;">
+          <span class="hint-note" id="stats-copy-msg" style="margin:0;"></span>
+          <button type="button" class="ui-btn gold" id="btn-copy-stats">Copy Stats</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Owner Detailed Report Notifications Modal (The_Owner only) -->
+  <div class="modal-backdrop" id="modal-owner-reports" role="dialog" aria-modal="true" aria-labelledby="owner-reports-title">
+    <div class="modal-card" style="width:min(720px,96vw);">
+      <div class="modal-head">
+        <div>
+          <h2 class="modal-title" id="owner-reports-title">Owner Report Notifications</h2>
+          <p class="modal-sub">Detailed bug reports &amp; ideas inbox for <strong>The_Owner</strong> (live on this device &amp; browser tabs).</p>
+        </div>
+        <button type="button" class="modal-close" data-close="modal-owner-reports" aria-label="Close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="owner-kpi-row">
+          <div class="owner-kpi"><div class="owner-kpi-num" id="owner-kpi-total">0</div><div class="owner-kpi-lbl">Total</div></div>
+          <div class="owner-kpi"><div class="owner-kpi-num unread" id="owner-kpi-unread">0</div><div class="owner-kpi-lbl">Unread</div></div>
+          <div class="owner-kpi"><div class="owner-kpi-num open" id="owner-kpi-open">0</div><div class="owner-kpi-lbl">Open</div></div>
+          <div class="owner-kpi"><div class="owner-kpi-num fixed" id="owner-kpi-fixed">0</div><div class="owner-kpi-lbl">Fixed</div></div>
+        </div>
+        <div class="owner-filter-row" id="owner-filter-row">
+          <button type="button" class="owner-filter-btn active" data-ofilter="all">All</button>
+          <button type="button" class="owner-filter-btn" data-ofilter="unread">Unread</button>
+          <button type="button" class="owner-filter-btn" data-ofilter="open">Open</button>
+          <button type="button" class="owner-filter-btn" data-ofilter="fixed">Fixed</button>
+          <button type="button" class="owner-filter-btn" data-ofilter="Bug">Bug</button>
+          <button type="button" class="owner-filter-btn" data-ofilter="Balance">Balance</button>
+          <button type="button" class="owner-filter-btn" data-ofilter="Weapon/Morph">Weapon/Morph</button>
+          <button type="button" class="owner-filter-btn" data-ofilter="Map">Map</button>
+          <button type="button" class="owner-filter-btn" data-ofilter="Idea">Idea</button>
+          <button type="button" class="owner-filter-btn" data-ofilter="Anti-Cheat">Anti-Cheat</button>
+        </div>
+        <div class="admin-row" style="justify-content:space-between;flex-wrap:wrap;margin-bottom:10px;">
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="ui-btn" id="owner-mark-all-read">Mark All Read</button>
+            <button type="button" class="ui-btn gold" id="owner-copy-all">Copy All Detailed</button>
+          </div>
+          <button type="button" class="ui-btn red" id="owner-clear-all">Clear All</button>
+        </div>
+        <p class="hint-note" id="owner-reports-fb" style="margin:0 0 8px;min-height:14px;"></p>
+        <div class="owner-report-list" id="owner-report-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="error-overlay" id="error-overlay" role="alertdialog" aria-modal="true" aria-labelledby="error-title">
     <div class="error-card">
-      <h2>Library Load Failed</h2>
-      <p>Three.js or Cannon.js could not be loaded. Upload the <code>vendor/</code> folder next to <code>index.html</code> (or check your internet connection) and reload.</p>
+      <div class="error-code-pill" id="error-code-pill">ERROR 605</div>
+      <h2 id="error-title">Failed To Load Game, Please Retry</h2>
+      <p id="error-desc">Something went wrong while loading Dummy Test Cell 3D. Please tap Retry to reload.</p>
+      <div class="error-detail-box" id="error-detail-box" style="display:none;"></div>
+      <div class="error-actions">
+        <button type="button" class="ui-btn gold" id="error-retry-btn">Retry</button>
+        <button type="button" class="ui-btn" id="error-copy-btn">Copy Error</button>
+        <button type="button" class="ui-btn" id="error-dismiss-btn" style="display:none;">Dismiss</button>
+      </div>
+      <div class="error-copy-msg" id="error-copy-msg"></div>
     </div>
   </div>
 
@@ -2442,9 +2843,112 @@
   (function () {
     'use strict';
 
+    /* =========================================================================
+     * 0. Error Code System (601–608) + Owner Report Auto-Logging
+     * ========================================================================= */
+    var ERROR_CATALOG = {
+      601: { title: '3D Engine Failed To Load', desc: 'Three.js or Cannon.js could not be loaded. Make sure the vendor/ folder is uploaded next to index.html or check your internet connection, then tap Retry.' },
+      602: { title: 'WebGL Graphics Unavailable', desc: 'Your browser or device could not start 3D WebGL graphics. Try enabling hardware acceleration or updating your browser, then tap Retry.' },
+      603: { title: 'Save Data Error', desc: 'Your browser blocked or ran out of storage while saving progress. Try clearing unused site data or turning off Private Mode.' },
+      604: { title: 'Physics Engine Error', desc: 'The 3D ragdoll physics engine hit an unexpected hiccup. Tap Retry if objects stop moving.' },
+      605: { title: 'Failed To Load Game, Please Retry', desc: 'The game hit an error while starting up. Please tap Retry to reload cleanly.' },
+      606: { title: 'Unexpected Game Crash', desc: 'An unexpected error occurred while playing. Copy this error code for The_Owner, then tap Retry.' },
+      607: { title: 'WebGL Context Lost', desc: 'Your phone or GPU reset the 3D screen. Tap Retry to bring the game right back.' },
+      608: { title: 'Background Task Error', desc: 'A background task ran into a problem. Tap Dismiss to keep playing or Retry to reload.' }
+    };
+    var gameLoadedOk = false;
+    var lastErrorText = '';
+    var loggedErrorCodes = {};
+    function isBenignBrowserNoise(msg) {
+      var s = String(msg || '');
+      return !s || /Script error\.?$|ResizeObserver|WebSocket|NotAllowedError|AbortError|play\(\) request was interrupted|orientation|fullscreen/i.test(s);
+    }
+    function recordErrorToOwnerInbox(code, detail) {
+      var key = code + ':' + String(detail || '').slice(0, 60);
+      if (loggedErrorCodes[key]) return;
+      loggedErrorCodes[key] = true;
+      try {
+        var rKey = 'dummy_test_bug_reports_v1';
+        var raw = window.localStorage.getItem(rKey);
+        var arr = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(arr)) arr = [];
+        var info = ERROR_CATALOG[code] || ERROR_CATALOG[606];
+        arr.unshift({
+          id: 'err_' + code + '_' + Date.now(),
+          version: 'v2.7.1',
+          cat: 'Bug',
+          author: 'System [Error ' + code + ']',
+          desc: 'Error ' + code + ' — ' + info.title + (detail ? (': ' + String(detail).slice(0, 260)) : ''),
+          ctx: 'Code:' + code + ' · Screen:' + window.innerWidth + 'x' + window.innerHeight,
+          status: 'open',
+          unread: true,
+          ownerNote: '',
+          createdAt: Date.now(),
+          when: new Date().toLocaleString()
+        });
+        window.localStorage.setItem(rKey, JSON.stringify(arr.slice(0, 100)));
+      } catch (e) {}
+    }
+    function showGameError(code, detail, recoverable) {
+      var info = ERROR_CATALOG[code] || ERROR_CATALOG[605];
+      var ov = document.getElementById('error-overlay');
+      var pill = document.getElementById('error-code-pill');
+      var tt = document.getElementById('error-title');
+      var ds = document.getElementById('error-desc');
+      var bx = document.getElementById('error-detail-box');
+      var dm = document.getElementById('error-dismiss-btn');
+      var cm = document.getElementById('error-copy-msg');
+      var cleanDetail = detail ? String(detail.message || detail).slice(0, 280) : '';
+      if (pill) pill.textContent = 'ERROR ' + code;
+      if (tt) tt.textContent = info.title;
+      if (ds) ds.textContent = info.desc;
+      if (bx) {
+        if (cleanDetail) { bx.style.display = 'block'; bx.textContent = 'Details (v2.7.1): ' + cleanDetail; }
+        else { bx.style.display = 'none'; bx.textContent = ''; }
+      }
+      if (dm) dm.style.display = recoverable ? 'inline-flex' : 'none';
+      if (cm) cm.textContent = '';
+      lastErrorText = 'Error ' + code + ' — ' + info.title + ' (v2.7.1)\n' + (cleanDetail ? ('Details: ' + cleanDetail + '\n') : '') + 'Screen: ' + window.innerWidth + 'x' + window.innerHeight;
+      if (ov) ov.style.display = 'flex';
+      var ls = document.getElementById('loading-screen');
+      if (ls && !recoverable) ls.classList.add('hidden');
+      recordErrorToOwnerInbox(code, cleanDetail);
+    }
+    var errRetryBtn = document.getElementById('error-retry-btn');
+    if (errRetryBtn) errRetryBtn.addEventListener('click', function () { window.location.reload(); });
+    var errDismissBtn = document.getElementById('error-dismiss-btn');
+    if (errDismissBtn) errDismissBtn.addEventListener('click', function () {
+      var ov = document.getElementById('error-overlay');
+      if (ov) ov.style.display = 'none';
+    });
+    var errCopyBtn = document.getElementById('error-copy-btn');
+    if (errCopyBtn) errCopyBtn.addEventListener('click', function () {
+      var cm = document.getElementById('error-copy-msg');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastErrorText).then(function () {
+          if (cm) cm.textContent = 'Copied! Send this to The_Owner.';
+        }).catch(function () {
+          if (cm) cm.textContent = 'Select & copy the details box above.';
+        });
+      } else if (cm) {
+        cm.textContent = 'Select & copy the details box above.';
+      }
+    });
+    window.addEventListener('error', function (e) {
+      var msg = (e && e.message) || '';
+      if (isBenignBrowserNoise(msg)) return;
+      var code = gameLoadedOk ? 606 : 605;
+      showGameError(code, msg + (e && e.lineno ? (' (line ' + e.lineno + ')') : ''), gameLoadedOk);
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      var r = e && e.reason;
+      var msg = r ? String(r.message || r) : '';
+      if (isBenignBrowserNoise(msg)) return;
+      showGameError(608, msg, true);
+    });
+
     if (!window.THREE || !window.CANNON) {
-      document.getElementById('error-overlay').style.display = 'flex';
-      document.getElementById('loading-screen').classList.add('hidden');
+      showGameError(601, 'Missing: ' + (!window.THREE ? 'Three.js ' : '') + (!window.CANNON ? 'Cannon.js' : ''), false);
       return;
     }
 
@@ -2754,8 +3258,36 @@
         if (!before && st.prog >= t.target) say('Weekly Task ready: ' + t.name + '!', 2.5, false, false);
       });
     }
+    var ACHIEVEMENT_DEFS = [
+      { id: 'hit_1', name: 'First Contact', desc: 'Land your very first hit on the dummy.', target: 1, val: function () { return getStat('hits'); }, cash: 150, sp: 1 },
+      { id: 'hit_100', name: 'Trigger Happy', desc: 'Land 100 lifetime hits.', target: 100, val: function () { return getStat('hits'); }, cash: 800, sp: 2 },
+      { id: 'hit_1000', name: 'Unstoppable', desc: 'Land 1,000 lifetime hits.', target: 1000, val: function () { return getStat('hits'); }, cash: 4500, sp: 5 },
+      { id: 'ko_1', name: 'Timber!', desc: 'Score your first knockout.', target: 1, val: function () { return getStat('kos'); }, cash: 300, sp: 1 },
+      { id: 'ko_25', name: 'KO Champion', desc: 'Score 25 lifetime knockouts.', target: 25, val: function () { return getStat('kos'); }, cash: 3500, sp: 4 },
+      { id: 'air_5', name: 'Airshot Rookie', desc: 'Land 5 mid-air AIRSHOT! hits.', target: 5, val: function () { return getStat('airshots'); }, cash: 900, sp: 2 },
+      { id: 'air_25', name: 'Sky Sniper', desc: 'Land 25 mid-air AIRSHOT! hits.', target: 25, val: function () { return getStat('airshots'); }, cash: 5000, sp: 5 },
+      { id: 'crit_10', name: 'Golden Touch', desc: 'Land 10 critical hits.', target: 10, val: function () { return getStat('crits'); }, cash: 1200, sp: 2 },
+      { id: 'world_2', name: 'Explorer', desc: 'Own at least 2 worlds.', target: 2, val: function () { return (save.unlockedWorlds || []).length; }, cash: 1500, sp: 2 },
+      { id: 'morph_4', name: 'Shapeshifter', desc: 'Unlock at least 4 morph skins.', target: 4, val: function () { return (save.unlockedMorphs || []).length; }, cash: 2200, sp: 3 },
+      { id: 'weap_8', name: 'Armed & Ready', desc: 'Unlock at least 8 weapons.', target: 8, val: function () { return (save.unlockedWeapons || []).length; }, cash: 3000, sp: 3 },
+      { id: 'rebirth_1', name: 'Reborn', desc: 'Complete your first Rebirth.', target: 1, val: function () { return save.rebirths || 0; }, cash: 5000, sp: 5 }
+    ];
+    function getStat(k) {
+      if (!save.stats || typeof save.stats !== 'object') save.stats = {};
+      return Math.max(0, Number(save.stats[k]) || 0);
+    }
+    function getReadyAchievementCount() {
+      if (!save.achievements || typeof save.achievements !== 'object') save.achievements = {};
+      var c = 0;
+      ACHIEVEMENT_DEFS.forEach(function (a) {
+        if (!save.achievements[a.id] && a.val() >= a.target) c++;
+      });
+      return c;
+    }
     function advanceQuest(id, amt) {
       if (!amt || amt <= 0) return;
+      if (!save.stats || typeof save.stats !== 'object') save.stats = {};
+      save.stats[id] = (save.stats[id] || 0) + amt;
       ensureDailyQuestReset();
       advanceChallengeTask(id, amt);
       var q = QUEST_DEFS.find(function (x) { return x.id === id; });
@@ -3050,8 +3582,10 @@
         unlockedWeapons: ['pistol', 'cannon'],
         equippedWeapon: 'pistol',
         upgrades: { passive: 1, throwPower: 1, weaponPower: 1, payout: 1, hangtime: 1 },
+        stats: { hits: 0, dmg: 0, kos: 0, crits: 0, airshots: 0, xmas: 0 },
+        achievements: {},
         tutorialSeen: false,
-        settings: { sfxOn: true, musicOn: true, musicVol: 0.32, floatDmg: true, dpsMeter: true, screenShake: true, snowOn: true, camSens: 1.0 }
+        settings: { sfxOn: true, musicOn: true, musicVol: 0.32, floatDmg: true, dpsMeter: true, screenShake: true, snowOn: true, lowGfx: false, orientationMode: 'auto', camSens: 1.0 }
       };
     }
 
@@ -3151,6 +3685,8 @@
         unlockedWeapons: uWeapons,
         equippedWeapon: cWeap,
         upgrades: Object.assign({}, b.upgrades, p.upgrades || {}),
+        stats: (p.stats && typeof p.stats === 'object') ? Object.assign({}, b.stats, p.stats) : Object.assign({}, b.stats),
+        achievements: (p.achievements && typeof p.achievements === 'object') ? Object.assign({}, p.achievements) : {},
         tutorialSeen: !!p.tutorialSeen,
         settings: (function () {
           var ds = b.settings, ps = (p.settings && typeof p.settings === 'object') ? p.settings : {};
@@ -3162,10 +3698,39 @@
             dpsMeter: typeof ps.dpsMeter === 'boolean' ? ps.dpsMeter : ds.dpsMeter,
             screenShake: typeof ps.screenShake === 'boolean' ? ps.screenShake : ds.screenShake,
             snowOn: typeof ps.snowOn === 'boolean' ? ps.snowOn : ds.snowOn,
+            lowGfx: typeof ps.lowGfx === 'boolean' ? ps.lowGfx : false,
+            orientationMode: (ps.orientationMode === 'landscape' || ps.orientationMode === 'portrait') ? ps.orientationMode : 'auto',
             camSens: (typeof ps.camSens === 'number' && isFinite(ps.camSens)) ? clamp(ps.camSens, 0.4, 2.0) : ds.camSens
           };
         })()
       };
+    }
+
+    /* Anti-Cheat Save Integrity Checksum (salted FNV-1a double hash) */
+    var acPendingTamper = null;
+    function computeSaveChecksum(obj, userKey) {
+      if (!obj || typeof obj !== 'object') return '';
+      var st = (obj.stats && typeof obj.stats === 'object') ? obj.stats : {};
+      var uw = Array.isArray(obj.unlockedWeapons) ? obj.unlockedWeapons.slice().sort().join(',') : '';
+      var um = Array.isArray(obj.unlockedMorphs) ? obj.unlockedMorphs.slice().sort().join(',') : '';
+      var ul = Array.isArray(obj.unlockedWorlds) ? obj.unlockedWorlds.slice().sort().join(',') : '';
+      var payload = [
+        'DTC3D_AC1',
+        userKey || '',
+        Math.floor(Number(obj.coins) || 0),
+        Math.floor(Number(obj.level) || 1),
+        Math.floor(Number(obj.rebirths) || 0),
+        Math.floor(Number(obj.prestiges) || 0),
+        Math.floor(Number(obj.ascensions) || 0),
+        Math.floor(Number(obj.reascensions) || 0),
+        Math.floor(Number(obj.skillPoints) || 0),
+        Math.floor(Number(obj.rebirthPoints) || 0),
+        Math.floor(Number(obj.prestigePoints) || 0),
+        uw, um, ul,
+        Math.floor(Number(st.hits) || 0),
+        Math.floor(Number(st.dmg) || 0)
+      ].join('|');
+      return hashString(payload) + '-' + hashString(payload.split('').reverse().join(''));
     }
 
     function loadSave(userKey) {
@@ -3173,7 +3738,19 @@
         var key = userKey ? accountSaveKey(userKey) : SAVE_KEY;
         var raw = window.localStorage.getItem(key);
         if (!raw) return defaultSave();
-        return sanitizeSaveObj(JSON.parse(raw));
+        var parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === 'object' && typeof parsed._acHash === 'string' && parsed._acHash.length > 0) {
+          var expected = computeSaveChecksum(parsed, userKey);
+          if (parsed._acHash !== expected) {
+            acPendingTamper = {
+              userKey: userKey || 'unknown',
+              reason: 'Save checksum mismatch (edited outside game)',
+              coins: Number(parsed.coins) || 0,
+              level: Number(parsed.level) || 1
+            };
+          }
+        }
+        return sanitizeSaveObj(parsed);
       } catch (e) { return defaultSave(); }
     }
 
@@ -3184,8 +3761,14 @@
           unlockedMorphs: save.unlockedMorphs.filter(function (id) { var mm = MORPHS.find(function (x) { return x.id === id; }); return mm && !mm.adminOnly; }),
           unlockedWeapons: save.unlockedWeapons.filter(function (id) { var ww = WEAPONS.find(function (x) { return x.id === id; }); return ww && !ww.adminOnly; })
         });
+        toStore._acHash = computeSaveChecksum(toStore, currentAccountKey);
         window.localStorage.setItem(accountSaveKey(currentAccountKey), JSON.stringify(toStore));
-      } catch (e) {}
+      } catch (e) {
+        if (!loggedErrorCodes['save_603']) {
+          loggedErrorCodes['save_603'] = true;
+          showGameError(603, e && e.message ? e.message : 'localStorage write failed', true);
+        }
+      }
     }
     function todayString() {
       var d = new Date();
@@ -3580,7 +4163,17 @@
      * 4. Renderer, Lighting & Held Gun Viewmodel
      * ========================================================================= */
     var container = document.getElementById('viewport');
-    var renderer = new THREE.WebGLRenderer({ antialias: !isSoftwareGl, powerPreference: 'high-performance' });
+    var renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: !isSoftwareGl, powerPreference: 'high-performance' });
+    } catch (glErr) {
+      showGameError(602, glErr && glErr.message ? glErr.message : 'WebGL initialization failed', false);
+      return;
+    }
+    renderer.domElement.addEventListener('webglcontextlost', function (e) {
+      if (e && e.preventDefault) e.preventDefault();
+      showGameError(607, 'Graphics context lost', true);
+    }, false);
     renderer.outputEncoding = THREE.sRGBEncoding;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
     renderer.toneMappingExposure = 1.08;
@@ -5832,7 +6425,13 @@
       var chTxt = document.getElementById('challenges-btn-text');
       if (chTxt) chTxt.textContent = chReady > 0 ? ('Challenges (' + chReady + ')') : 'Challenges';
       if (chBtn) chBtn.classList.toggle('daily-ready', chReady > 0);
-      document.getElementById('admin-btn-text').textContent = adminAuthed ? 'Admin Panel' : 'Admin';
+      var achReady = getReadyAchievementCount();
+      var achBtn = document.getElementById('btn-achievements');
+      var achTxt = document.getElementById('achievements-btn-text');
+      if (achTxt) achTxt.textContent = achReady > 0 ? ('Trophies (' + achReady + ')') : 'Trophies';
+      if (achBtn) achBtn.classList.toggle('daily-ready', achReady > 0);
+      var admTxtEl = document.getElementById('admin-btn-text');
+      if (admTxtEl) admTxtEl.textContent = adminAuthed ? 'Admin Panel' : 'Admin';
       var canClaim = save.lastClaimDate !== todayString();
       document.getElementById('btn-daily').classList.toggle('daily-ready', canClaim);
       var rebirthReady = save.level >= REBIRTH_LEVEL_REQ || save.rebirths >= PRESTIGE_REBIRTH_REQ || save.prestiges >= ASCENSION_PRESTIGE_REQ || (save.ascensions || 0) >= REASCENSION_ASC_REQ;
@@ -7424,6 +8023,7 @@
         wDef = WEAPONS.find(function (w) { return w.id === 'tux_snowball'; }) || wDef;
       }
       var now = performance.now();
+      if (typeof checkAutoClickerGuard === 'function' && !checkAutoClickerGuard(now)) return;
       if (now - lastFireTime < wDef.cooldown * getCooldownMult()) return;
       lastFireTime = now;
       inspectTimer = 0;
@@ -7772,12 +8372,13 @@
         camTarget.z + sph.radius * sp * Math.cos(sph.theta)
       );
       camera.lookAt(camTarget);
+      var baseFov = (window.innerWidth < window.innerHeight) ? 58 : 48;
       if (fovPunch > 0.01) {
-        camera.fov = 48 + fovPunch;
+        camera.fov = baseFov + fovPunch;
         camera.updateProjectionMatrix();
         fovPunch *= Math.exp(-12 * dt);
-      } else if (camera.fov !== 48) {
-        camera.fov = 48;
+      } else if (camera.fov !== baseFov) {
+        camera.fov = baseFov;
         camera.updateProjectionMatrix();
       }
 
@@ -7867,8 +8468,8 @@
     var dom = renderer.domElement;
     dom.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
-    // Mobile & Tablet: two-finger pinch-to-zoom support
-    var pinchStartDist = 0, pinchStartRadius = 4.55;
+    // Mobile & Tablet: two-finger pinch-to-zoom AND drag-to-rotate camera
+    var pinchStartDist = 0, pinchStartRadius = 4.55, pinchMidX = 0, pinchMidY = 0;
     dom.addEventListener('touchstart', function (e) {
       if (typeof unlockAudio === 'function') unlockAudio();
       if (e.touches && e.touches.length === 2) {
@@ -7876,6 +8477,8 @@
         var dy = e.touches[0].clientY - e.touches[1].clientY;
         pinchStartDist = Math.sqrt(dx * dx + dy * dy);
         pinchStartRadius = sphGoal.radius;
+        pinchMidX = (e.touches[0].clientX + e.touches[1].clientX) * 0.5;
+        pinchMidY = (e.touches[0].clientY + e.touches[1].clientY) * 0.5;
       }
     }, { passive: true });
     // Prevent iOS Safari whole-page pinch zoom gesture
@@ -7886,6 +8489,12 @@
         var dy = e.touches[0].clientY - e.touches[1].clientY;
         var dist = Math.sqrt(dx * dx + dy * dy);
         if (dist > 10) sphGoal.radius = clamp(pinchStartRadius * (pinchStartDist / dist), 2.1, 14.5);
+        var mx = (e.touches[0].clientX + e.touches[1].clientX) * 0.5;
+        var my = (e.touches[0].clientY + e.touches[1].clientY) * 0.5;
+        var sens = (save.settings && save.settings.camSens) ? save.settings.camSens : 1.0;
+        sphGoal.theta -= (mx - pinchMidX) * 0.0065 * sens;
+        sphGoal.phi = clamp(sphGoal.phi - (my - pinchMidY) * 0.0065 * sens, 0.18, Math.PI / 2 - 0.05);
+        pinchMidX = mx; pinchMidY = my;
       }
     }, { passive: true });
     dom.addEventListener('touchend', function (e) {
@@ -8262,22 +8871,28 @@
      * 11. Modals, Yellow Top Buttons & Owner Admin Login
      * ========================================================================= */
     function openModal(id) {
+      if (id === 'modal-admin' && !isOwnerAccount()) return;
+      var modalEl = document.getElementById(id);
+      if (!modalEl) return;
       closeAllModals();
-      document.getElementById(id).classList.add('open');
+      modalEl.classList.add('open');
       if (id === 'modal-morphs') renderMorphs();
       if (id === 'modal-maps') renderMaps();
       if (id === 'modal-daily') renderDaily();
       if (id === 'modal-skills') renderSkillTree();
       if (id === 'modal-quests') renderQuests();
       if (id === 'modal-challenges') renderChallenges();
+      if (id === 'modal-achievements') renderAchievements();
+      if (id === 'modal-stats') renderStats();
       if (id === 'modal-settings') renderSettings();
       if (id === 'modal-test') { renderWeapons(); renderUpgrades(); renderRebirth(); }
       if (id === 'modal-admin') renderAdmin();
       if (id === 'modal-tutorial') renderTutorialStep();
       if (id === 'modal-report') renderBugReports();
+      if (id === 'modal-owner-reports') renderOwnerReportsModal();
     }
     function closeAllModals() { document.querySelectorAll('.modal-backdrop').forEach(function (m) { m.classList.remove('open'); }); }
-    document.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { document.getElementById(b.dataset.close).classList.remove('open'); }); });
+    document.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { var closeTarget = document.getElementById(b.dataset.close); if (closeTarget) closeTarget.classList.remove('open'); }); });
     document.querySelectorAll('.modal-backdrop').forEach(function (bd) { bd.addEventListener('click', function (e) { if (e.target === bd) bd.classList.remove('open'); }); });
 
     function renderMorphs() {
@@ -9170,7 +9785,13 @@
       var pool = save.christmasOn ? WALK_LINES_XMAS : WALK_LINES_NORMAL;
       say(pool[Math.floor(Math.random() * pool.length)], 3.4, false, true);
     });
-    document.getElementById('btn-admin').addEventListener('click', function () { openModal('modal-admin'); });
+    var adminBtnNode = document.getElementById('btn-admin');
+    var adminBtnParent = adminBtnNode ? adminBtnNode.parentNode : null;
+    var adminBtnNext = adminBtnNode ? adminBtnNode.nextSibling : null;
+    if (adminBtnNode) adminBtnNode.addEventListener('click', function () {
+      if (!isOwnerAccount()) return;
+      openModal('modal-admin');
+    });
     document.getElementById('btn-quests').addEventListener('click', function () { openModal('modal-quests'); });
     var btnCh = document.getElementById('btn-challenges');
     if (btnCh) btnCh.addEventListener('click', function () { renderChallenges(); openModal('modal-challenges'); });
@@ -9247,10 +9868,21 @@
         }
       }
     });
-    window.addEventListener('resize', function () {
-      camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
-      renderer.setSize(window.innerWidth, window.innerHeight);
+    function handleViewportResize() {
+      var w = window.innerWidth || 1, h = window.innerHeight || 1;
+      camera.aspect = w / h;
+      var baseFov = (w < h) ? 58 : 48;
+      if (fovPunch <= 0.01) camera.fov = baseFov;
+      camera.updateProjectionMatrix();
+      renderer.setSize(w, h);
+    }
+    window.addEventListener('resize', handleViewportResize);
+    window.addEventListener('orientationchange', function () {
+      handleViewportResize();
+      setTimeout(handleViewportResize, 140);
+      setTimeout(handleViewportResize, 340);
     });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', handleViewportResize);
 
     /* =========================================================================
      * 11b. Multi-Account Player Login Screen (isolated saves per player)
@@ -9372,6 +10004,12 @@
         railToggleBtn.textContent = isCollapsed ? 'Show' : 'Hide';
         railToggleBtn.setAttribute('aria-expanded', String(!isCollapsed));
       });
+      // Auto-collapse Menus on phones so the 3D dummy isn't covered up
+      if (window.innerWidth <= 780 || window.innerHeight <= 520) {
+        hudActionsEl.classList.add('collapsed');
+        railToggleBtn.textContent = 'Show';
+        railToggleBtn.setAttribute('aria-expanded', 'false');
+      }
     }
     function refreshMainMenuHeader() {
       var nEl = document.getElementById('menu-player-name');
@@ -9447,6 +10085,13 @@
       styleToggleBtn(document.getElementById('set-dps'), st.dpsMeter !== false);
       styleToggleBtn(document.getElementById('set-shake'), st.screenShake !== false);
       styleToggleBtn(document.getElementById('set-snow'), st.snowOn !== false);
+      styleToggleBtn(document.getElementById('set-lowgfx'), !!st.lowGfx);
+      var oriBtn = document.getElementById('set-orientation');
+      if (oriBtn) {
+        var om = (st.orientationMode === 'landscape' || st.orientationMode === 'portrait') ? st.orientationMode : 'auto';
+        oriBtn.textContent = om === 'landscape' ? 'Landscape' : (om === 'portrait' ? 'Portrait' : 'Auto');
+        oriBtn.classList.toggle('green', om !== 'auto');
+      }
       var sensVal = st.camSens || 1.0;
       var sl = document.getElementById('set-sens');
       var slLbl = document.getElementById('set-sens-label');
@@ -9664,13 +10309,113 @@
     function saveBugReports(arr) {
       try { window.localStorage.setItem(BUG_REPORTS_KEY, JSON.stringify(arr.slice(0, 100))); } catch (e) {}
     }
+    function isOwnerAccount() {
+      var nm = (currentAccountName || '').trim().toLowerCase();
+      var ky = (currentAccountKey || '').trim().toLowerCase();
+      return nm === 'the_owner' || ky === 'the_owner';
+    }
+    var ownerReportFilter = 'all';
+    var ownerToastTimer = null;
+    var ownerClearArm = false;
+    function formatRelativeTime(ts) {
+      if (!ts || !isFinite(ts)) return '';
+      var sec = Math.max(0, Math.floor((Date.now() - ts) / 1000));
+      if (sec < 60) return 'just now';
+      var min = Math.floor(sec / 60);
+      if (min < 60) return min + 'm ago';
+      var hr = Math.floor(min / 60);
+      if (hr < 24) return hr + 'h ago';
+      return Math.floor(hr / 24) + 'd ago';
+    }
+    function detectPlatformSummary() {
+      var ua = (navigator.userAgent || '');
+      var os = /android/i.test(ua) ? 'Android'
+        : (/iphone|ipad|ipod/i.test(ua) ? 'iOS'
+        : (/win/i.test(ua) ? 'Windows'
+        : (/mac/i.test(ua) ? 'macOS'
+        : (/linux/i.test(ua) ? 'Linux' : 'Unknown OS'))));
+      var browser = /edg/i.test(ua) ? 'Edge'
+        : (/firefox/i.test(ua) ? 'Firefox'
+        : (/chrome|crios/i.test(ua) ? 'Chrome'
+        : (/safari/i.test(ua) ? 'Safari' : 'Browser')));
+      var standalone = (typeof isStandaloneApp === 'function' && isStandaloneApp()) ? ' · App' : '';
+      return os + ' · ' + browser + standalone;
+    }
+    var APP_VERSION = 'v2.7.1';
+    var vMenuEl = document.getElementById('version-tag-menu'); if (vMenuEl) vMenuEl.textContent = APP_VERSION;
+    var vHudEl = document.getElementById('version-tag-hud'); if (vHudEl) vHudEl.textContent = APP_VERSION;
     function formatBugReportText(r) {
+      var stLabel = r.status === 'fixed' ? 'FIXED' : (r.unread ? 'UNREAD / OPEN' : 'OPEN');
+      var verLabel = r.version || (r.details && r.details.version) || 'legacy';
       var lines = [
-        '[' + (r.cat || 'Bug') + '] ' + (r.status === 'fixed' ? '(FIXED) ' : '') + r.desc,
-        'By: ' + (r.author || 'Tester') + ' · ' + (r.when || '')
+        '=== REPORT ' + (r.id || '') + ' (' + verLabel + ') ===',
+        'Category: ' + (r.cat || 'Bug') + ' | Status: ' + stLabel,
+        'Author: ' + (r.author || 'Tester') + ' | Time: ' + (r.when || ''),
+        'Message: ' + (r.desc || '')
       ];
-      if (r.ctx) lines.push('Context: ' + r.ctx);
+      if (r.details) {
+        var d = r.details;
+        lines.push('Game State: World=' + (d.map || '?') + ' | Morph=' + (d.morph || '?') + ' | Weapon=' + (d.weapon || '?') + ' | Lv=' + (d.level || 1) + ' (R' + (d.rebirths || 0) + '/P' + (d.prestiges || 0) + ') | Cash=$' + Number(d.coins || 0).toLocaleString());
+        lines.push('Settings/Physics: Mode=' + (d.mode || '?') + ' | Gravity=' + (d.gravity || 'Earth') + ' | SlowMo=' + (d.slowMo ? 'On' : 'Off') + ' | LowGfx=' + (d.lowGfx ? 'On' : 'Off') + ' | Xmas=' + (d.xmasOn ? 'On' : 'Off') + ' | AimDodge=' + (d.aimDodge ? 'On' : 'Off'));
+        lines.push('Device: ' + (d.platform || '?') + ' | Screen=' + (d.screen || '?') + ' | Network=' + (d.online === false ? 'Offline' : 'Online'));
+      } else if (r.ctx) {
+        lines.push('Context: ' + r.ctx);
+      }
+      if (r.ownerNote) lines.push('Owner Note: ' + r.ownerNote);
       return lines.join('\n');
+    }
+    function showOwnerToast(title, sub) {
+      var toast = document.getElementById('owner-report-toast');
+      if (!toast || !isOwnerAccount()) return;
+      var tEl = document.getElementById('owner-toast-title');
+      var sEl = document.getElementById('owner-toast-sub');
+      if (tEl) tEl.textContent = title;
+      if (sEl) sEl.textContent = sub;
+      toast.classList.add('show');
+      if (ownerToastTimer) clearTimeout(ownerToastTimer);
+      ownerToastTimer = setTimeout(function () { toast.classList.remove('show'); }, 6500);
+    }
+    function hideOwnerToast() {
+      var toast = document.getElementById('owner-report-toast');
+      if (toast) toast.classList.remove('show');
+      if (ownerToastTimer) { clearTimeout(ownerToastTimer); ownerToastTimer = null; }
+    }
+    function syncOwnerAdminButton() {
+      var owner = isOwnerAccount();
+      if (!owner) {
+        adminAuthed = false;
+        if (adminBtnNode && adminBtnNode.parentNode) adminBtnNode.parentNode.removeChild(adminBtnNode);
+        var admM = document.getElementById('modal-admin');
+        if (admM) admM.classList.remove('open');
+      } else if (adminBtnNode && adminBtnParent && !adminBtnNode.parentNode) {
+        if (adminBtnNext && adminBtnNext.parentNode === adminBtnParent) adminBtnParent.insertBefore(adminBtnNode, adminBtnNext);
+        else adminBtnParent.appendChild(adminBtnNode);
+      }
+    }
+    syncOwnerAdminButton();
+    function refreshOwnerNotifications(showLoginAlert, newestEntry) {
+      syncOwnerAdminButton();
+      var btn = document.getElementById('btn-owner-inbox');
+      var badge = document.getElementById('owner-inbox-badge');
+      var owner = isOwnerAccount();
+      if (!btn) return;
+      btn.classList.toggle('hidden', !owner);
+      if (!owner) { hideOwnerToast(); return; }
+      var list = loadBugReports();
+      var unread = list.filter(function (r) { return r.unread !== false && r.status !== 'fixed'; }).length;
+      if (badge) badge.textContent = unread > 0 ? String(unread) : String(list.length);
+      btn.classList.toggle('has-unread', unread > 0);
+      if (newestEntry) {
+        showOwnerToast(
+          'New ' + (newestEntry.cat || 'Bug') + ' Report from ' + (newestEntry.author || 'Tester'),
+          (newestEntry.desc || '').slice(0, 88) + ' — tap to view details'
+        );
+      } else if (showLoginAlert && unread > 0) {
+        showOwnerToast(
+          unread + ' Unread Report Notification' + (unread === 1 ? '' : 's'),
+          'Welcome back, The_Owner! Tap here to open your detailed report inbox.'
+        );
+      }
     }
     function copyTextSafe(text, fbEl, okMsg) {
       function fallbackCopy() {
@@ -9758,7 +10503,11 @@
         stBtn.textContent = r.status === 'fixed' ? 'FIXED' : 'MARK FIXED';
         stBtn.addEventListener('click', function () {
           var all = loadBugReports();
-          if (all[idx]) { all[idx].status = all[idx].status === 'fixed' ? 'open' : 'fixed'; saveBugReports(all); renderAdminBugReports(); }
+          if (all[idx]) {
+            all[idx].status = all[idx].status === 'fixed' ? 'open' : 'fixed';
+            if (all[idx].status === 'fixed') all[idx].unread = false;
+            saveBugReports(all); renderAdminBugReports(); refreshOwnerNotifications(false);
+          }
         });
         actions.appendChild(stBtn);
         head.appendChild(meta); head.appendChild(actions);
@@ -9771,6 +10520,206 @@
         container.appendChild(card);
       });
     }
+    function renderOwnerReportsModal() {
+      if (!isOwnerAccount()) return;
+      var list = loadBugReports();
+      var unreadCnt = list.filter(function (r) { return r.unread !== false && r.status !== 'fixed'; }).length;
+      var openCnt = list.filter(function (r) { return r.status !== 'fixed'; }).length;
+      var fixedCnt = list.filter(function (r) { return r.status === 'fixed'; }).length;
+      var kT = document.getElementById('owner-kpi-total'); if (kT) kT.textContent = String(list.length);
+      var kU = document.getElementById('owner-kpi-unread'); if (kU) kU.textContent = String(unreadCnt);
+      var kO = document.getElementById('owner-kpi-open'); if (kO) kO.textContent = String(openCnt);
+      var kF = document.getElementById('owner-kpi-fixed'); if (kF) kF.textContent = String(fixedCnt);
+      document.querySelectorAll('#owner-filter-row .owner-filter-btn').forEach(function (b) {
+        b.classList.toggle('active', b.dataset.ofilter === ownerReportFilter);
+      });
+      var filtered = list.filter(function (r) {
+        if (ownerReportFilter === 'all') return true;
+        if (ownerReportFilter === 'unread') return r.unread !== false && r.status !== 'fixed';
+        if (ownerReportFilter === 'open') return r.status !== 'fixed';
+        if (ownerReportFilter === 'fixed') return r.status === 'fixed';
+        return (r.cat || 'Bug') === ownerReportFilter;
+      });
+      var container = document.getElementById('owner-report-list');
+      var fb = document.getElementById('owner-reports-fb');
+      if (!container) return;
+      container.innerHTML = '';
+      if (!filtered.length) {
+        var empty = document.createElement('div');
+        empty.className = 'report-item'; empty.style.color = '#94a3b8'; empty.style.textAlign = 'center'; empty.style.padding = '18px';
+        empty.textContent = list.length ? 'No reports match this filter.' : 'No report notifications yet — everything looks clean!';
+        container.appendChild(empty);
+        return;
+      }
+      filtered.forEach(function (r) {
+        var isUnread = r.unread !== false && r.status !== 'fixed';
+        var card = document.createElement('div');
+        card.className = 'owner-report-card' + (isUnread ? ' unread' : '');
+
+        var head = document.createElement('div'); head.className = 'owner-report-head';
+        var meta = document.createElement('div'); meta.className = 'owner-report-meta';
+        if (isUnread) {
+          var dot = document.createElement('span'); dot.className = 'owner-unread-dot'; dot.title = 'Unread';
+          meta.appendChild(dot);
+        }
+        var catPill = document.createElement('span');
+        var catLower = (r.cat || 'Bug').toLowerCase();
+        catPill.className = 'owner-cat-pill' + (catLower === 'bug' ? ' bug' : (catLower === 'idea' ? ' idea' : (catLower === 'anti-cheat' ? ' anticheat' : '')));
+        catPill.textContent = r.cat || 'Bug';
+        meta.appendChild(catPill);
+        var authorEl = document.createElement('strong'); authorEl.style.color = '#f8fafc'; authorEl.textContent = r.author || 'Tester';
+        meta.appendChild(authorEl);
+        var rel = r.createdAt ? (' (' + formatRelativeTime(r.createdAt) + ')') : '';
+        var whenEl = document.createElement('span'); whenEl.textContent = (r.when || '') + rel;
+        meta.appendChild(whenEl);
+        var stPill = document.createElement('span');
+        stPill.className = 'report-status' + (r.status === 'fixed' ? ' fixed' : '');
+        stPill.textContent = r.status === 'fixed' ? 'FIXED' : (isUnread ? 'NEW' : 'OPEN');
+        head.appendChild(meta); head.appendChild(stPill);
+        card.appendChild(head);
+
+        var body = document.createElement('div'); body.className = 'owner-report-desc'; body.textContent = r.desc || '';
+        card.appendChild(body);
+
+        if (r.details) {
+          var d = r.details;
+          var grid = document.createElement('div'); grid.className = 'owner-detail-grid';
+          var fields = [
+            ['Version', r.version || d.version || 'legacy'],
+            ['World', d.map || '—'],
+            ['Morph', d.morph || '—'],
+            ['Weapon', d.weapon || '—'],
+            ['Progress', 'Lv ' + (d.level || 1) + ' · R' + (d.rebirths || 0) + ' · P' + (d.prestiges || 0)],
+            ['Cash', '$' + Number(d.coins || 0).toLocaleString()],
+            ['Mode / HP', (d.mode || 'aim') + ' · ' + (d.dummyHp != null ? d.dummyHp : '—')],
+            ['Physics', (d.gravity || 'Earth') + (d.slowMo ? ' · Slow-Mo' : '')],
+            ['Graphics', (d.lowGfx ? 'Low (Saver)' : 'High') + (d.xmasOn ? ' · Xmas' : '')],
+            ['Screen', d.screen || '—'],
+            ['Device', (d.platform || '—') + (d.online === false ? ' (Offline)' : '')]
+          ];
+          fields.forEach(function (pair) {
+            var cell = document.createElement('div'); cell.className = 'owner-detail-cell';
+            var lbl = document.createElement('span'); lbl.textContent = pair[0];
+            cell.appendChild(lbl); cell.appendChild(document.createTextNode(String(pair[1])));
+            grid.appendChild(cell);
+          });
+          card.appendChild(grid);
+        } else if (r.ctx) {
+          var cx = document.createElement('div'); cx.className = 'report-ctx-line'; cx.textContent = r.ctx;
+          card.appendChild(cx);
+        }
+
+        var noteRow = document.createElement('div'); noteRow.className = 'owner-note-row';
+        var noteInp = document.createElement('input');
+        noteInp.type = 'text'; noteInp.className = 'owner-note-input';
+        noteInp.maxLength = 200; noteInp.placeholder = 'Owner note (e.g. Fix in next upload)...';
+        noteInp.value = r.ownerNote || '';
+        var noteSave = document.createElement('button');
+        noteSave.type = 'button'; noteSave.className = 'owner-act-btn'; noteSave.textContent = 'Save Note';
+        noteSave.addEventListener('click', function () {
+          var all = loadBugReports();
+          var target = all.find(function (x) { return x.id === r.id; });
+          if (target) {
+            target.ownerNote = noteInp.value.trim().slice(0, 200);
+            target.unread = false;
+            saveBugReports(all); refreshOwnerNotifications(false);
+            if (fb) { fb.style.color = '#6ee7b7'; fb.textContent = 'Saved note on report ' + (r.id || '') + '.'; }
+          }
+        });
+        noteRow.appendChild(noteInp); noteRow.appendChild(noteSave);
+        card.appendChild(noteRow);
+
+        var actions = document.createElement('div'); actions.className = 'owner-report-actions';
+        var readBtn = document.createElement('button'); readBtn.type = 'button'; readBtn.className = 'owner-act-btn';
+        readBtn.textContent = isUnread ? 'Mark Read' : 'Mark Unread';
+        readBtn.addEventListener('click', function () {
+          var all = loadBugReports();
+          var target = all.find(function (x) { return x.id === r.id; });
+          if (target) { target.unread = !isUnread; saveBugReports(all); renderOwnerReportsModal(); refreshOwnerNotifications(false); }
+        });
+        var fixBtn = document.createElement('button'); fixBtn.type = 'button'; fixBtn.className = 'owner-act-btn good';
+        fixBtn.textContent = r.status === 'fixed' ? 'Reopen' : 'Mark Fixed';
+        fixBtn.addEventListener('click', function () {
+          var all = loadBugReports();
+          var target = all.find(function (x) { return x.id === r.id; });
+          if (target) {
+            target.status = target.status === 'fixed' ? 'open' : 'fixed';
+            if (target.status === 'fixed') target.unread = false;
+            saveBugReports(all); renderOwnerReportsModal(); renderAdminBugReports(); refreshOwnerNotifications(false);
+          }
+        });
+        var copyBtn = document.createElement('button'); copyBtn.type = 'button'; copyBtn.className = 'owner-act-btn';
+        copyBtn.textContent = 'Copy Full';
+        copyBtn.addEventListener('click', function () {
+          copyTextSafe(formatBugReportText(r), fb, 'Copied full detailed report!');
+        });
+        var delBtn = document.createElement('button'); delBtn.type = 'button'; delBtn.className = 'owner-act-btn danger';
+        delBtn.textContent = 'Delete';
+        delBtn.addEventListener('click', function () {
+          var all = loadBugReports().filter(function (x) { return x.id !== r.id; });
+          saveBugReports(all); renderOwnerReportsModal(); renderAdminBugReports(); refreshOwnerNotifications(false);
+        });
+        actions.appendChild(readBtn); actions.appendChild(fixBtn); actions.appendChild(copyBtn); actions.appendChild(delBtn);
+        card.appendChild(actions);
+
+        container.appendChild(card);
+      });
+    }
+    var ownerInboxBtn = document.getElementById('btn-owner-inbox');
+    if (ownerInboxBtn) ownerInboxBtn.addEventListener('click', function () {
+      if (!isOwnerAccount()) return;
+      hideOwnerToast();
+      openModal('modal-owner-reports');
+    });
+    var ownerToastEl = document.getElementById('owner-report-toast');
+    if (ownerToastEl) ownerToastEl.addEventListener('click', function (e) {
+      if (e.target && e.target.id === 'owner-toast-close') { hideOwnerToast(); return; }
+      hideOwnerToast();
+      if (isOwnerAccount()) openModal('modal-owner-reports');
+    });
+    document.querySelectorAll('#owner-filter-row .owner-filter-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        ownerReportFilter = btn.dataset.ofilter || 'all';
+        renderOwnerReportsModal();
+      });
+    });
+    var ownerMarkAllBtn = document.getElementById('owner-mark-all-read');
+    if (ownerMarkAllBtn) ownerMarkAllBtn.addEventListener('click', function () {
+      var all = loadBugReports();
+      all.forEach(function (r) { r.unread = false; });
+      saveBugReports(all); renderOwnerReportsModal(); refreshOwnerNotifications(false);
+      var fb = document.getElementById('owner-reports-fb');
+      if (fb) { fb.style.color = '#6ee7b7'; fb.textContent = 'All reports marked as read.'; }
+    });
+    var ownerCopyAllBtn = document.getElementById('owner-copy-all');
+    if (ownerCopyAllBtn) ownerCopyAllBtn.addEventListener('click', function () {
+      var all = loadBugReports();
+      var fb = document.getElementById('owner-reports-fb');
+      if (!all.length) { if (fb) { fb.style.color = '#fde047'; fb.textContent = 'No reports to copy yet.'; } return; }
+      copyTextSafe(all.map(formatBugReportText).join('\n\n'), fb, 'Copied ' + all.length + ' detailed report(s)!');
+    });
+    var ownerClearAllBtn = document.getElementById('owner-clear-all');
+    if (ownerClearAllBtn) ownerClearAllBtn.addEventListener('click', function () {
+      var fb = document.getElementById('owner-reports-fb');
+      if (!ownerClearArm) {
+        ownerClearArm = true; ownerClearAllBtn.textContent = 'Confirm Clear';
+        setTimeout(function () { ownerClearArm = false; ownerClearAllBtn.textContent = 'Clear All'; }, 3500);
+        if (fb) { fb.style.color = '#fda4af'; fb.textContent = 'Tap "Confirm Clear" within 3s to delete all reports.'; }
+        return;
+      }
+      ownerClearArm = false; ownerClearAllBtn.textContent = 'Clear All';
+      saveBugReports([]); renderOwnerReportsModal(); renderAdminBugReports(); refreshOwnerNotifications(false);
+      if (fb) { fb.style.color = '#6ee7b7'; fb.textContent = 'Cleared all report notifications.'; }
+    });
+    window.addEventListener('storage', function (e) {
+      if (e.key === BUG_REPORTS_KEY && isOwnerAccount()) {
+        var list = loadBugReports();
+        var latest = list[0] && list[0].unread !== false ? list[0] : null;
+        refreshOwnerNotifications(false, latest);
+        var m = document.getElementById('modal-owner-reports');
+        if (m && m.classList.contains('open')) renderOwnerReportsModal();
+      }
+    });
     document.querySelectorAll('[data-rcat]').forEach(function (btn) {
       btn.addEventListener('click', function () {
         selectedReportCat = btn.dataset.rcat || 'Bug';
@@ -9790,16 +10739,44 @@
         return;
       }
       var ctxStr = '';
+      var detailsObj = null;
       if (ctxChk && ctxChk.checked) {
+        var curGrav = (typeof GRAV_MODES !== 'undefined' && GRAV_MODES[gravModeIdx]) ? GRAV_MODES[gravModeIdx].label : 'Earth';
+        var curOri = window.innerWidth > window.innerHeight ? 'Landscape' : 'Portrait';
         ctxStr = 'Map:' + save.currentMap + ' · Morph:' + save.currentMorph + ' · Wpn:' + save.equippedWeapon + ' · Lv:' + save.level + ' · Mode:' + save.mode;
+        detailsObj = {
+          version: APP_VERSION,
+          map: save.currentMap,
+          morph: save.currentMorph,
+          weapon: save.equippedWeapon,
+          level: save.level,
+          rebirths: save.rebirths || 0,
+          prestiges: save.prestiges || 0,
+          coins: save.coins || 0,
+          mode: save.mode,
+          dummyHp: Math.round((dummy && dummy.hp) || 0),
+          gravity: curGrav,
+          slowMo: timeScale < 0.9,
+          lowGfx: !!(save.settings && save.settings.lowGfx),
+          xmasOn: !!save.christmasOn,
+          aimDodge: save.aimDodgeOn !== false,
+          screen: window.innerWidth + 'x' + window.innerHeight + ' (' + curOri + ')',
+          platform: detectPlatformSummary(),
+          online: window.navigator.onLine !== false
+        };
       }
       var entry = {
         id: 'bug_' + Date.now(),
+        version: APP_VERSION,
         cat: selectedReportCat,
         author: (nameEl.value || currentAccountName || 'Tester').trim().slice(0, 32),
         desc: desc.slice(0, 600),
         ctx: ctxStr,
+        details: detailsObj,
         status: 'open',
+        unread: true,
+        ownerNote: '',
+        createdAt: Date.now(),
         when: new Date().toLocaleString()
       };
       var all = loadBugReports();
@@ -9811,6 +10788,9 @@
       playCoinChime(false);
       renderBugReports();
       if (adminAuthed) renderAdminBugReports();
+      refreshOwnerNotifications(false, isOwnerAccount() ? entry : null);
+      var om = document.getElementById('modal-owner-reports');
+      if (om && om.classList.contains('open')) renderOwnerReportsModal();
       say('Bug report saved — thanks!', 2.4, false, false);
     });
     document.getElementById('report-copy-latest').addEventListener('click', function () {
@@ -9828,6 +10808,7 @@
     document.getElementById('admin-clear-bugs').addEventListener('click', function () {
       saveBugReports([]);
       renderAdminBugReports();
+      refreshOwnerNotifications(false);
       admMsg('Cleared all saved bug reports.');
     });
     document.getElementById('btn-menu-music').addEventListener('click', function () {
@@ -9851,6 +10832,7 @@
       writeSave();
       hideMainMenu();
       currentAccountKey = ''; currentAccountName = ''; adminAuthed = false;
+      refreshOwnerNotifications(false);
       var tag = document.getElementById('account-tag');
       if (tag) tag.textContent = 'Player: Guest';
       showLoginScreen();
@@ -9884,6 +10866,70 @@
     document.getElementById('set-snow').addEventListener('click', function () {
       var st = ensureSettingsObj(); st.snowOn = !(st.snowOn !== false); writeSave(); applyMapAndChristmas(); renderSettings();
     });
+    function applyLowGraphics() {
+      var low = !!(save.settings && save.settings.lowGfx);
+      renderer.setPixelRatio((low || isSoftwareGl) ? 1 : Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = !(low || isSoftwareGl);
+      renderer.setSize(window.innerWidth, window.innerHeight);
+    }
+    var lowGfxBtn = document.getElementById('set-lowgfx');
+    if (lowGfxBtn) lowGfxBtn.addEventListener('click', function () {
+      var st = ensureSettingsObj(); st.lowGfx = !st.lowGfx;
+      if (st.lowGfx) st.snowOn = false;
+      writeSave(); applyLowGraphics(); applyMapAndChristmas(); renderSettings();
+      say(st.lowGfx ? 'Low Graphics ON (smooth FPS mode)!' : 'High Graphics restored!', 2.4, false, false);
+    });
+    function applyOrientationMode(mode, silent) {
+      var st = ensureSettingsObj();
+      st.orientationMode = (mode === 'landscape' || mode === 'portrait') ? mode : 'auto';
+      writeSave(); renderSettings();
+      var so = window.screen && window.screen.orientation;
+      if (!so) {
+        if (!silent) say('Auto-rotate freely by turning your phone!', 2.2, false, false);
+        return;
+      }
+      if (st.orientationMode === 'auto') {
+        try { if (so.unlock) so.unlock(); } catch (err) {}
+        if (!silent) say('Screen rotation: Auto!', 2.0, false, false);
+        return;
+      }
+      if (so.lock) {
+        so.lock(st.orientationMode).then(function () {
+          if (!silent) say('Locked to ' + st.orientationMode + '!', 2.0, false, false);
+        }).catch(function () {
+          if (!silent) say('Turn your phone sideways — browser blocks lock outside fullscreen!', 2.8, false, false);
+        });
+      }
+    }
+    var oriSetBtn = document.getElementById('set-orientation');
+    if (oriSetBtn) oriSetBtn.addEventListener('click', function () {
+      var cur = (save.settings && save.settings.orientationMode) || 'auto';
+      var next = cur === 'auto' ? 'landscape' : (cur === 'landscape' ? 'portrait' : 'auto');
+      applyOrientationMode(next, false);
+    });
+    var touchRotateBtn = document.getElementById('touch-rotate-btn');
+    if (touchRotateBtn) touchRotateBtn.addEventListener('click', function () {
+      var isLandscape = window.innerWidth > window.innerHeight;
+      var target = isLandscape ? 'portrait' : 'landscape';
+      var so = window.screen && window.screen.orientation;
+      if (so && so.lock) {
+        var reqFs = (document.fullscreenElement || document.webkitFullscreenElement)
+          ? Promise.resolve()
+          : (document.documentElement.requestFullscreen ? document.documentElement.requestFullscreen().catch(function () {}) : Promise.resolve());
+        reqFs.then(function () {
+          return so.lock(target);
+        }).then(function () {
+          say('Rotated to ' + target + '!', 1.8, false, false);
+          handleViewportResize();
+        }).catch(function () {
+          // Fallback: unlock so user can freely rotate phone
+          try { if (so.unlock) so.unlock(); } catch (err) {}
+          say('Rotate your phone freely! (Auto-rotate ready)', 2.4, false, false);
+        });
+      } else {
+        say('Rotate your phone sideways for landscape!', 2.4, false, false);
+      }
+    });
     document.getElementById('set-sens').addEventListener('input', function () {
       var st = ensureSettingsObj(); st.camSens = clamp(parseFloat(this.value) || 1.0, 0.4, 2.0);
       var slLbl = document.getElementById('set-sens-label'); if (slLbl) slLbl.textContent = st.camSens.toFixed(1) + '×';
@@ -9914,6 +10960,15 @@
       updateHUDStats();
       renderSettings();
       loginScreenEl.classList.add('hidden');
+      if (acPendingTamper && acPendingTamper.userKey === userKey) {
+        var tamperInfo = acPendingTamper;
+        acPendingTamper = null;
+        if (!isOwnerAccount() && typeof logAntiCheatAlert === 'function') {
+          logAntiCheatAlert(tamperInfo.reason + ' (coins=' + tamperInfo.coins + ', lv=' + tamperInfo.level + ')');
+          showAntiCheatToast('🛡️ Anti-Cheat: Modified save detected & logged!');
+        }
+      }
+      refreshOwnerNotifications(true);
       showMainMenu();
       showGreeting();
     }
@@ -9981,6 +11036,7 @@
     document.getElementById('btn-switch-user').addEventListener('click', function () {
       writeSave();
       currentAccountKey = ''; currentAccountName = ''; adminAuthed = false;
+      refreshOwnerNotifications(false);
       var tag = document.getElementById('account-tag');
       if (tag) tag.textContent = 'Player: Guest';
       showLoginScreen();
@@ -9993,6 +11049,7 @@
     buildDummy();
     updateHUDStats();
     setLoadingProgress(100, 'Ready to play!');
+    gameLoadedOk = true;
     var loadingReadyWrap = document.getElementById('loading-ready-wrap');
     var loadingPlayBtn = document.getElementById('loading-play-btn');
     var loadingSubtitle = document.getElementById('loading-subtitle');
@@ -10666,7 +11723,15 @@
           applyDragSpring(FIXED_DT);
           enforceJointLimits(FIXED_DT);
         }
-        world.step(FIXED_DT);
+        try {
+          world.step(FIXED_DT);
+        } catch (physErr) {
+          if (!loggedErrorCodes['phys_604']) {
+            loggedErrorCodes['phys_604'] = true;
+            showGameError(604, physErr && physErr.message ? physErr.message : 'Physics step error', true);
+          }
+          break;
+        }
         if (dummy && dummy.isDynamic) {
           for (var j = 0; j < dummy.bodies.length; j++) {
             var b = dummy.bodies[j];
@@ -10886,6 +11951,128 @@
     animate();
 
     /* =========================================================================
+     * Achievements Trophy Case, Player Stats, Gravity & Slow-Mo Fun Toys
+     * ========================================================================= */
+    function renderAchievements() {
+      var host = document.getElementById('achievements-list');
+      var progEl = document.getElementById('ach-progress-text');
+      if (!host) return;
+      if (!save.achievements || typeof save.achievements !== 'object') save.achievements = {};
+      var claimedTotal = 0;
+      host.innerHTML = '';
+      ACHIEVEMENT_DEFS.forEach(function (a) {
+        var cur = a.val();
+        var claimed = !!save.achievements[a.id];
+        if (claimed) claimedTotal++;
+        var pct = claimed ? 100 : clamp((cur / a.target) * 100, 0, 100);
+        var ready = !claimed && cur >= a.target;
+        var cashRew = Math.round(a.cash * Math.max(1, getCashMultiplier() * 0.4));
+        var card = document.createElement('div');
+        card.className = 'quest-card' + (claimed ? ' done' : (ready ? ' ready' : ''));
+        card.innerHTML = '<div class="quest-top">' +
+          '<div class="quest-title-wrap"><div><div class="quest-name">' + a.name + '</div><div class="quest-sub">' + a.desc + '</div></div></div>' +
+          '<div class="quest-reward">+$' + cashRew.toLocaleString() + ' · +' + a.sp + ' SP</div></div>' +
+          '<div class="quest-bar-track"><div class="quest-bar-fill" style="width:' + pct.toFixed(1) + '%;"></div></div>' +
+          '<div class="quest-foot"><span>' + formatHP(Math.min(cur, a.target)) + ' / ' + formatHP(a.target) + '</span></div>';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ui-btn ' + (claimed ? 'green' : (ready ? 'gold' : ''));
+        btn.textContent = claimed ? 'Unlocked' : (ready ? 'Claim Trophy!' : Math.round(pct) + '%');
+        btn.disabled = !ready;
+        btn.addEventListener('click', function () {
+          if (save.achievements[a.id] || a.val() < a.target) return;
+          save.achievements[a.id] = true;
+          save.coins += cashRew;
+          save.skillPoints = (save.skillPoints || 0) + a.sp;
+          writeSave(); playTrophyFanfare(); updateHUDStats(); renderAchievements();
+          say('Achievement unlocked: ' + a.name + '!', 3.0, false, false);
+        });
+        card.querySelector('.quest-foot').appendChild(btn);
+        host.appendChild(card);
+      });
+      if (progEl) progEl.textContent = claimedTotal + ' / ' + ACHIEVEMENT_DEFS.length;
+    }
+
+    function buildStatsSummaryText() {
+      var claimedAch = ACHIEVEMENT_DEFS.filter(function (a) { return save.achievements && save.achievements[a.id]; }).length;
+      return 'Dummy Test Cell 3D Stats (' + (currentAccountName || 'Player') + ')\n' +
+        'Level: ' + (save.level || 1) + ' | Cash: $' + (save.coins || 0).toLocaleString() + '\n' +
+        'Cash Mult: ' + getCashMultiplier().toFixed(2) + 'x | DMG Mult: ' + getDamageMult().toFixed(2) + 'x\n' +
+        'Hits: ' + Math.round(getStat('hits')).toLocaleString() + ' | Damage: ' + formatHP(getStat('dmg')) + '\n' +
+        'KOs: ' + Math.round(getStat('kos')).toLocaleString() + ' | Airshots: ' + Math.round(getStat('airshots')).toLocaleString() + ' | Crits: ' + Math.round(getStat('crits')).toLocaleString() + '\n' +
+        'Rebirths: ' + (save.rebirths || 0) + ' | Prestiges: ' + (save.prestiges || 0) + ' | Asc: ' + (save.ascensions || 0) + ' | Re-Asc: ' + (save.reascensions || 0) + '\n' +
+        'Worlds: ' + (save.unlockedWorlds || []).length + '/' + MAPS.length + ' | Weapons: ' + (save.unlockedWeapons || []).length + ' | Morphs: ' + (save.unlockedMorphs || []).length + '\n' +
+        'Achievements: ' + claimedAch + '/' + ACHIEVEMENT_DEFS.length + ' | Trophies: ' + (save.bossTrophies || 0);
+    }
+
+    function renderStats() {
+      var grid = document.getElementById('stats-grid');
+      if (!grid) return;
+      var claimedAch = ACHIEVEMENT_DEFS.filter(function (a) { return save.achievements && save.achievements[a.id]; }).length;
+      var items = [
+        ['Lifetime Hits', Math.round(getStat('hits')).toLocaleString()],
+        ['Total Damage', formatHP(getStat('dmg'))],
+        ['Knockouts', Math.round(getStat('kos')).toLocaleString()],
+        ['Airshots', Math.round(getStat('airshots')).toLocaleString()],
+        ['Critical Hits', Math.round(getStat('crits')).toLocaleString()],
+        ['Cash Multiplier', getCashMultiplier().toFixed(2) + '×'],
+        ['Damage Mult', getDamageMult().toFixed(2) + '×'],
+        ['Worlds Owned', (save.unlockedWorlds || []).length + ' / ' + MAPS.length],
+        ['Weapons Owned', (save.unlockedWeapons || []).length + ' / ' + WEAPONS.filter(function (w) { return !w.adminOnly; }).length],
+        ['Morphs Owned', (save.unlockedMorphs || []).length + ' / ' + MORPHS.filter(function (m) { return !m.adminOnly; }).length],
+        ['Rebirth Ladder', (save.rebirths || 0) + 'R · ' + (save.prestiges || 0) + 'P · ' + (save.ascensions || 0) + 'A'],
+        ['Achievements', claimedAch + ' / ' + ACHIEVEMENT_DEFS.length]
+      ];
+      grid.innerHTML = '';
+      items.forEach(function (pair) {
+        var tile = document.createElement('div');
+        tile.className = 'stat-tile';
+        tile.innerHTML = '<div class="stat-tile-label">' + pair[0] + '</div><div class="stat-tile-val">' + pair[1] + '</div>';
+        grid.appendChild(tile);
+      });
+    }
+
+    var achHudBtn = document.getElementById('btn-achievements');
+    if (achHudBtn) achHudBtn.addEventListener('click', function () { openModal('modal-achievements'); });
+    var statsHudBtn = document.getElementById('btn-stats');
+    if (statsHudBtn) statsHudBtn.addEventListener('click', function () { openModal('modal-stats'); });
+    var copyStatsBtn = document.getElementById('btn-copy-stats');
+    if (copyStatsBtn) copyStatsBtn.addEventListener('click', function () {
+      var msgEl = document.getElementById('stats-copy-msg');
+      copyTextSafe(buildStatsSummaryText(), msgEl, 'Stats copied! Paste to share with friends!');
+    });
+
+    // Fun Toys: Gravity toggle (Earth / Moon / Zero-G) + Slow-Mo toggle
+    var GRAV_MODES = [
+      { label: 'Earth', g: -9.81 },
+      { label: 'Moon', g: -3.2 },
+      { label: 'Zero-G', g: -0.6 }
+    ];
+    var gravModeIdx = 0;
+    var gravBtn = document.getElementById('btn-gravity');
+    if (gravBtn) gravBtn.addEventListener('click', function () {
+      gravModeIdx = (gravModeIdx + 1) % GRAV_MODES.length;
+      var gm = GRAV_MODES[gravModeIdx];
+      world.gravity.set(0, gm.g, 0);
+      gravBtn.textContent = 'Gravity: ' + gm.label;
+      gravBtn.classList.toggle('toy-on', gravModeIdx !== 0);
+      if (gravModeIdx !== 0 && dummy) {
+        enterRagdollMode(1.6);
+        dummy.bodies.forEach(function (b) { b.velocity.y += 2.2; });
+      }
+      say('Gravity set to ' + gm.label + '!', 2.2, false, false);
+    });
+    var slowBtn = document.getElementById('btn-slowmo');
+    if (slowBtn) slowBtn.addEventListener('click', function () {
+      var isSlow = timeScale < 0.9;
+      timeScale = isSlow ? 1.0 : 0.35;
+      slowBtn.textContent = isSlow ? 'Slow-Mo: Off' : 'Slow-Mo: On';
+      slowBtn.classList.toggle('toy-on', !isSlow);
+      say(isSlow ? 'Normal speed!' : 'SLOW-MO ACTIVATED!', 2.2, false, false);
+    });
+    applyLowGraphics();
+
+    /* =========================================================================
      * Android / PWA Install Prompt, Offline Status & Service Worker
      * ========================================================================= */
     var deferredInstallPrompt = null;
@@ -10951,6 +12138,123 @@
         navigator.serviceWorker.register('./sw.js').catch(function () {});
       });
     }
+
+    /* =========================================================================
+     * Anti-Cheat Shield (Owner-exempt): Anti-Peek, Auto-Clicker & Sanity Watch
+     * ========================================================================= */
+    var acToastTimer = null;
+    var acClickTimes = [];
+    var acThrottleUntil = 0;
+    var acLoggedReasons = {};
+    function showAntiCheatToast(msg) {
+      var el = document.getElementById('ac-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      if (acToastTimer) clearTimeout(acToastTimer);
+      acToastTimer = setTimeout(function () { el.classList.remove('show'); }, 3400);
+    }
+    function logAntiCheatAlert(reason) {
+      var key = String(reason || 'unknown');
+      if (acLoggedReasons[key]) return;
+      acLoggedReasons[key] = true;
+      try {
+        var curGrav = (typeof GRAV_MODES !== 'undefined' && GRAV_MODES[gravModeIdx]) ? GRAV_MODES[gravModeIdx].label : 'Earth';
+        var curOri = window.innerWidth > window.innerHeight ? 'Landscape' : 'Portrait';
+        var entry = {
+          id: 'ac_' + Date.now(),
+          version: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'v2.7.1'),
+          cat: 'Anti-Cheat',
+          author: currentAccountName || currentAccountKey || 'Unknown',
+          desc: 'Anti-Cheat Alert: ' + key,
+          ctx: 'Map:' + save.currentMap + ' · Lv:' + save.level + ' · Cash:$' + Number(save.coins || 0).toLocaleString(),
+          details: {
+            version: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : 'v2.7.1'),
+            map: save.currentMap,
+            morph: save.currentMorph,
+            weapon: save.equippedWeapon,
+            level: save.level,
+            rebirths: save.rebirths || 0,
+            prestiges: save.prestiges || 0,
+            coins: save.coins || 0,
+            mode: save.mode,
+            dummyHp: Math.round((dummy && dummy.hp) || 0),
+            gravity: curGrav,
+            slowMo: timeScale < 0.9,
+            lowGfx: !!(save.settings && save.settings.lowGfx),
+            xmasOn: !!save.christmasOn,
+            aimDodge: save.aimDodgeOn !== false,
+            screen: window.innerWidth + 'x' + window.innerHeight + ' (' + curOri + ')',
+            platform: detectPlatformSummary(),
+            online: window.navigator.onLine !== false
+          },
+          status: 'open',
+          unread: true,
+          ownerNote: '',
+          createdAt: Date.now(),
+          when: new Date().toLocaleString()
+        };
+        var all = loadBugReports();
+        all.unshift(entry);
+        saveBugReports(all);
+        if (typeof refreshOwnerNotifications === 'function') refreshOwnerNotifications(false, isOwnerAccount() ? entry : null);
+      } catch (err) {}
+    }
+    function checkAutoClickerGuard(nowMs) {
+      if (isOwnerAccount() || adminAuthed) return true;
+      if (nowMs < acThrottleUntil) return false;
+      acClickTimes.push(nowMs);
+      while (acClickTimes.length > 0 && nowMs - acClickTimes[0] > 1000) acClickTimes.shift();
+      if (acClickTimes.length > 26) {
+        acThrottleUntil = nowMs + 1500;
+        acClickTimes = [];
+        showAntiCheatToast('🛡️ Slow down! Auto-clicker cooldown (1.5s)');
+        logAntiCheatAlert('Rapid auto-click burst detected (>26 shots/sec)');
+        return false;
+      }
+      return true;
+    }
+    // Light Anti-Peek: block right-click menu (outside text inputs) & common DevTools shortcuts for non-owners
+    document.addEventListener('contextmenu', function (e) {
+      if (isOwnerAccount() || adminAuthed) return;
+      var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea') return;
+      e.preventDefault();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (isOwnerAccount() || adminAuthed) return;
+      var k = (e.key || '').toLowerCase();
+      var blocked = (k === 'f12')
+        || ((e.ctrlKey || e.metaKey) && e.shiftKey && (k === 'i' || k === 'j' || k === 'c'))
+        || ((e.ctrlKey || e.metaKey) && k === 'u');
+      if (blocked) {
+        e.preventDefault();
+        showAntiCheatToast('🛡️ Anti-Cheat: Inspector shortcut blocked');
+      }
+    }, true);
+    // Periodic runtime sanity check against impossible/NaN values (non-owners only)
+    setInterval(function () {
+      if (!currentAccountKey || isOwnerAccount() || adminAuthed) return;
+      var changed = false;
+      if (typeof save.coins !== 'number' || !isFinite(save.coins) || save.coins < 0) {
+        save.coins = 250; changed = true;
+        logAntiCheatAlert('Corrupted/invalid cash value repaired');
+      } else if (save.coins > 1e18) {
+        save.coins = 1e18; changed = true;
+        logAntiCheatAlert('Impossible cash overflow (>1e18) capped');
+      }
+      if (typeof save.level !== 'number' || !isFinite(save.level) || save.level < 1) {
+        save.level = 1; changed = true;
+        logAntiCheatAlert('Corrupted/invalid level value repaired');
+      } else if (save.level > 100000) {
+        save.level = 100000; changed = true;
+        logAntiCheatAlert('Impossible level (>100,000) capped');
+      }
+      if (changed) {
+        writeSave(); updateHUDStats();
+        showAntiCheatToast('🛡️ Anti-Cheat repaired invalid save values');
+      }
+    }, 4000);
   })();
   </script>
 </body>
