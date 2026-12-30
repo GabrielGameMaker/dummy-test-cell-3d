@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>Dummy test cell 3D: Christmas edition</title>
-  <meta name="description" content="Dummy test cell 3D: Christmas edition — interactive 3D ragdoll dummy in a glowing night city test cell with Christmas tree, presents, snow, morphs, maps, weapons, daily rewards, and Owner admin panel." />
-  <meta property="og:title" content="Dummy test cell 3D: Christmas edition" />
-  <meta property="og:description" content="Interactive 3D dummy test cell with Christmas event, night city skyscrapers, morphs, maps, aiming, grabbing, and XP leveling." />
+  <title>Dummy Cell 3D: Christmas edition</title>
+  <meta name="description" content="Dummy Cell 3D: Christmas edition — interactive 3D ragdoll dummy in a glowing night city test cell with Christmas tree, presents, snow, morphs, maps, weapons, daily rewards, and Owner admin panel." />
+  <meta property="og:title" content="Dummy Cell 3D: Christmas edition" />
+  <meta property="og:description" content="Interactive 3D dummy cell with Christmas event, night city skyscrapers, morphs, maps, aiming, grabbing, and XP leveling." />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="theme-color" content="#060d19" />
@@ -79,7 +79,13 @@
       user-select: none; -webkit-user-select: none;
     }
 
-    button:focus-visible, input:focus-visible {
+    input, textarea {
+      user-select: text; -webkit-user-select: text;
+      caret-color: var(--accent);
+      transform: translateZ(0); backface-visibility: hidden;
+    }
+
+    button:focus-visible, input[type="range"]:focus-visible, input[type="checkbox"]:focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
@@ -530,6 +536,25 @@
       transition: opacity 220ms ease, transform 220ms ease;
     }
     .xmas-banner.hidden { opacity: 0; transform: translateX(-50%) translateY(14px); }
+    .xmas-timer-text {
+      color: #fde68a; font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .menu-xmas-countdown {
+      display: inline-flex; align-items: center; gap: 6px;
+      margin-top: -6px; padding: 4px 10px; border-radius: 99px;
+      background: rgba(9, 17, 31, 0.62); border: 1px solid rgba(253, 230, 138, 0.34);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      color: #fde68a; font-variant-numeric: tabular-nums;
+    }
+    .menu-xmas-countdown.ended {
+      border-color: rgba(125, 211, 252, 0.34); color: #bae6fd;
+    }
+    @media (max-width: 780px) {
+      .menu-xmas-countdown { font-size: 9.8px; padding: 3px 8px; }
+      .xmas-timer-text { font-size: 9.5px; }
+    }
 
     /* Modals — Sleek Left-Side Frosted Glass Drawers */
     .modal-backdrop {
@@ -547,6 +572,7 @@
       border-radius: 20px;
       box-shadow: 24px 0 68px rgba(0, 0, 0, 0.5);
       backdrop-filter: blur(22px) saturate(140%);
+      transform: translateZ(0); backface-visibility: hidden;
       padding: 24px;
       color: var(--ink-light);
       animation: leftDrawerIn 200ms var(--ease-out) both;
@@ -1087,8 +1113,13 @@
 
     .error-overlay {
       position: fixed; inset: 0; z-index: 300; display: none;
-      align-items: center; justify-content: center; background: rgba(5, 11, 22, 0.94); padding: 20px; text-align: center;
-      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      align-items: center; justify-content: center; background: rgba(5, 11, 22, 0.68); padding: 20px; text-align: center;
+      backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+    }
+    body.game-frozen *:not(#error-overlay):not(#error-overlay *) {
+      animation-play-state: paused !important;
+      transition: none !important;
+      pointer-events: none !important;
     }
     .error-card {
       max-width: 440px; width: 92vw; background: rgba(11, 20, 36, 0.96);
@@ -1165,11 +1196,12 @@
     .linux-cli-box {
       margin-top: 8px; border-radius: 10px; overflow: hidden;
       border: 1px solid rgba(16, 185, 129, 0.32); background: rgba(2, 6, 10, 0.88);
+      transform: translateZ(0); backface-visibility: hidden; contain: layout paint;
     }
-    .linux-cli-log { max-height: 96px; overflow-y: auto; padding: 8px 11px; font-size: 11px; line-height: 1.5; color: #a7f3d0; white-space: pre-wrap; }
+    .linux-cli-log { max-height: 96px; overflow-y: auto; overflow-anchor: none; padding: 8px 11px; font-size: 11px; line-height: 1.5; color: #a7f3d0; white-space: pre-wrap; }
     .linux-cli-row { display: flex; align-items: center; gap: 6px; padding: 7px 11px; border-top: 1px solid rgba(16, 185, 129, 0.2); background: rgba(16, 185, 129, 0.04); }
     .linux-prompt { color: #34d399; font-size: 11.5px; font-weight: 700; white-space: nowrap; }
-    #linux-cli-input { flex: 1; background: transparent; border: none; color: #f0fdf4; font-family: var(--font-mono); font-size: 12px; outline: none; }
+    #linux-cli-input { flex: 1; background: transparent; border: none; color: #f0fdf4; caret-color: #34d399; font-family: var(--font-mono); font-size: 12px; outline: none; }
 
     /* Responsive Mobile & Reduced Motion */
     @media (max-width: 780px) {
@@ -1433,7 +1465,7 @@
       display: flex; align-items: center; gap: 8px; margin: 9px 0 12px;
       font-size: 12px; color: var(--ink-muted); cursor: pointer;
     }
-    .report-list { display: flex; flex-direction: column; gap: 7px; max-height: 170px; overflow-y: auto; margin-top: 8px; }
+    .report-list { display: flex; flex-direction: column; gap: 7px; max-height: 170px; overflow-y: auto; overflow-anchor: none; margin-top: 8px; }
     .report-item {
       padding: 9px 11px; border-radius: 10px;
       background: rgba(15, 23, 42, 0.56); border: 1px solid rgba(255, 255, 255, 0.09);
@@ -1742,8 +1774,8 @@
       <div class="xmas-lights" aria-hidden="true">
         <span class="xmas-bulb r"></span><span class="xmas-bulb y"></span><span class="xmas-bulb g"></span><span class="xmas-bulb b"></span><span class="xmas-bulb p"></span><span class="xmas-bulb y"></span><span class="xmas-bulb r"></span><span class="xmas-bulb g"></span><span class="xmas-bulb b"></span>
       </div>
-      <div class="loading-kicker">Christmas Edition</div>
-      <h2 class="loading-title">Dummy test cell 3D</h2>
+      <div class="loading-kicker" id="loading-kicker">Christmas Edition</div>
+      <h2 class="loading-title">Dummy Cell 3D</h2>
       <p class="loading-subtitle" id="loading-subtitle">Loading First City plaza, decorated Christmas tree, calm music, morphs, and ragdoll physics.</p>
       <div class="loading-bar-track"><div class="loading-bar-fill" id="loading-bar-fill"></div></div>
       <div class="loading-status">
@@ -1764,7 +1796,7 @@
         <span class="xmas-bulb r"></span><span class="xmas-bulb y"></span><span class="xmas-bulb g"></span><span class="xmas-bulb b"></span><span class="xmas-bulb p"></span><span class="xmas-bulb y"></span><span class="xmas-bulb r"></span><span class="xmas-bulb g"></span><span class="xmas-bulb b"></span>
       </div>
       <div class="loading-kicker">Saved Accounts</div>
-      <h2 class="loading-title" style="font-size:28px;margin-bottom:4px;">Dummy Test Cell 3D</h2>
+      <h2 class="loading-title" style="font-size:28px;margin-bottom:4px;">Dummy Cell 3D</h2>
       <p class="loading-subtitle" style="margin-bottom:14px;">Log in or create an account so your cash, levels, rebirths &amp; morphs stay safe.</p>
       <div class="modal-tabs" style="margin-bottom:12px;">
         <button type="button" class="tab-btn active" id="login-tab-signin">Log In</button>
@@ -1794,7 +1826,7 @@
     <span class="greeting-icon" id="greeting-icon">👋</span>
     <div>
       <span class="greeting-sub" id="greeting-sub">First City · Ad-Free</span>
-      <span id="greeting-text">Welcome to Dummy test cell 3D!</span>
+      <span id="greeting-text">Welcome to Dummy Cell 3D!</span>
     </div>
     <div class="greeting-progress"></div>
   </div>
@@ -1802,8 +1834,9 @@
   <!-- Main Menu Screen (cinematic full-viewport title over live 3D arena) -->
   <div class="main-menu-screen hidden" id="main-menu" role="dialog" aria-modal="true" aria-label="Main Menu">
     <div class="main-menu-card">
-      <div class="loading-kicker">Christmas Edition · First City</div>
-      <h1 class="menu-game-title">Dummy Test Cell 3D</h1>
+      <div class="loading-kicker" id="menu-kicker">Christmas Edition · First City</div>
+      <div class="menu-xmas-countdown" id="menu-xmas-countdown">Christmas ends in --:--:--</div>
+      <h1 class="menu-game-title">Dummy Cell 3D</h1>
       <div class="menu-player-bar" id="menu-player-bar">
         <span id="menu-player-name">Player: Guest</span>
         <span aria-hidden="true">·</span>
@@ -1841,7 +1874,7 @@
   </div>
 
   <!-- 3D Viewport -->
-  <div id="viewport" aria-label="Dummy test cell 3D Viewport"></div>
+  <div id="viewport" aria-label="Dummy Cell 3D Viewport"></div>
 
   <!-- Center Crosshair (visible in Mode: Aim) -->
   <div class="crosshair" id="crosshair" aria-hidden="true">
@@ -1870,7 +1903,7 @@
         <span class="xmas-bulb r"></span><span class="xmas-bulb y"></span><span class="xmas-bulb g"></span><span class="xmas-bulb b"></span><span class="xmas-bulb p"></span><span class="xmas-bulb y"></span><span class="xmas-bulb r"></span><span class="xmas-bulb g"></span>
       </div>
       <div class="hud-title-row">
-        <h1 class="hud-title">Dummy Test Cell 3D</h1>
+        <h1 class="hud-title">Dummy Cell 3D</h1>
         <span class="hud-version-tag" id="version-tag-hud">v2.7.1</span>
       </div>
       <p class="hud-instruct" id="hud-instruct">Hold the crosshair on the dummy to aim.<br />Click to shoot.</p>
@@ -2049,7 +2082,7 @@
   <!-- Bottom-Center Christmas Event Banner -->
   <div class="xmas-banner" id="xmas-banner">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="#22c55e" stroke="#ffffff" stroke-width="1.6"><polygon points="12 2 5 11 9 11 4 18 20 18 15 11 19 11 12 2"/><rect x="10.5" y="18" width="3" height="4" fill="#7c4a1d"/></svg>
-    <span>Christmas event: every hit earns +25% money!</span>
+    <span>Christmas event: +25% money! · <span class="xmas-timer-text" id="xmas-banner-timer">Ends in --:--:--</span></span>
   </div>
 
   <!-- Morphs Modal -->
@@ -2635,6 +2668,20 @@
           </div>
           <div class="report-list" id="admin-bug-list"></div>
 
+          <div class="admin-section-label">owner@dummy-cell:~# trigger-error --test (601–610)</div>
+          <div class="admin-row" id="admin-error-tests" style="flex-wrap:wrap;gap:5px;">
+            <button type="button" class="ui-btn red" data-testerr="601">601 Engine</button>
+            <button type="button" class="ui-btn red" data-testerr="602">602 WebGL</button>
+            <button type="button" class="ui-btn red" data-testerr="603">603 Save</button>
+            <button type="button" class="ui-btn red" data-testerr="604">604 Physics</button>
+            <button type="button" class="ui-btn red" data-testerr="605">605 Load Fail</button>
+            <button type="button" class="ui-btn red" data-testerr="606">606 Crash</button>
+            <button type="button" class="ui-btn red" data-testerr="607">607 GPU Lost</button>
+            <button type="button" class="ui-btn red" data-testerr="608">608 Task</button>
+            <button type="button" class="ui-btn red" data-testerr="609">609 Builder</button>
+            <button type="button" class="ui-btn red" data-testerr="610">610 Wrench</button>
+          </div>
+
           <div class="admin-row" style="justify-content:space-between; margin-top:12px;">
             <button type="button" class="ui-btn" id="admin-reset-dummy">systemctl restart dummy</button>
             <button type="button" class="ui-btn red" id="admin-sign-out">logout</button>
@@ -2729,7 +2776,7 @@
       <div class="modal-head">
         <div>
           <h2 id="ios-install-title">Install on iPhone &amp; iPad</h2>
-          <p class="modal-sub">Add Dummy Test Cell 3D to your Home Screen for full-screen play!</p>
+          <p class="modal-sub">Add Dummy Cell 3D to your Home Screen for full-screen play!</p>
         </div>
         <button type="button" class="modal-close" data-close="modal-install-ios" aria-label="Close">&times;</button>
       </div>
@@ -2828,12 +2875,11 @@
     <div class="error-card">
       <div class="error-code-pill" id="error-code-pill">ERROR 605</div>
       <h2 id="error-title">Failed To Load Game, Please Retry</h2>
-      <p id="error-desc">Something went wrong while loading Dummy Test Cell 3D. Please tap Retry to reload.</p>
+      <p id="error-desc">Something went wrong while loading Dummy Cell 3D. Please tap Retry to reload.</p>
       <div class="error-detail-box" id="error-detail-box" style="display:none;"></div>
       <div class="error-actions">
         <button type="button" class="ui-btn gold" id="error-retry-btn">Retry</button>
         <button type="button" class="ui-btn" id="error-copy-btn">Copy Error</button>
-        <button type="button" class="ui-btn" id="error-dismiss-btn" style="display:none;">Dismiss</button>
       </div>
       <div class="error-copy-msg" id="error-copy-msg"></div>
     </div>
@@ -2854,11 +2900,38 @@
       605: { title: 'Failed To Load Game, Please Retry', desc: 'The game hit an error while starting up. Please tap Retry to reload cleanly.' },
       606: { title: 'Unexpected Game Crash', desc: 'An unexpected error occurred while playing. Copy this error code for The_Owner, then tap Retry.' },
       607: { title: 'WebGL Context Lost', desc: 'Your phone or GPU reset the 3D screen. Tap Retry to bring the game right back.' },
-      608: { title: 'Background Task Error', desc: 'A background task ran into a problem. Tap Dismiss to keep playing or Retry to reload.' }
+      608: { title: 'Background Task Error', desc: 'A background task ran into a problem. Tap Retry to reload cleanly.' },
+      609: { title: 'Game_Builder Failed.', desc: 'The 3D world, map, or dummy failed while building. Tap Retry to rebuild the game cleanly.' },
+      610: { title: 'Dummy Dropped The Wrench.', desc: 'The live game loop hit a fatal crash after loading. No worries—your save is safe! Tap Retry to boot the test cell back up.' }
     };
     var gameLoadedOk = false;
+    var gameFrozen = false;
+    var activeRafId = 0;
     var lastErrorText = '';
     var loggedErrorCodes = {};
+    function freezeGameRuntime() {
+      if (gameFrozen) return;
+      gameFrozen = true;
+      try { if (activeRafId && window.cancelAnimationFrame) window.cancelAnimationFrame(activeRafId); activeRafId = 0; } catch (e) {}
+      try { if (typeof renderer !== 'undefined' && renderer && renderer.setAnimationLoop) renderer.setAnimationLoop(null); } catch (e) {}
+      try { if (typeof musicTimer !== 'undefined' && musicTimer) { clearInterval(musicTimer); musicTimer = null; } } catch (e) {}
+      try { if (typeof loginLockTimerId !== 'undefined' && loginLockTimerId) { clearInterval(loginLockTimerId); loginLockTimerId = null; } } catch (e) {}
+      try { if (typeof audioCtx !== 'undefined' && audioCtx && audioCtx.state === 'running' && audioCtx.suspend) audioCtx.suspend().catch(function () {}); } catch (e) {}
+      try { if (window.speechSynthesis && window.speechSynthesis.cancel) window.speechSynthesis.cancel(); } catch (e) {}
+      try { if (typeof autoFire !== 'undefined') autoFire = false; } catch (e) {}
+      try { if (document.body) document.body.classList.add('game-frozen'); } catch (e) {}
+      try { if (document.exitPointerLock && document.pointerLockElement) document.exitPointerLock(); } catch (e) {}
+    }
+    ['keydown', 'keyup', 'keypress', 'mousedown', 'mouseup', 'mousemove', 'pointerdown', 'pointermove', 'touchstart', 'touchmove', 'wheel'].forEach(function (evName) {
+      window.addEventListener(evName, function (ev) {
+        if (!gameFrozen) return;
+        var ov = document.getElementById('error-overlay');
+        if (ov && ev.target && ov.contains(ev.target)) return;
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+      }, { capture: true, passive: false });
+    });
     function isBenignBrowserNoise(msg) {
       var s = String(msg || '');
       return !s || /Script error\.?$|ResizeObserver|WebSocket|NotAllowedError|AbortError|play\(\) request was interrupted|orientation|fullscreen/i.test(s);
@@ -2889,14 +2962,14 @@
         window.localStorage.setItem(rKey, JSON.stringify(arr.slice(0, 100)));
       } catch (e) {}
     }
-    function showGameError(code, detail, recoverable) {
+    function showGameError(code, detail, recoverable, skipInboxLog) {
+      freezeGameRuntime();
       var info = ERROR_CATALOG[code] || ERROR_CATALOG[605];
       var ov = document.getElementById('error-overlay');
       var pill = document.getElementById('error-code-pill');
       var tt = document.getElementById('error-title');
       var ds = document.getElementById('error-desc');
       var bx = document.getElementById('error-detail-box');
-      var dm = document.getElementById('error-dismiss-btn');
       var cm = document.getElementById('error-copy-msg');
       var cleanDetail = detail ? String(detail.message || detail).slice(0, 280) : '';
       if (pill) pill.textContent = 'ERROR ' + code;
@@ -2906,21 +2979,15 @@
         if (cleanDetail) { bx.style.display = 'block'; bx.textContent = 'Details (v2.7.1): ' + cleanDetail; }
         else { bx.style.display = 'none'; bx.textContent = ''; }
       }
-      if (dm) dm.style.display = recoverable ? 'inline-flex' : 'none';
       if (cm) cm.textContent = '';
       lastErrorText = 'Error ' + code + ' — ' + info.title + ' (v2.7.1)\n' + (cleanDetail ? ('Details: ' + cleanDetail + '\n') : '') + 'Screen: ' + window.innerWidth + 'x' + window.innerHeight;
       if (ov) ov.style.display = 'flex';
       var ls = document.getElementById('loading-screen');
-      if (ls && !recoverable) ls.classList.add('hidden');
-      recordErrorToOwnerInbox(code, cleanDetail);
+      if (ls) ls.classList.add('hidden');
+      if (!skipInboxLog) recordErrorToOwnerInbox(code, cleanDetail);
     }
     var errRetryBtn = document.getElementById('error-retry-btn');
     if (errRetryBtn) errRetryBtn.addEventListener('click', function () { window.location.reload(); });
-    var errDismissBtn = document.getElementById('error-dismiss-btn');
-    if (errDismissBtn) errDismissBtn.addEventListener('click', function () {
-      var ov = document.getElementById('error-overlay');
-      if (ov) ov.style.display = 'none';
-    });
     var errCopyBtn = document.getElementById('error-copy-btn');
     if (errCopyBtn) errCopyBtn.addEventListener('click', function () {
       var cm = document.getElementById('error-copy-msg');
@@ -3864,7 +3931,7 @@
       musicGain.gain.setTargetAtTime(target, audioCtx.currentTime, 0.25);
     }
     function playCalmNote() {
-      if (!audioCtx || audioCtx.state !== 'running' || !musicGain) return;
+      if (gameFrozen || !audioCtx || audioCtx.state !== 'running' || !musicGain) return;
       if (save && save.settings && save.settings.musicOn === false) return;
       var now = audioCtx.currentTime;
       var chordIdx = Math.floor(musicStep / 4) % CALM_CHORDS.length;
@@ -3933,6 +4000,7 @@
     }
 
     function unlockAudio() {
+      if (gameFrozen) return;
       if (!audioCtx) {
         var AC = window.AudioContext || window.webkitAudioContext;
         if (!AC) return;
@@ -6139,6 +6207,11 @@
         renderer.toneMappingExposure = 1.08;
       }
 
+      var xState = (typeof getChristmasSeasonState === 'function') ? getChristmasSeasonState() : { active: true };
+      var isOwnerX = (typeof isOwnerAccount === 'function' && isOwnerAccount()) || (typeof adminAuthed !== 'undefined' && adminAuthed);
+      if (!xState.active && !isOwnerX && save.christmasOn) {
+        save.christmasOn = false;
+      }
       xmasGroup.visible = save.christmasOn;
       var snowPref = !save.settings || save.settings.snowOn !== false;
       snowPoints.visible = snowPref && ((save.christmasOn && m.id !== 'volcano' && m.id !== 'void' && m.id !== 'celestial') || m.id === 'snow');
@@ -6149,7 +6222,8 @@
       if (hbEl) hbEl.classList.toggle('banner-hidden', !save.christmasOn);
       var xb = document.getElementById('btn-xmas');
       xb.classList.toggle('xmas-on', save.christmasOn);
-      document.getElementById('xmas-btn-text').textContent = save.christmasOn ? 'Christmas: on' : 'Christmas: off';
+      document.getElementById('xmas-btn-text').textContent = save.christmasOn ? 'Christmas: on' : (xState.active ? 'Christmas: off' : 'Event ended');
+      if (typeof updateChristmasCountdownUI === 'function') updateChristmasCountdownUI();
       applyEventAtmosphere();
     }
 
@@ -9745,7 +9819,7 @@
         var text = cleanStandaloneHtml(rawText);
         var blob = new Blob([text], { type: 'text/html;charset=utf-8' });
         var url = URL.createObjectURL(blob), a = document.createElement('a');
-        a.href = url; a.download = 'dummy-test-cell-christmas.html';
+        a.href = url; a.download = 'dummy-cell-3d-christmas.html';
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
         admMsg('Download started (if blocked by the preview window, use the curl command or ask for the GitHub button).');
@@ -9776,8 +9850,14 @@
     document.getElementById('btn-skills').addEventListener('click', function () { openModal('modal-skills'); });
     document.getElementById('btn-daily').addEventListener('click', function () { openModal('modal-daily'); });
     document.getElementById('btn-xmas').addEventListener('click', function () {
+      var xState = (typeof getChristmasSeasonState === 'function') ? getChristmasSeasonState() : { active: true };
+      var isOwnerX = (typeof isOwnerAccount === 'function' && isOwnerAccount()) || adminAuthed;
+      if (!xState.active && !save.christmasOn && !isOwnerX) {
+        say('Christmas Ended, Next at 1st December!', 3.2, false, save.voiceOn);
+        return;
+      }
       save.christmasOn = !save.christmasOn; writeSave(); applyMapAndChristmas();
-      say(save.christmasOn ? 'Christmas is ON! +50% money!' : 'Christmas mode turned off.', 2.6, false, save.voiceOn);
+      say(save.christmasOn ? 'Christmas is ON! +25% money!' : 'Christmas mode turned off.', 2.6, false, save.voiceOn);
     });
     document.getElementById('btn-test').addEventListener('click', function () { openTestTab('upgrades'); });
     document.getElementById('btn-talk').addEventListener('click', function () {
@@ -9809,7 +9889,7 @@
       if (save.mode === 'aim') inspectTimer = 2.2;
     });
     window.addEventListener('keydown', function (ev) {
-      if (ev.target && (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA')) return;
+      if (ev.target && (ev.target.tagName === 'INPUT' || ev.target.tagName === 'TEXTAREA' || ev.target.tagName === 'SELECT' || ev.target.isContentEditable)) return;
       if (ev.key === 'f' || ev.key === 'F') {
         if (save.mode === 'aim' && !mainMenuOpen) inspectTimer = 2.2;
       } else if ((ev.key === 'b' || ev.key === 'B') && isBlizzardActive()) {
@@ -9839,7 +9919,7 @@
     reviveInlineBtn.addEventListener('click', function () { unlockAudio(); healAndStand(); });
 
     window.addEventListener('keydown', function (e) {
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'SELECT' || e.target.isContentEditable)) return;
       if (e.code === 'Escape') { closeAllModals(); return; }
       var tutModal = document.getElementById('modal-tutorial');
       if (tutModal && tutModal.classList.contains('open')) {
@@ -10811,6 +10891,13 @@
       refreshOwnerNotifications(false);
       admMsg('Cleared all saved bug reports.');
     });
+    document.querySelectorAll('[data-testerr]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        if (!adminAuthed || !isOwnerAccount()) return;
+        var code = parseInt(btn.dataset.testerr, 10) || 605;
+        showGameError(code, 'Forced test trigger from Owner Admin Panel', true, true);
+      });
+    });
     document.getElementById('btn-menu-music').addEventListener('click', function () {
       unlockAudio();
       var st = ensureSettingsObj(); st.musicOn = !(st.musicOn !== false);
@@ -10852,6 +10939,12 @@
       writeSave(); updateHUDStats(); renderSettings();
     });
     document.getElementById('set-xmas').addEventListener('click', function () {
+      var xState = (typeof getChristmasSeasonState === 'function') ? getChristmasSeasonState() : { active: true };
+      var isOwnerX = (typeof isOwnerAccount === 'function' && isOwnerAccount()) || adminAuthed;
+      if (!xState.active && !save.christmasOn && !isOwnerX) {
+        say('Christmas Ended, Next at 1st December!', 3.2, false, save.voiceOn);
+        return;
+      }
       save.christmasOn = !save.christmasOn; writeSave(); applyMapAndChristmas(); updateHUDStats(); renderSettings();
     });
     document.getElementById('set-floatdmg').addEventListener('click', function () {
@@ -10989,6 +11082,43 @@
       var pHash = hashString(pass);
       if (loginMode === 'signup') {
         if (accts[key]) { loginErrEl.textContent = 'That username already exists — switch to Log In.'; return; }
+        var isSimilarToOwnerName = function (nm) {
+          var exactKey = String(nm || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
+          if (exactKey === 'the_owner') return false;
+          var leet = String(nm || '').toLowerCase()
+            .replace(/0/g, 'o').replace(/[1!|]/g, 'i').replace(/3/g, 'e')
+            .replace(/[4@]/g, 'a').replace(/[5$]/g, 's').replace(/7/g, 't')
+            .replace(/8/g, 'b').replace(/9/g, 'g');
+          var stripped = leet.replace(/[^a-z]/g, '');
+          var collapsed = stripped.replace(/(.)\1+/g, '$1');
+          if (!stripped) return false;
+          if (stripped.indexOf('theowner') !== -1 || collapsed.indexOf('theowner') !== -1) return true;
+          if (stripped.indexOf('owner') !== -1 || collapsed.indexOf('owner') !== -1) return true;
+          if (stripped.indexOf('ownr') !== -1 || collapsed.indexOf('ownr') !== -1) return true;
+          var lev = function (a, b) {
+            var m = a.length, n = b.length;
+            if (!m) return n;
+            if (!n) return m;
+            var dp = [];
+            for (var i = 0; i <= m; i++) { dp[i] = [i]; }
+            for (var j = 0; j <= n; j++) { dp[0][j] = j; }
+            for (var ii = 1; ii <= m; ii++) {
+              for (var jj = 1; jj <= n; jj++) {
+                var cost = a[ii - 1] === b[jj - 1] ? 0 : 1;
+                dp[ii][jj] = Math.min(dp[ii - 1][jj] + 1, dp[ii][jj - 1] + 1, dp[ii - 1][jj - 1] + cost);
+              }
+            }
+            return dp[m][n];
+          };
+          if (collapsed.length >= 5 && collapsed.length <= 11 && lev(collapsed, 'theowner') <= 2) return true;
+          if (stripped.length >= 5 && stripped.length <= 11 && lev(stripped, 'theowner') <= 2) return true;
+          if (collapsed.length >= 4 && collapsed.length <= 7 && lev(collapsed, 'owner') <= 1) return true;
+          return false;
+        };
+        if (isSimilarToOwnerName(rawName)) {
+          loginErrEl.textContent = 'Sorry, Please Try Another Name.';
+          return;
+        }
         var isFirst = Object.keys(accts).length === 0;
         accts[key] = { name: rawName, passHash: pHash, failedAttempts: 0, lockedUntil: 0 };
         setAccounts(accts);
@@ -11045,9 +11175,14 @@
     /* =========================================================================
      * 12. Boot & Render Loop
      * ========================================================================= */
-    applyMapAndChristmas();
-    buildDummy();
-    updateHUDStats();
+    try {
+      applyMapAndChristmas();
+      buildDummy();
+      updateHUDStats();
+    } catch (buildErr) {
+      showGameError(609, buildErr && buildErr.message ? buildErr.message : 'Game_Builder Failed.', false);
+      return;
+    }
     setLoadingProgress(100, 'Ready to play!');
     gameLoadedOk = true;
     var loadingReadyWrap = document.getElementById('loading-ready-wrap');
@@ -11204,25 +11339,31 @@
     var clock = new THREE.Clock(), accumulator = 0, twinkleT = 0, incomeAccum = 0;
 
     function afterDraw(cb) {
+      if (gameFrozen) return;
       var gl = renderer.getContext();
       if (gl && gl.fenceSync) {
         var sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0); gl.flush();
         var poll = function () {
+          if (gameFrozen) { if (sync) gl.deleteSync(sync); return; }
           if (sync && gl.getSyncParameter(sync, gl.SYNC_STATUS) === gl.UNSIGNALED) window.setTimeout(poll, 5);
-          else { if (sync) gl.deleteSync(sync); window.setTimeout(cb, 80); }
+          else { if (sync) gl.deleteSync(sync); if (!gameFrozen) window.setTimeout(cb, 80); }
         };
         window.setTimeout(poll, 5);
-      } else window.setTimeout(cb, 80);
+      } else window.setTimeout(function () { if (!gameFrozen) cb(); }, 80);
     }
 
     function animate() {
+      if (gameFrozen) return;
+      try {
       var dt = Math.min(clock.getDelta(), 0.05);
       if (hitstopTimer > 0) {
         hitstopTimer = Math.max(0, hitstopTimer - dt);
         updateCamera(dt * 0.35);
         renderer.render(scene, camera);
-        if (isSoftwareGl) afterDraw(animate);
-        else window.requestAnimationFrame(animate);
+        if (!gameFrozen) {
+          if (isSoftwareGl) afterDraw(animate);
+          else activeRafId = window.requestAnimationFrame(animate);
+        }
         return;
       }
       var sdt = dt * timeScale;
@@ -11945,8 +12086,13 @@
 
       updateCamera(dt);
       renderer.render(scene, camera);
-      if (isSoftwareGl) afterDraw(animate);
-      else window.requestAnimationFrame(animate);
+      if (!gameFrozen) {
+        if (isSoftwareGl) afterDraw(animate);
+        else activeRafId = window.requestAnimationFrame(animate);
+      }
+      } catch (loopErr) {
+        showGameError(610, loopErr && loopErr.message ? loopErr.message : 'Live game loop crashed', false);
+      }
     }
     animate();
 
@@ -11995,7 +12141,7 @@
 
     function buildStatsSummaryText() {
       var claimedAch = ACHIEVEMENT_DEFS.filter(function (a) { return save.achievements && save.achievements[a.id]; }).length;
-      return 'Dummy Test Cell 3D Stats (' + (currentAccountName || 'Player') + ')\n' +
+      return 'Dummy Cell 3D Stats (' + (currentAccountName || 'Player') + ')\n' +
         'Level: ' + (save.level || 1) + ' | Cash: $' + (save.coins || 0).toLocaleString() + '\n' +
         'Cash Mult: ' + getCashMultiplier().toFixed(2) + 'x | DMG Mult: ' + getDamageMult().toFixed(2) + 'x\n' +
         'Hits: ' + Math.round(getStat('hits')).toLocaleString() + ' | Damage: ' + formatHP(getStat('dmg')) + '\n' +
@@ -12108,7 +12254,7 @@
     window.addEventListener('appinstalled', function () {
       deferredInstallPrompt = null;
       refreshInstallBtn();
-      say('Dummy Test Cell 3D installed!', 3.0, false, false);
+      say('Dummy Cell 3D installed!', 3.0, false, false);
     });
     if (installBtnEl) {
       installBtnEl.addEventListener('click', function () {
@@ -12144,8 +12290,18 @@
      * ========================================================================= */
     var acToastTimer = null;
     var acClickTimes = [];
+    var acIntervals = [];
+    var acLastClickAt = 0;
+    var acLastX = null;
+    var acLastY = null;
+    var acSamePixelStreak = 0;
+    var acKeyTimes = [];
+    var acKeyIntervals = [];
+    var acLastKeyAt = 0;
+    var acStrikes = 0;
     var acThrottleUntil = 0;
     var acLoggedReasons = {};
+    var acRawClicks = [];
     function showAntiCheatToast(msg) {
       var el = document.getElementById('ac-toast');
       if (!el) return;
@@ -12200,20 +12356,155 @@
         if (typeof refreshOwnerNotifications === 'function') refreshOwnerNotifications(false, isOwnerAccount() ? entry : null);
       } catch (err) {}
     }
+    function acTriggerCooldown(label, reason) {
+      acStrikes = Math.min(acStrikes + 1, 5);
+      var durMs = acStrikes === 1 ? 2000 : (acStrikes === 2 ? 4000 : 8000);
+      acThrottleUntil = Math.max(acThrottleUntil, performance.now() + durMs);
+      acClickTimes = [];
+      acRawClicks = [];
+      acIntervals = [];
+      acSamePixelStreak = 0;
+      acKeyTimes = [];
+      acKeyIntervals = [];
+      showAntiCheatToast('🛡️ ' + label + ' (' + (durMs / 1000) + 's cooldown)');
+      logAntiCheatAlert(reason + ' [strike ' + acStrikes + ']');
+    }
+    function acStdDev(arr) {
+      if (!arr || arr.length < 2) return 999;
+      var sum = 0;
+      for (var i = 0; i < arr.length; i++) sum += arr[i];
+      var mean = sum / arr.length;
+      var sq = 0;
+      for (var j = 0; j < arr.length; j++) {
+        var d = arr[j] - mean;
+        sq += d * d;
+      }
+      return Math.sqrt(sq / arr.length);
+    }
+    function acAvg(arr) {
+      if (!arr || !arr.length) return 9999;
+      var sum = 0;
+      for (var i = 0; i < arr.length; i++) sum += arr[i];
+      return sum / arr.length;
+    }
     function checkAutoClickerGuard(nowMs) {
       if (isOwnerAccount() || adminAuthed) return true;
       if (nowMs < acThrottleUntil) return false;
+      // Backup guard in case fireWeapon() is called directly by a script
       acClickTimes.push(nowMs);
       while (acClickTimes.length > 0 && nowMs - acClickTimes[0] > 1000) acClickTimes.shift();
       if (acClickTimes.length > 26) {
-        acThrottleUntil = nowMs + 1500;
-        acClickTimes = [];
-        showAntiCheatToast('🛡️ Slow down! Auto-clicker cooldown (1.5s)');
-        logAntiCheatAlert('Rapid auto-click burst detected (>26 shots/sec)');
+        acTriggerCooldown('Auto-clicker detected!', 'Rapid fire burst detected (>26 shots/sec)');
         return false;
       }
       return true;
     }
+    // Capture-phase Macro & Auto-Clicker detector (synthetic clicks, CPS bursts, robotic rhythm, pixel-locked macros)
+    document.addEventListener('pointerdown', function (e) {
+      if (gameFrozen || isOwnerAccount() || adminAuthed) return;
+      var tgt = e.target;
+      var tag = tgt && tgt.tagName ? tgt.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || tag === 'a') return;
+      var onCanvas = !!(tgt && tgt.closest && tgt.closest('#viewport'));
+      var nowMs = performance.now();
+      if (e.isTrusted === false && onCanvas) {
+        e.preventDefault();
+        e.stopPropagation();
+        acTriggerCooldown('Scripted click blocked!', 'Untrusted/scripted click event on game canvas');
+        return;
+      }
+      if (nowMs < acThrottleUntil && onCanvas) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      acRawClicks.push(nowMs);
+      while (acRawClicks.length > 0 && nowMs - acRawClicks[0] > 1000) acRawClicks.shift();
+      if (acRawClicks.length > 20) {
+        if (onCanvas) { e.preventDefault(); e.stopPropagation(); }
+        acTriggerCooldown('Auto-clicker detected!', 'High click burst (>20 clicks/sec)');
+        return;
+      }
+      // Track inter-click timing variance to catch steady macros even below max CPS
+      if (acLastClickAt > 0) {
+        var gap = nowMs - acLastClickAt;
+        if (gap >= 12 && gap <= 1200) {
+          acIntervals.push(gap);
+          if (acIntervals.length > 12) acIntervals.shift();
+          if (acIntervals.length >= 10) {
+            var avg = acAvg(acIntervals);
+            var sd = acStdDev(acIntervals);
+            if (avg < 850 && sd < 4.5) {
+              if (onCanvas) { e.preventDefault(); e.stopPropagation(); }
+              acTriggerCooldown('Macro rhythm detected!', 'Robotic click spacing (avg ' + Math.round(avg) + 'ms, sd ' + sd.toFixed(1) + 'ms)');
+              return;
+            }
+          }
+        } else if (gap > 1800) {
+          acIntervals = [];
+          acSamePixelStreak = 0;
+        }
+        // Pixel-locked macro check (canvas only, requires low variance so still mouse players stay safe)
+        if (onCanvas && acLastX !== null && acLastY !== null && Math.abs(e.clientX - acLastX) <= 0.5 && Math.abs(e.clientY - acLastY) <= 0.5 && gap < 700) {
+          acSamePixelStreak++;
+          if (acSamePixelStreak >= 12 && acIntervals.length >= 8 && acStdDev(acIntervals.slice(-8)) < 12) {
+            e.preventDefault();
+            e.stopPropagation();
+            acTriggerCooldown('Auto-clicker macro blocked!', 'Pixel-locked fast click macro detected');
+            return;
+          }
+        } else {
+          acSamePixelStreak = 0;
+        }
+      }
+      acLastClickAt = nowMs;
+      acLastX = e.clientX;
+      acLastY = e.clientY;
+    }, true);
+    // Space-bar macro & synthetic key guard
+    document.addEventListener('keydown', function (e) {
+      if (gameFrozen || isOwnerAccount() || adminAuthed) return;
+      if (e.code !== 'Space' || e.repeat) return;
+      var tgt = e.target;
+      var tag = tgt && tgt.tagName ? tgt.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select' || (tgt && tgt.isContentEditable)) return;
+      var nowMs = performance.now();
+      if (e.isTrusted === false) {
+        e.preventDefault();
+        e.stopPropagation();
+        acTriggerCooldown('Scripted key blocked!', 'Untrusted/scripted Space key macro');
+        return;
+      }
+      if (nowMs < acThrottleUntil) {
+        e.preventDefault();
+        e.stopPropagation();
+        return;
+      }
+      acKeyTimes.push(nowMs);
+      while (acKeyTimes.length > 0 && nowMs - acKeyTimes[0] > 1000) acKeyTimes.shift();
+      if (acKeyTimes.length > 18) {
+        e.preventDefault();
+        e.stopPropagation();
+        acTriggerCooldown('Key macro detected!', 'Rapid Space key burst (>18/sec)');
+        return;
+      }
+      if (acLastKeyAt > 0) {
+        var kg = nowMs - acLastKeyAt;
+        if (kg >= 15 && kg <= 1200) {
+          acKeyIntervals.push(kg);
+          if (acKeyIntervals.length > 10) acKeyIntervals.shift();
+          if (acKeyIntervals.length >= 9 && acAvg(acKeyIntervals) < 850 && acStdDev(acKeyIntervals) < 4.5) {
+            e.preventDefault();
+            e.stopPropagation();
+            acTriggerCooldown('Key macro detected!', 'Robotic Space key spacing (avg ' + Math.round(acAvg(acKeyIntervals)) + 'ms)');
+            return;
+          }
+        } else if (kg > 1800) {
+          acKeyIntervals = [];
+        }
+      }
+      acLastKeyAt = nowMs;
+    }, true);
     // Light Anti-Peek: block right-click menu (outside text inputs) & common DevTools shortcuts for non-owners
     document.addEventListener('contextmenu', function (e) {
       if (isOwnerAccount() || adminAuthed) return;
@@ -12234,7 +12525,7 @@
     }, true);
     // Periodic runtime sanity check against impossible/NaN values (non-owners only)
     setInterval(function () {
-      if (!currentAccountKey || isOwnerAccount() || adminAuthed) return;
+      if (gameFrozen || !currentAccountKey || isOwnerAccount() || adminAuthed) return;
       var changed = false;
       if (typeof save.coins !== 'number' || !isFinite(save.coins) || save.coins < 0) {
         save.coins = 250; changed = true;
@@ -12255,6 +12546,71 @@
         showAntiCheatToast('🛡️ Anti-Cheat repaired invalid save values');
       }
     }, 4000);
+
+    /* =========================================================================
+     * 13. Limited Christmas Event Countdown (Ends at New Year's Midnight)
+     * ========================================================================= */
+    var xmasWasActive = null;
+    function getChristmasSeasonState() {
+      var now = new Date();
+      var mo = now.getMonth();
+      var yr = now.getFullYear();
+      if (mo === 11) {
+        var ny = new Date(yr + 1, 0, 1, 0, 0, 0).getTime();
+        return { active: true, msLeft: Math.max(0, ny - now.getTime()), targetYear: yr + 1, isNewYearWeek: false };
+      }
+      var nextDec = new Date(yr, 11, 1, 0, 0, 0).getTime();
+      return { active: false, msLeft: Math.max(0, nextDec - now.getTime()), targetYear: yr, isNewYearWeek: (mo === 0 && now.getDate() <= 7) };
+    }
+    function formatXmasCountdown(ms) {
+      var totalSec = Math.max(0, Math.floor(ms / 1000));
+      var d = Math.floor(totalSec / 86400);
+      var h = Math.floor((totalSec % 86400) / 3600);
+      var m = Math.floor((totalSec % 3600) / 60);
+      var s = totalSec % 60;
+      var pad = function (n) { return n < 10 ? ('0' + n) : String(n); };
+      if (d > 0) return d + 'd ' + pad(h) + 'h ' + pad(m) + 'm ' + pad(s) + 's';
+      return pad(h) + 'h ' + pad(m) + 'm ' + pad(s) + 's';
+    }
+    function updateChristmasCountdownUI() {
+      var st = getChristmasSeasonState();
+      var loadKick = document.getElementById('loading-kicker');
+      var menuKick = document.getElementById('menu-kicker');
+      var menuCd = document.getElementById('menu-xmas-countdown');
+      var bannerTimer = document.getElementById('xmas-banner-timer');
+      if (st.active) {
+        var cdStr = formatXmasCountdown(st.msLeft);
+        if (loadKick) loadKick.textContent = 'Christmas Event · Limited Time';
+        if (menuKick) menuKick.textContent = 'Christmas Event · Ends New Year';
+        if (menuCd) {
+          menuCd.classList.remove('ended');
+          menuCd.textContent = '🎄 Christmas ends in ' + cdStr;
+        }
+        if (bannerTimer) bannerTimer.textContent = 'Ends in ' + cdStr;
+      } else {
+        var label = st.isNewYearWeek ? 'Happy New Year! Christmas ended' : 'Christmas returns Dec 1';
+        if (loadKick) loadKick.textContent = st.isNewYearWeek ? 'Happy New Year Edition' : 'Testing Arena Edition';
+        if (menuKick) menuKick.textContent = st.isNewYearWeek ? 'Happy New Year · First City' : 'Dummy Cell 3D · Open Season';
+        if (menuCd) {
+          menuCd.classList.add('ended');
+          menuCd.textContent = (st.isNewYearWeek ? '🎆 ' : '📅 ') + label;
+        }
+        if (bannerTimer) bannerTimer.textContent = (typeof isOwnerAccount === 'function' && isOwnerAccount()) || adminAuthed ? 'Owner Preview' : 'Ended';
+        if (xmasWasActive === true && save.christmasOn && !isOwnerAccount() && !adminAuthed) {
+          save.christmasOn = false;
+          writeSave();
+          applyMapAndChristmas();
+          if (typeof renderSettings === 'function') renderSettings();
+          say('🎆 Happy New Year! The Christmas event has ended!', 4.2, false, save.voiceOn);
+        }
+      }
+      xmasWasActive = st.active;
+    }
+    updateChristmasCountdownUI();
+    setInterval(function () {
+      if (gameFrozen) return;
+      updateChristmasCountdownUI();
+    }, 1000);
   })();
   </script>
 </body>
