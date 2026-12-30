@@ -1716,6 +1716,89 @@
       color: #f8fafc; font-size: 11px; font-family: var(--font-body);
     }
     .owner-note-input:focus { outline: none; border-color: var(--accent); }
+    .owner-announce-banner {
+      position: fixed; top: calc(14px + env(safe-area-inset-top, 0px)); left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      z-index: 260; width: min(500px, calc(100vw - 24px));
+      display: flex; align-items: flex-start; gap: 11px;
+      padding: 12px 14px; border-radius: 14px;
+      background: rgba(8, 16, 30, 0.92);
+      border: 1px solid rgba(56, 189, 248, 0.55);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.52), 0 0 0 1px rgba(56, 189, 248, 0.14) inset;
+      backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+      opacity: 0; pointer-events: none;
+      transition: opacity 220ms ease, transform 240ms var(--ease-out);
+      transform-style: preserve-3d;
+    }
+    .owner-announce-banner.show {
+      opacity: 1; pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .owner-announce-banner.scope-global {
+      border-color: rgba(245, 185, 66, 0.68);
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.56), 0 0 24px rgba(245, 185, 66, 0.18);
+    }
+    .owner-announce-icon {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(56, 189, 248, 0.45);
+      color: #38bdf8;
+    }
+    .owner-announce-banner.scope-global .owner-announce-icon {
+      background: rgba(245, 185, 66, 0.18); border-color: rgba(245, 185, 66, 0.55);
+      color: #fde047;
+    }
+    .owner-announce-body { flex: 1; min-width: 0; }
+    .owner-announce-head {
+      display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+      margin-bottom: 3px;
+    }
+    .owner-announce-author {
+      font-family: var(--font-display); font-size: 13px; font-weight: 800; color: #ffffff;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .owner-verified-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      color: #38bdf8; flex-shrink: 0;
+    }
+    .owner-scope-tag {
+      font-family: var(--font-mono); font-size: 9.5px; font-weight: 800;
+      padding: 1.5px 6px; border-radius: 5px; letter-spacing: 0.04em;
+      background: rgba(16, 185, 129, 0.22); border: 1px solid rgba(52, 211, 153, 0.45); color: #a7f3d0;
+    }
+    .owner-scope-tag.global {
+      background: rgba(245, 185, 66, 0.22); border-color: rgba(253, 224, 71, 0.52); color: #fef08a;
+    }
+    .owner-weather-tag {
+      font-family: var(--font-mono); font-size: 9.5px; font-weight: 700;
+      padding: 1.5px 6px; border-radius: 5px;
+      background: rgba(56, 189, 248, 0.16); border: 1px solid rgba(125, 211, 252, 0.36); color: #bae6fd;
+    }
+    .owner-announce-msg {
+      font-size: 13px; line-height: 1.42; color: #f8fafc; word-break: break-word;
+    }
+    .owner-announce-close {
+      background: none; border: none; color: #94a3b8; font-size: 18px; line-height: 1;
+      padding: 0 2px; cursor: pointer; flex-shrink: 0;
+    }
+    .owner-announce-close:hover { color: #fff; }
+    .announce-panel-box {
+      padding: 10px; border-radius: 10px;
+      background: rgba(2, 6, 10, 0.72); border: 1px solid rgba(56, 189, 248, 0.28);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .announce-select {
+      height: 32px; border-radius: 8px; padding: 0 9px;
+      background: rgba(4, 9, 18, 0.9); border: 1px solid rgba(16, 185, 129, 0.34);
+      color: #e2e8f0; font-family: var(--font-mono); font-size: 11px; outline: none;
+    }
+    .announce-select:focus { border-color: #38bdf8; }
+    .announce-scope-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    @media (max-width: 780px) {
+      .owner-announce-banner { top: calc(8px + env(safe-area-inset-top, 0px)); padding: 9px 11px; gap: 8px; }
+      .owner-announce-icon { width: 28px; height: 28px; border-radius: 8px; }
+      .owner-announce-msg { font-size: 12px; }
+    }
     @media (max-width: 780px) {
       .owner-inbox-btn { height: 25px; padding: 0 8px; font-size: 10px; }
       .owner-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -2064,6 +2147,25 @@
       <span class="owner-toast-sub" id="owner-toast-sub">Tap to inspect full details in Owner Inbox.</span>
     </div>
     <button type="button" class="owner-toast-close" id="owner-toast-close" aria-label="Dismiss">&times;</button>
+  </div>
+  <div class="owner-announce-banner" id="owner-announce-banner" role="status" aria-live="polite">
+    <div class="owner-announce-icon" aria-hidden="true">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>
+    </div>
+    <div class="owner-announce-body">
+      <div class="owner-announce-head">
+        <span class="owner-announce-author">
+          <span>Owner</span>
+          <span class="owner-verified-badge" title="Verified Owner">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22.5 12.5c0-1.58-.875-2.95-2.148-3.6.154-.435.238-.905.238-1.4 0-2.21-1.71-3.998-3.818-3.998-.47 0-.92.084-1.336.25C14.818 2.415 13.51 1.5 12 1.5s-2.816.917-3.437 2.25c-.415-.165-.866-.25-1.336-.25-2.11 0-3.818 1.79-3.818 4 0 .494.083.964.237 1.4-1.272.65-2.147 2.018-2.147 3.6 0 1.495.782 2.798 1.942 3.486-.02.17-.032.34-.032.514 0 2.21 1.708 4 3.818 4 .47 0 .92-.086 1.335-.25.62 1.334 1.926 2.25 3.437 2.25 1.512 0 2.818-.916 3.437-2.25.415.163.865.248 1.336.248 2.11 0 3.818-1.79 3.818-4 0-.174-.012-.344-.033-.513 1.158-.687 1.943-1.99 1.943-3.484zm-6.616-3.334l-4.334 6.5c-.145.217-.382.334-.625.334-.143 0-.288-.04-.416-.126l-.115-.094-2.415-2.415c-.293-.293-.293-.768 0-1.06s.768-.294 1.06 0l1.77 1.767 3.825-5.74c.23-.345.696-.436 1.04-.207.346.23.44.696.21 1.04z"/></svg>
+          </span>
+        </span>
+        <span class="owner-scope-tag" id="owner-announce-scope">THIS SERVER</span>
+        <span class="owner-weather-tag" id="owner-announce-weather-tag" style="display:none;"></span>
+      </div>
+      <div class="owner-announce-msg" id="owner-announce-msg"></div>
+    </div>
+    <button type="button" class="owner-announce-close" id="owner-announce-close" aria-label="Close announcement">&times;</button>
   </div>
 
   <!-- Mobile & Tablet Touch Controls (shown on touch devices / narrow screens) -->
@@ -2667,6 +2769,34 @@
             <button type="button" class="ui-btn red" id="admin-clear-bugs">clear reports</button>
           </div>
           <div class="report-list" id="admin-bug-list"></div>
+
+          <div class="admin-section-label">owner@dummy-cell:~# broadcast --announce</div>
+          <div class="announce-panel-box" id="admin-announce-section">
+            <input type="text" id="owner-announce-input" class="text-input" maxlength="180" autocomplete="off" placeholder="Type announcement as Owner..." />
+            <div class="announce-scope-row">
+              <button type="button" class="ui-btn green" data-annscope="local" id="ann-scope-local">This Server</button>
+              <button type="button" class="ui-btn" data-annscope="global" id="ann-scope-global">Globally</button>
+              <select id="owner-announce-weather" class="announce-select" aria-label="Optional weather">
+                <option value="">Weather: Keep current</option>
+                <option value="clear">☀️ Clear Weather</option>
+                <option value="storm">⛈ Storm</option>
+                <option value="blizzard">❄️ Blizzard</option>
+                <option value="blood_moon">🌙 Blood Moon</option>
+                <option value="overclock">⚡ Overclock</option>
+                <option value="aurora">🌈 Aurora Surge</option>
+                <option value="sugar_rush">🍬 Sugar Rush</option>
+                <option value="golden_rain">💰 Golden Rain</option>
+                <option value="cosmic_chaos">🌌 Cosmic Chaos</option>
+                <option value="godslayer">💀 Godslayer Hour</option>
+                <option value="tux_storm">🐧 Tux Invasion</option>
+              </select>
+            </div>
+            <div class="admin-row" style="margin-bottom:0;">
+              <button type="button" class="ui-btn gold" id="btn-send-announce">Send Announcement</button>
+              <button type="button" class="ui-btn red" id="btn-clear-announce">Clear</button>
+            </div>
+            <div class="hint-note" id="owner-announce-status" style="margin:0;font-family:var(--font-mono);font-size:10.5px;">Scope: This Server (local only) · Weather optional</div>
+          </div>
 
           <div class="admin-section-label">owner@dummy-cell:~# trigger-error --test (601–610)</div>
           <div class="admin-row" id="admin-error-tests" style="flex-wrap:wrap;gap:5px;">
@@ -9819,7 +9949,7 @@
         var text = cleanStandaloneHtml(rawText);
         var blob = new Blob([text], { type: 'text/html;charset=utf-8' });
         var url = URL.createObjectURL(blob), a = document.createElement('a');
-        a.href = url; a.download = 'dummy-cell-3d-christmas.html';
+        a.href = url; a.download = 'dummy-cell-3d.html';
         document.body.appendChild(a); a.click(); document.body.removeChild(a);
         setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
         admMsg('Download started (if blocked by the preview window, use the curl command or ask for the GitHub button).');
@@ -12611,6 +12741,163 @@
       if (gameFrozen) return;
       updateChristmasCountdownUI();
     }, 1000);
+
+    /* =========================================================================
+     * 14. Owner Announcement System (This Server / Global + Optional Weather)
+     * ========================================================================= */
+    var ANNOUNCE_STORAGE_KEY = 'dummy_cell_global_announce_v1';
+    var announceScope = 'local';
+    var announceHideTimer = null;
+    var lastSeenAnnounceId = '';
+    var WEATHER_LABELS = {
+      clear: '☀️ Clear',
+      storm: '⛈ Storm',
+      blizzard: '❄️ Blizzard',
+      blood_moon: '🌙 Blood Moon',
+      overclock: '⚡ Overclock',
+      aurora: '🌈 Aurora Surge',
+      sugar_rush: '🍬 Sugar Rush',
+      golden_rain: '💰 Golden Rain',
+      cosmic_chaos: '🌌 Cosmic Chaos',
+      godslayer: '💀 Godslayer Hour',
+      tux_storm: '🐧 Tux Invasion'
+    };
+    function applyAnnouncementWeather(weatherId) {
+      if (!weatherId || gameFrozen) return;
+      if (weatherId === 'clear') {
+        activeWorldEvent = null;
+        worldEventTimer = 0;
+        if (typeof stopDevEvent === 'function') stopDevEvent();
+        applyMapAndChristmas();
+        if (typeof updateEventHUD === 'function') updateEventHUD();
+        return;
+      }
+      var isWorld = typeof WORLD_EVENTS !== 'undefined' && WORLD_EVENTS.some(function (x) { return x.id === weatherId; });
+      var isDev = typeof DEV_EVENTS !== 'undefined' && DEV_EVENTS.some(function (x) { return x.id === weatherId; });
+      if (isWorld && typeof triggerWorldEvent === 'function') {
+        triggerWorldEvent(weatherId, true);
+      } else if (isDev && typeof triggerDevEvent === 'function') {
+        triggerDevEvent(weatherId);
+      }
+    }
+    function hideOwnerAnnouncementBanner() {
+      var bn = document.getElementById('owner-announce-banner');
+      if (bn) bn.classList.remove('show');
+      if (announceHideTimer) { clearTimeout(announceHideTimer); announceHideTimer = null; }
+    }
+    function showOwnerAnnouncement(payload, applyWeather) {
+      if (!payload || !payload.message || gameFrozen) return;
+      var bn = document.getElementById('owner-announce-banner');
+      var sc = document.getElementById('owner-announce-scope');
+      var wt = document.getElementById('owner-announce-weather-tag');
+      var mg = document.getElementById('owner-announce-msg');
+      if (!bn || !mg) return;
+      var isGlobal = payload.scope === 'global';
+      bn.classList.toggle('scope-global', isGlobal);
+      if (sc) {
+        sc.classList.toggle('global', isGlobal);
+        sc.textContent = isGlobal ? 'GLOBAL' : 'THIS SERVER';
+      }
+      if (wt) {
+        if (payload.weather && WEATHER_LABELS[payload.weather]) {
+          wt.style.display = 'inline-block';
+          wt.textContent = WEATHER_LABELS[payload.weather];
+        } else {
+          wt.style.display = 'none';
+          wt.textContent = '';
+        }
+      }
+      mg.textContent = String(payload.message).slice(0, 180);
+      bn.classList.add('show');
+      if (applyWeather && payload.weather) applyAnnouncementWeather(payload.weather);
+      if (typeof playCoinChime === 'function') playCoinChime(true);
+      if (announceHideTimer) clearTimeout(announceHideTimer);
+      announceHideTimer = setTimeout(hideOwnerAnnouncementBanner, 16000);
+    }
+    function setAnnounceScopeUI(nextScope) {
+      announceScope = nextScope === 'global' ? 'global' : 'local';
+      var lBtn = document.getElementById('ann-scope-local');
+      var gBtn = document.getElementById('ann-scope-global');
+      var stEl = document.getElementById('owner-announce-status');
+      if (lBtn) { lBtn.classList.toggle('green', announceScope === 'local'); }
+      if (gBtn) { gBtn.classList.toggle('gold', announceScope === 'global'); }
+      if (stEl) {
+        stEl.textContent = announceScope === 'global'
+          ? 'Scope: Globally (syncs all tabs/accounts on this browser) · Weather optional'
+          : 'Scope: This Server (this tab only) · Weather optional';
+      }
+    }
+    var annLocalBtn = document.getElementById('ann-scope-local');
+    var annGlobalBtn = document.getElementById('ann-scope-global');
+    if (annLocalBtn) annLocalBtn.addEventListener('click', function () {
+      if (!adminAuthed || !isOwnerAccount()) return;
+      setAnnounceScopeUI('local');
+    });
+    if (annGlobalBtn) annGlobalBtn.addEventListener('click', function () {
+      if (!adminAuthed || !isOwnerAccount()) return;
+      setAnnounceScopeUI('global');
+    });
+    var annCloseBtn = document.getElementById('owner-announce-close');
+    if (annCloseBtn) annCloseBtn.addEventListener('click', hideOwnerAnnouncementBanner);
+    var annSendBtn = document.getElementById('btn-send-announce');
+    if (annSendBtn) annSendBtn.addEventListener('click', function () {
+      if (!adminAuthed || !isOwnerAccount()) return;
+      var inp = document.getElementById('owner-announce-input');
+      var wSel = document.getElementById('owner-announce-weather');
+      var stEl = document.getElementById('owner-announce-status');
+      var msg = inp ? String(inp.value || '').trim().slice(0, 180) : '';
+      var weather = wSel ? String(wSel.value || '') : '';
+      if (!msg && !weather) {
+        if (stEl) stEl.textContent = 'Type a message or pick a weather first.';
+        return;
+      }
+      var payload = {
+        id: 'ann_' + Date.now() + '_' + Math.floor(Math.random() * 1000),
+        scope: announceScope,
+        message: msg || ('Weather changed to ' + (WEATHER_LABELS[weather] || weather) + '!'),
+        weather: weather,
+        createdAt: Date.now()
+      };
+      lastSeenAnnounceId = payload.id;
+      showOwnerAnnouncement(payload, true);
+      if (announceScope === 'global') {
+        try { window.localStorage.setItem(ANNOUNCE_STORAGE_KEY, JSON.stringify(payload)); } catch (e) {}
+      }
+      if (inp) inp.value = '';
+      if (stEl) {
+        stEl.textContent = 'Sent ' + (announceScope === 'global' ? 'Globally' : 'to This Server') +
+          (weather && WEATHER_LABELS[weather] ? (' · ' + WEATHER_LABELS[weather]) : '') + '!';
+      }
+    });
+    var annClearBtn = document.getElementById('btn-clear-announce');
+    if (annClearBtn) annClearBtn.addEventListener('click', function () {
+      if (!adminAuthed || !isOwnerAccount()) return;
+      hideOwnerAnnouncementBanner();
+      try { window.localStorage.removeItem(ANNOUNCE_STORAGE_KEY); } catch (e) {}
+      var stEl = document.getElementById('owner-announce-status');
+      if (stEl) stEl.textContent = 'Announcement cleared.';
+    });
+    window.addEventListener('storage', function (ev) {
+      if (ev.key !== ANNOUNCE_STORAGE_KEY) return;
+      if (!ev.newValue) { hideOwnerAnnouncementBanner(); return; }
+      try {
+        var payload = JSON.parse(ev.newValue);
+        if (!payload || payload.scope !== 'global' || !payload.id || payload.id === lastSeenAnnounceId) return;
+        lastSeenAnnounceId = payload.id;
+        showOwnerAnnouncement(payload, true);
+      } catch (e) {}
+    });
+    // Replay a fresh global announcement (<2 min old) if another tab opens right after broadcast
+    try {
+      var savedAnnRaw = window.localStorage.getItem(ANNOUNCE_STORAGE_KEY);
+      if (savedAnnRaw) {
+        var savedAnn = JSON.parse(savedAnnRaw);
+        if (savedAnn && savedAnn.scope === 'global' && savedAnn.createdAt && (Date.now() - savedAnn.createdAt) < 120000) {
+          lastSeenAnnounceId = savedAnn.id;
+          setTimeout(function () { showOwnerAnnouncement(savedAnn, true); }, 1200);
+        }
+      }
+    } catch (e) {}
   })();
   </script>
 </body>
