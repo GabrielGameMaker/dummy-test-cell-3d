@@ -9680,11 +9680,40 @@
     var dom = renderer.domElement;
     dom.addEventListener('contextmenu', function (e) { e.preventDefault(); });
 
-    // Mobile & Tablet: two-finger pinch-to-zoom AND drag-to-rotate camera
+    // Mobile & Tablet: smooth single-finger drag-to-rotate (tap-to-shoot in Aim mode) AND two-finger pinch-to-zoom
     var pinchStartDist = 0, pinchStartRadius = 4.55, pinchMidX = 0, pinchMidY = 0;
+    var activeTouchCount = 0;
+    var touchTapState = null; // { id, startX, startY, moved, pinchUsed }
+    var TOUCH_DRAG_THRESHOLD = 7;
+
+    function fireAimAtClient(clientX, clientY) {
+      updateNDC(clientX, clientY);
+      raycaster.setFromCamera(pointerNDC, camera);
+      var hits = raycaster.intersectObjects(pickableMeshes, false);
+      var dummyDist = hits.length > 0 ? hits[0].distance : Infinity;
+      // Compare hit distances so shots aimed at the dummy are never stolen by ornaments/gifts behind him
+      if (activeChallenge && checkChallengeShot(raycaster, dummyDist)) return;
+      if (save.christmasOn && xmasGroup.visible && checkChristmasShot(raycaster, dummyDist)) return;
+      if (save.newYearOn && newYearGroup.visible && checkNewYearShot(raycaster, dummyDist)) return;
+      if (checkDestructiblePropShot(raycaster, dummyDist)) return;
+      var tp, hitB = null;
+      if (hits.length > 0) { tp = hits[0].point; hitB = hits[0].object.userData.physicsBody; }
+      else {
+        tp = new THREE.Vector3();
+        if (!raycaster.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), tp)) {
+          tp.set(dummy.partMap.chest.position.x, dummy.partMap.chest.position.y, dummy.partMap.chest.position.z);
+        }
+      }
+      fireWeapon(tp, hitB);
+    }
+
     dom.addEventListener('touchstart', function (e) {
       if (typeof unlockAudio === 'function') unlockAudio();
-      if (e.touches && e.touches.length === 2) {
+      activeTouchCount = e.touches ? e.touches.length : 0;
+      if (activeTouchCount >= 2) {
+        if (touchTapState) touchTapState.pinchUsed = true;
+        if (grabbedBody) endDrag();
+        orbitMode = null;
         var dx = e.touches[0].clientX - e.touches[1].clientX;
         var dy = e.touches[0].clientY - e.touches[1].clientY;
         pinchStartDist = Math.sqrt(dx * dx + dy * dy);
@@ -9704,45 +9733,64 @@
         var mx = (e.touches[0].clientX + e.touches[1].clientX) * 0.5;
         var my = (e.touches[0].clientY + e.touches[1].clientY) * 0.5;
         var sens = (save.settings && save.settings.camSens) ? save.settings.camSens : 1.0;
-        sphGoal.theta -= (mx - pinchMidX) * 0.0065 * sens;
-        sphGoal.phi = clamp(sphGoal.phi - (my - pinchMidY) * 0.0065 * sens, 0.18, Math.PI / 2 - 0.05);
+        sphGoal.theta -= (mx - pinchMidX) * 0.0068 * sens;
+        sphGoal.phi = clamp(sphGoal.phi - (my - pinchMidY) * 0.0068 * sens, 0.18, Math.PI / 2 - 0.05);
         pinchMidX = mx; pinchMidY = my;
       }
     }, { passive: true });
     dom.addEventListener('touchend', function (e) {
-      if (!e.touches || e.touches.length < 2) pinchStartDist = 0;
+      activeTouchCount = e.touches ? e.touches.length : 0;
+      if (activeTouchCount < 2) pinchStartDist = 0;
+      if (activeTouchCount === 1) {
+        lastPX = e.touches[0].clientX;
+        lastPY = e.touches[0].clientY;
+      }
+    }, { passive: true });
+    dom.addEventListener('touchcancel', function () {
+      activeTouchCount = 0;
+      pinchStartDist = 0;
+      touchTapState = null;
+      orbitMode = null;
     }, { passive: true });
 
     dom.addEventListener('pointerdown', function (e) {
       unlockAudio();
       lastPX = e.clientX; lastPY = e.clientY;
       updateNDC(e.clientX, e.clientY);
-      if (e.button === 2) { orbitMode = 'rotate'; dom.setPointerCapture(e.pointerId); return; }
-      if (e.button === 1 || (e.button === 0 && e.altKey)) { orbitMode = 'pan'; dom.setPointerCapture(e.pointerId); return; }
-      if (e.button === 0) {
-        raycaster.setFromCamera(pointerNDC, camera);
-        var hits = raycaster.intersectObjects(pickableMeshes, false);
-        var dummyDist = hits.length > 0 ? hits[0].distance : Infinity;
-        if (save.mode === 'aim') {
-          // Compare hit distances so shots aimed at the dummy are never stolen by ornaments/gifts behind him
-          if (activeChallenge && checkChallengeShot(raycaster, dummyDist)) return;
-          if (save.christmasOn && xmasGroup.visible && checkChristmasShot(raycaster, dummyDist)) return;
-          if (save.newYearOn && newYearGroup.visible && checkNewYearShot(raycaster, dummyDist)) return;
-          if (checkDestructiblePropShot(raycaster, dummyDist)) return;
-          var tp, hitB = null;
-          if (hits.length > 0) { tp = hits[0].point; hitB = hits[0].object.userData.physicsBody; }
-          else {
-            tp = new THREE.Vector3();
-            if (!raycaster.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), tp)) {
-              tp.set(dummy.partMap.chest.position.x, dummy.partMap.chest.position.y, dummy.partMap.chest.position.z);
-            }
-          }
-          fireWeapon(tp, hitB);
+      if (e.pointerType === 'touch') {
+        if (activeTouchCount >= 2 || pinchStartDist > 10) {
+          orbitMode = null;
+          if (touchTapState) touchTapState.pinchUsed = true;
           return;
         }
+        if (save.mode === 'aim') {
+          touchTapState = { id: e.pointerId, startX: e.clientX, startY: e.clientY, moved: false, pinchUsed: false };
+          orbitMode = null;
+          try { dom.setPointerCapture(e.pointerId); } catch (err) {}
+          return;
+        }
+        raycaster.setFromCamera(pointerNDC, camera);
+        var tHits = raycaster.intersectObjects(pickableMeshes, false);
+        if (tHits.length > 0 && tHits[0].object.userData.physicsBody) {
+          beginDrag(tHits[0]);
+        } else {
+          orbitMode = 'rotate';
+        }
+        try { dom.setPointerCapture(e.pointerId); } catch (err) {}
+        return;
+      }
+      if (e.button === 2) { orbitMode = 'rotate'; try { dom.setPointerCapture(e.pointerId); } catch (err) {} return; }
+      if (e.button === 1 || (e.button === 0 && e.altKey)) { orbitMode = 'pan'; try { dom.setPointerCapture(e.pointerId); } catch (err) {} return; }
+      if (e.button === 0) {
+        if (save.mode === 'aim') {
+          fireAimAtClient(e.clientX, e.clientY);
+          return;
+        }
+        raycaster.setFromCamera(pointerNDC, camera);
+        var hits = raycaster.intersectObjects(pickableMeshes, false);
         if (hits.length > 0 && hits[0].object.userData.physicsBody) {
-          beginDrag(hits[0]); dom.setPointerCapture(e.pointerId);
-        } else { orbitMode = 'rotate'; dom.setPointerCapture(e.pointerId); }
+          beginDrag(hits[0]); try { dom.setPointerCapture(e.pointerId); } catch (err) {}
+        } else { orbitMode = 'rotate'; try { dom.setPointerCapture(e.pointerId); } catch (err) {} }
       }
     });
 
@@ -10038,6 +10086,17 @@
       var dx = e.clientX - lastPX, dy = e.clientY - lastPY;
       lastPX = e.clientX; lastPY = e.clientY;
       updateNDC(e.clientX, e.clientY);
+      if (e.pointerType === 'touch') {
+        if (activeTouchCount >= 2 || pinchStartDist > 10) return;
+        if (touchTapState && touchTapState.id === e.pointerId && !touchTapState.moved) {
+          var tdx = e.clientX - touchTapState.startX;
+          var tdy = e.clientY - touchTapState.startY;
+          if (Math.sqrt(tdx * tdx + tdy * tdy) >= TOUCH_DRAG_THRESHOLD) {
+            touchTapState.moved = true;
+            orbitMode = 'rotate';
+          }
+        }
+      }
       if (grabbedBody) {
         raycaster.setFromCamera(pointerNDC, camera);
         if (raycaster.ray.intersectPlane(dragPlane, _vB)) {
@@ -10050,7 +10109,8 @@
       }
       if (orbitMode === 'rotate') {
         var sens = (save.settings && save.settings.camSens) ? save.settings.camSens : 1.0;
-        sphGoal.theta -= dx * 0.0065 * sens; sphGoal.phi = clamp(sphGoal.phi - dy * 0.0065 * sens, 0.18, Math.PI / 2 - 0.05); return;
+        var rotRate = (e.pointerType === 'touch' ? 0.0078 : 0.0065) * sens;
+        sphGoal.theta -= dx * rotRate; sphGoal.phi = clamp(sphGoal.phi - dy * rotRate, 0.18, Math.PI / 2 - 0.05); return;
       }
       if (orbitMode === 'pan') {
         var ps = sphGoal.radius * 0.0014;
@@ -10058,12 +10118,20 @@
         camTargetGoal.addScaledVector(_vB, -dx * ps); camTargetGoal.addScaledVector(_vC, dy * ps);
         camTargetGoal.y = clamp(camTargetGoal.y, 0.3, 4.5); return;
       }
+      if (e.pointerType === 'touch') return;
       raycaster.setFromCamera(pointerNDC, camera);
       var h = raycaster.intersectObjects(pickableMeshes, false);
       setHoverHighlight(h.length > 0 ? h[0].object.userData.physicsBody : null);
     });
 
     function onPointerUp(e) {
+      if (e.pointerType === 'touch' && touchTapState && touchTapState.id === e.pointerId) {
+        var tap = touchTapState;
+        touchTapState = null;
+        if (!tap.moved && !tap.pinchUsed && save.mode === 'aim' && e.type !== 'pointercancel') {
+          fireAimAtClient(e.clientX, e.clientY);
+        }
+      }
       if (grabbedBody) endDrag();
       orbitMode = null;
       try { dom.releasePointerCapture(e.pointerId); } catch (err) {}
